@@ -1,0 +1,7392 @@
+{
+  "format": "lever-project",
+  "schemaVersion": 4,
+  "id": "prj-mi4r2k1c-q8zl0d3v7a",
+  "name": "Alppirautatie",
+  "settings": {
+    "defaultLevel": 1,
+    "centralUnit": {
+      "addressOffset": 0,
+      "straightOutput": 1,
+      "pulseMs": 150,
+      "accessoryGapMs": 150,
+      "turnoutCommandMode": "pulse",
+      "confirmation": "report",
+      "confirmTimeoutMs": 2000,
+      "positionRefreshMs": 0,
+      "feedbackSources": [],
+      "futureField": {
+        "n": 0,
+        "note": "from version 4"
+      }
+    },
+    "blockReleaseDelayMs": 1000,
+    "autoSignalsOnRoute": true,
+    "restoreTurnoutsOnStartup": false,
+    "futureField": {
+      "n": 1,
+      "note": "from version 4"
+    }
+  },
+  "views": [
+    {
+      "id": "view-vjzaj3un",
+      "name": "olten",
+      "areaId": "area-y3jx4plk",
+      "elements": [
+        {
+          "id": "track-o436injw",
+          "name": "OL_681",
+          "kind": "track",
+          "points": [
+            {
+              "x": 59,
+              "y": 1,
+              "futureField": {
+                "n": 2,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 53,
+              "y": 7,
+              "futureField": {
+                "n": 3,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 4,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-kx0m9r23",
+          "name": "OL_682",
+          "kind": "track",
+          "points": [
+            {
+              "x": 61,
+              "y": 1,
+              "futureField": {
+                "n": 5,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 55,
+              "y": 7,
+              "futureField": {
+                "n": 6,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 7,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-4cat3e9e",
+          "name": "OL_683",
+          "kind": "track",
+          "points": [
+            {
+              "x": 61,
+              "y": 3,
+              "futureField": {
+                "n": 8,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 56,
+              "y": 8,
+              "futureField": {
+                "n": 9,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 55,
+              "y": 8,
+              "futureField": {
+                "n": 10,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 11,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-f8tymfyp",
+          "name": "OL_1",
+          "kind": "track",
+          "points": [
+            {
+              "x": 47,
+              "y": 8,
+              "futureField": {
+                "n": 12,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 20,
+              "y": 8,
+              "futureField": {
+                "n": 13,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 18,
+              "y": 10,
+              "futureField": {
+                "n": 14,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 18,
+              "y": 11,
+              "futureField": {
+                "n": 15,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 16,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-xtvgwi6g",
+          "name": "OL_691",
+          "kind": "track",
+          "points": [
+            {
+              "x": 49,
+              "y": 8,
+              "futureField": {
+                "n": 17,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 51,
+              "y": 8,
+              "futureField": {
+                "n": 18,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 19,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-s9pt3ccr",
+          "name": "OL_2",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 11,
+              "futureField": {
+                "n": 20,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 20,
+              "y": 10,
+              "futureField": {
+                "n": 21,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 49,
+              "y": 10,
+              "futureField": {
+                "n": 22,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 23,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-fjkh8ngk",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 51,
+              "y": 11,
+              "futureField": {
+                "n": 24,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 49,
+              "y": 13,
+              "futureField": {
+                "n": 25,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 26,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-zl9f3298",
+          "name": "OL_451",
+          "kind": "track",
+          "points": [
+            {
+              "x": 17,
+              "y": 13,
+              "futureField": {
+                "n": 27,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "futureField": {
+                "n": 28,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 29,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-3aav116t",
+          "name": "OL_3",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 15,
+              "futureField": {
+                "n": 30,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 20,
+              "y": 14,
+              "futureField": {
+                "n": 31,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 47,
+              "y": 14,
+              "futureField": {
+                "n": 32,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 33,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-lglxu1zs",
+          "name": "OL_382",
+          "kind": "track",
+          "points": [
+            {
+              "x": 49,
+              "y": 14,
+              "futureField": {
+                "n": 34,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 59,
+              "y": 14,
+              "futureField": {
+                "n": 35,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 36,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-qwc22wfp",
+          "name": "OL_480",
+          "kind": "track",
+          "points": [
+            {
+              "x": -1,
+              "y": 16,
+              "futureField": {
+                "n": 37,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 7,
+              "y": 16,
+              "futureField": {
+                "n": 38,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 39,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-ksrifi8c",
+          "name": "OL_451",
+          "kind": "track",
+          "points": [
+            {
+              "x": 9,
+              "y": 16,
+              "futureField": {
+                "n": 40,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 13,
+              "y": 16,
+              "futureField": {
+                "n": 41,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 42,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-zabufypx",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 15,
+              "y": 16,
+              "futureField": {
+                "n": 43,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 17,
+              "y": 16,
+              "futureField": {
+                "n": 44,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 45,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-6uy81m8m",
+          "name": "OL_4",
+          "kind": "track",
+          "points": [
+            {
+              "x": 21,
+              "y": 16,
+              "futureField": {
+                "n": 46,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 50,
+              "y": 16,
+              "futureField": {
+                "n": 47,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 51,
+              "y": 17,
+              "futureField": {
+                "n": 48,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 49,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-fbwnvah1",
+          "name": "OL_481",
+          "kind": "track",
+          "points": [
+            {
+              "x": -1,
+              "y": 18,
+              "futureField": {
+                "n": 50,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 15,
+              "y": 18,
+              "futureField": {
+                "n": 51,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 52,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-afjzz8mv",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 17,
+              "futureField": {
+                "n": 53,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 16,
+              "y": 20,
+              "futureField": {
+                "n": 54,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 15,
+              "y": 20,
+              "futureField": {
+                "n": 55,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 56,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-cpfp58am",
+          "name": "OL_383",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 18,
+              "futureField": {
+                "n": 57,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 59,
+              "y": 18,
+              "futureField": {
+                "n": 58,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 59,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-iskoa988",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 19,
+              "futureField": {
+                "n": 60,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 55,
+              "y": 21,
+              "futureField": {
+                "n": 61,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 62,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-uepr6kqu",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 13,
+              "y": 22,
+              "futureField": {
+                "n": 63,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 17,
+              "y": 22,
+              "futureField": {
+                "n": 64,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 65,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-w6iwldm5",
+          "name": "OL_27",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 22,
+              "futureField": {
+                "n": 66,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 55,
+              "y": 22,
+              "futureField": {
+                "n": 67,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 68,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-txqkqpfd",
+          "name": "OL_493",
+          "kind": "track",
+          "points": [
+            {
+              "x": 11,
+              "y": 23,
+              "futureField": {
+                "n": 69,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 8,
+              "y": 26,
+              "futureField": {
+                "n": 70,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -13,
+              "y": 26,
+              "futureField": {
+                "n": 71,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -18,
+              "y": 21,
+              "futureField": {
+                "n": 72,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -18,
+              "y": 13,
+              "futureField": {
+                "n": 73,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -14,
+              "y": 9,
+              "futureField": {
+                "n": 74,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -6,
+              "y": 9,
+              "futureField": {
+                "n": 75,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "futureField": {
+                "n": 76,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "futureField": {
+                "n": 77,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 12,
+              "y": 40,
+              "futureField": {
+                "n": 78,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 31,
+              "y": 40,
+              "futureField": {
+                "n": 79,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 80,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-cbbpwhnt",
+          "name": "OL_28",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 23,
+              "futureField": {
+                "n": 81,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 20,
+              "y": 24,
+              "futureField": {
+                "n": 82,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 57,
+              "y": 24,
+              "futureField": {
+                "n": 83,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 84,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-f1rck7d4",
+          "name": "OL_494",
+          "kind": "track",
+          "points": [
+            {
+              "x": 13,
+              "y": 26,
+              "futureField": {
+                "n": 85,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 10,
+              "y": 26,
+              "futureField": {
+                "n": 86,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 8,
+              "y": 28,
+              "futureField": {
+                "n": 87,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -14,
+              "y": 28,
+              "futureField": {
+                "n": 88,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -21,
+              "y": 21,
+              "futureField": {
+                "n": 89,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -21,
+              "y": 13,
+              "futureField": {
+                "n": 90,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -15,
+              "y": 7,
+              "futureField": {
+                "n": 91,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -5,
+              "y": 7,
+              "futureField": {
+                "n": 92,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 2,
+              "y": 14,
+              "futureField": {
+                "n": 93,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 2,
+              "y": 27,
+              "futureField": {
+                "n": 94,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 13,
+              "y": 38,
+              "futureField": {
+                "n": 95,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 29,
+              "y": 38,
+              "futureField": {
+                "n": 96,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 97,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-w2sddlm3",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 15,
+              "y": 26,
+              "futureField": {
+                "n": 98,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 17,
+              "y": 26,
+              "futureField": {
+                "n": 99,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 100,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-9cjti7pc",
+          "name": "OL_29",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 26,
+              "futureField": {
+                "n": 101,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 57,
+              "y": 26,
+              "futureField": {
+                "n": 102,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 103,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-d3y2ttuc",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 15,
+              "y": 27,
+              "futureField": {
+                "n": 104,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 17,
+              "y": 29,
+              "futureField": {
+                "n": 105,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 106,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-5hvsefy7",
+          "name": "OL_30",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 27,
+              "futureField": {
+                "n": 107,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "futureField": {
+                "n": 108,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 55,
+              "y": 28,
+              "futureField": {
+                "n": 109,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 110,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-slddlm2e",
+          "name": "OL_490",
+          "kind": "track",
+          "points": [
+            {
+              "x": 11,
+              "y": 30,
+              "futureField": {
+                "n": 111,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 17,
+              "y": 30,
+              "futureField": {
+                "n": 112,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 113,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-u9ksigqs",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 55,
+              "y": 29,
+              "futureField": {
+                "n": 114,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 53,
+              "y": 31,
+              "futureField": {
+                "n": 115,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 116,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-ee3g7lbm",
+          "name": "OL_388",
+          "kind": "track",
+          "points": [
+            {
+              "x": 55,
+              "y": 31,
+              "futureField": {
+                "n": 117,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 56,
+              "y": 30,
+              "futureField": {
+                "n": 118,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 61,
+              "y": 30,
+              "futureField": {
+                "n": 119,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 120,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-86fzse32",
+          "name": "OL_31",
+          "kind": "track",
+          "points": [
+            {
+              "x": 21,
+              "y": 32,
+              "futureField": {
+                "n": 121,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 51,
+              "y": 32,
+              "futureField": {
+                "n": 122,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 123,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-1a8xjdwf",
+          "name": "OL_486",
+          "kind": "track",
+          "points": [
+            {
+              "x": 11,
+              "y": 34,
+              "futureField": {
+                "n": 124,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 19,
+              "y": 34,
+              "futureField": {
+                "n": 125,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 126,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-q9t45gse",
+          "name": "OL_32",
+          "kind": "track",
+          "points": [
+            {
+              "x": 23,
+              "y": 34,
+              "futureField": {
+                "n": 127,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 51,
+              "y": 34,
+              "futureField": {
+                "n": 128,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 129,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-5sy9juyt",
+          "name": "OL_390",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 34,
+              "futureField": {
+                "n": 130,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 61,
+              "y": 34,
+              "futureField": {
+                "n": 131,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 132,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-5ttzufa0",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 31,
+              "y": 38,
+              "futureField": {
+                "n": 133,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 37,
+              "y": 38,
+              "futureField": {
+                "n": 134,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 135,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-1l91sduc",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 39,
+              "y": 38,
+              "futureField": {
+                "n": 136,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 63,
+              "y": 38,
+              "futureField": {
+                "n": 137,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 138,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-5enbcjn0",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 33,
+              "y": 40,
+              "futureField": {
+                "n": 139,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 35,
+              "y": 40,
+              "futureField": {
+                "n": 140,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 141,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-8ftwt1rr",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": 37,
+              "y": 40,
+              "futureField": {
+                "n": 142,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 63,
+              "y": 40,
+              "futureField": {
+                "n": 143,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 144,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-1kqof4b4",
+          "name": "OL_013",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 48,
+            "y": 8,
+            "futureField": {
+              "n": 145,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              13
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 146,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 147,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-6yn0bixc",
+          "name": "OL_017",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 52,
+            "y": 8,
+            "futureField": {
+              "n": 148,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              17
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 149,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 150,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-r9brtvn7",
+          "name": "OL_019",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 54,
+            "y": 8,
+            "futureField": {
+              "n": 151,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              19
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 152,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 153,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-9y9uuaq9",
+          "name": "OL_020",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 50,
+            "y": 10,
+            "futureField": {
+              "n": 154,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              20
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 155,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 156,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-di0mltei",
+          "name": "OL_001",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 52,
+            "y": 10,
+            "futureField": {
+              "n": 157,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              1
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 158,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 159,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-1e6sed09",
+          "name": "OL_002",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 18,
+            "y": 12,
+            "futureField": {
+              "n": 160,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "NE",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              2
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 161,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 162,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "signal-abrn1rf9",
+          "name": "OL_03",
+          "kind": "signal",
+          "at": {
+            "x": 46,
+            "y": 14,
+            "futureField": {
+              "n": 163,
+              "note": "from version 4"
+            }
+          },
+          "facing": "E",
+          "side": "right",
+          "signalTypeId": "builtin:main2",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              803
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 164,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 165,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-pq07rf8z",
+          "name": "OL_014",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 48,
+            "y": 14,
+            "futureField": {
+              "n": 166,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              14
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 167,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 168,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-2kb446di",
+          "name": "OL_023",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 8,
+            "y": 16,
+            "futureField": {
+              "n": 169,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              23
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 170,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 171,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-c3yygldg",
+          "name": "OL_018",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 14,
+            "y": 16,
+            "futureField": {
+              "n": 172,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              18
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 173,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 174,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-9lnsnuzx",
+          "name": "OL_003",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 18,
+            "y": 16,
+            "futureField": {
+              "n": 175,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              3
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 176,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 177,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-0jal7sn6",
+          "name": "OL_004",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 20,
+            "y": 16,
+            "futureField": {
+              "n": 178,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 179,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 180,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "signal-lj6ovv2y",
+          "name": "OL_04",
+          "kind": "signal",
+          "at": {
+            "x": 48,
+            "y": 16,
+            "futureField": {
+              "n": 181,
+              "note": "from version 4"
+            }
+          },
+          "facing": "E",
+          "side": "right",
+          "signalTypeId": "builtin:main2",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              804
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 182,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 183,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-yrxfv5we",
+          "name": "OL_032",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 16,
+            "y": 18,
+            "futureField": {
+              "n": 184,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "SW",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              32
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 185,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 186,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-wjnzrjuh",
+          "name": "OL_016",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 52,
+            "y": 18,
+            "futureField": {
+              "n": 187,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "SE",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              16
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 188,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 189,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-jjcwu91a",
+          "name": "OL_015",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 14,
+            "y": 20,
+            "futureField": {
+              "n": 190,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "NE",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              15
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 191,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 192,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-fumdildc",
+          "name": "OL_021",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 12,
+            "y": 22,
+            "futureField": {
+              "n": 193,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "NE",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              21
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 194,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 195,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-5q0swvtb",
+          "name": "OL_022",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 18,
+            "y": 22,
+            "futureField": {
+              "n": 196,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              22
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 197,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 198,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-3gvslg6c",
+          "name": "OL_034",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 56,
+            "y": 22,
+            "futureField": {
+              "n": 199,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "NW",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              34
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 200,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 201,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-f8vszo2i",
+          "name": "OL_035",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 58,
+            "y": 24,
+            "futureField": {
+              "n": 202,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              35
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 203,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 204,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-egk4j2yu",
+          "name": "OL_005",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 14,
+            "y": 26,
+            "futureField": {
+              "n": 205,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              5
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 206,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 207,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-giuzmh5g",
+          "name": "OL_011",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 18,
+            "y": 26,
+            "futureField": {
+              "n": 208,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              11
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 209,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 210,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-3njzb0nb",
+          "name": "OL_036",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 58,
+            "y": 26,
+            "futureField": {
+              "n": 211,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              36
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 212,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 213,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-5rzwou8o",
+          "name": "OL_033",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 56,
+            "y": 28,
+            "futureField": {
+              "n": 214,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "SW",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              33
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 215,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 216,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-3ncjfeaa",
+          "name": "OL_007",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 18,
+            "y": 30,
+            "futureField": {
+              "n": 217,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "NW",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              7
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 218,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 219,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-lusx8634",
+          "name": "OL_008",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 18,
+            "y": 32,
+            "futureField": {
+              "n": 220,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              8
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 221,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 222,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-2hhq4mmc",
+          "name": "OL_010",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 20,
+            "y": 32,
+            "futureField": {
+              "n": 223,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "SE",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              10
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 224,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 225,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-l2wkc4ey",
+          "name": "OL_026",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 52,
+            "y": 32,
+            "futureField": {
+              "n": 226,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              26
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 227,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 228,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-mp6xcbpu",
+          "name": "OL_028",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 54,
+            "y": 32,
+            "futureField": {
+              "n": 229,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              28
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 230,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 231,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-y63nfg9i",
+          "name": "OL_006",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 20,
+            "y": 34,
+            "futureField": {
+              "n": 232,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              6
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 233,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 234,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-70h1ivjl",
+          "name": "OL_012",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 22,
+            "y": 34,
+            "futureField": {
+              "n": 235,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              12
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 236,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 237,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-3e3lg4sc",
+          "name": "OL_027",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 52,
+            "y": 34,
+            "futureField": {
+              "n": 238,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              27
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 239,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 240,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-z8fmgyj4",
+          "name": "OL_040",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 30,
+            "y": 38,
+            "futureField": {
+              "n": 241,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              40
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 242,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 243,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-jb05zpyc",
+          "name": "OL_037",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 38,
+            "y": 38,
+            "futureField": {
+              "n": 244,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              37
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 245,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 246,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-59awz6xz",
+          "name": "OL_039",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 32,
+            "y": 40,
+            "futureField": {
+              "n": 247,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              39
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 248,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 249,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-c8aplaea",
+          "name": "OL_038",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 36,
+            "y": 40,
+            "futureField": {
+              "n": 250,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              38
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 251,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 252,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-3n6mitrx",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 7,
+            "futureField": {
+              "n": 253,
+              "note": "from version 4"
+            }
+          },
+          "text": "1",
+          "size": "small",
+          "futureField": {
+            "n": 254,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-ub1wvfh3",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 9,
+            "futureField": {
+              "n": 255,
+              "note": "from version 4"
+            }
+          },
+          "text": "2",
+          "size": "small",
+          "futureField": {
+            "n": 256,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-l16ya66h",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 13,
+            "futureField": {
+              "n": 257,
+              "note": "from version 4"
+            }
+          },
+          "text": "3",
+          "size": "small",
+          "futureField": {
+            "n": 258,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-u6gdf1ky",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 15,
+            "futureField": {
+              "n": 259,
+              "note": "from version 4"
+            }
+          },
+          "text": "4",
+          "size": "small",
+          "futureField": {
+            "n": 260,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-3jjob4bf",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 21,
+            "futureField": {
+              "n": 261,
+              "note": "from version 4"
+            }
+          },
+          "text": "7",
+          "size": "small",
+          "futureField": {
+            "n": 262,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-c1fi7tb6",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 23,
+            "futureField": {
+              "n": 263,
+              "note": "from version 4"
+            }
+          },
+          "text": "8",
+          "size": "small",
+          "futureField": {
+            "n": 264,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-jqgfavjl",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 25,
+            "futureField": {
+              "n": 265,
+              "note": "from version 4"
+            }
+          },
+          "text": "9",
+          "size": "small",
+          "futureField": {
+            "n": 266,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-wqfb6c4x",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 27,
+            "futureField": {
+              "n": 267,
+              "note": "from version 4"
+            }
+          },
+          "text": "10",
+          "size": "small",
+          "futureField": {
+            "n": 268,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-7olhrv2n",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 31,
+            "futureField": {
+              "n": 269,
+              "note": "from version 4"
+            }
+          },
+          "text": "11",
+          "size": "small",
+          "futureField": {
+            "n": 270,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-qpvookyt",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 34,
+            "y": 33,
+            "futureField": {
+              "n": 271,
+              "note": "from version 4"
+            }
+          },
+          "text": "12",
+          "size": "small",
+          "futureField": {
+            "n": 272,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-43htub70",
+          "name": "H 2",
+          "kind": "connector",
+          "at": {
+            "x": 63,
+            "y": 38,
+            "futureField": {
+              "n": 273,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ffbe00",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-78aa6la2",
+            "connectorId": "connector-r4f9pte6",
+            "futureField": {
+              "n": 274,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 275,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-xedg3alo",
+          "name": "H 1",
+          "kind": "connector",
+          "at": {
+            "x": 63,
+            "y": 40,
+            "futureField": {
+              "n": 276,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ff0000",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-78aa6la2",
+            "connectorId": "connector-j2cvvmf0",
+            "futureField": {
+              "n": 277,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 278,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-u51dax25",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 59,
+            "y": 1,
+            "futureField": {
+              "n": 279,
+              "note": "from version 4"
+            }
+          },
+          "direction": "SW",
+          "futureField": {
+            "n": 280,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-wh4rx8q8",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 61,
+            "y": 1,
+            "futureField": {
+              "n": 281,
+              "note": "from version 4"
+            }
+          },
+          "direction": "SW",
+          "futureField": {
+            "n": 282,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-9gc2xcio",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 61,
+            "y": 3,
+            "futureField": {
+              "n": 283,
+              "note": "from version 4"
+            }
+          },
+          "direction": "SW",
+          "futureField": {
+            "n": 284,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-ov5oif82",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 11,
+            "y": 30,
+            "futureField": {
+              "n": 285,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 286,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-ce8o0e75",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 11,
+            "y": 34,
+            "futureField": {
+              "n": 287,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 288,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-qb3ebzfn",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 61,
+            "y": 34,
+            "futureField": {
+              "n": 289,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 290,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-aeugrm01",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 61,
+            "y": 30,
+            "futureField": {
+              "n": 291,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 292,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-gdd3xeek",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 59,
+            "y": 18,
+            "futureField": {
+              "n": 293,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 294,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-g7pnu5y5",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 59,
+            "y": 14,
+            "futureField": {
+              "n": 295,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 296,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-1jwr4227",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": -1,
+            "y": 16,
+            "futureField": {
+              "n": 297,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 298,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-vff2lmpl",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": -1,
+            "y": 18,
+            "futureField": {
+              "n": 299,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 300,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-2g2jguv4",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 17,
+            "futureField": {
+              "n": 301,
+              "note": "from version 4"
+            }
+          },
+          "width": 30,
+          "height": 4,
+          "futureField": {
+            "n": 302,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-7zb52bjv",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 29,
+            "futureField": {
+              "n": 303,
+              "note": "from version 4"
+            }
+          },
+          "width": 32,
+          "height": 2,
+          "futureField": {
+            "n": 304,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-f83we4sj",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 35,
+            "futureField": {
+              "n": 305,
+              "note": "from version 4"
+            }
+          },
+          "width": 32,
+          "height": 1,
+          "futureField": {
+            "n": 306,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-nihwp7o2",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 11,
+            "futureField": {
+              "n": 307,
+              "note": "from version 4"
+            }
+          },
+          "width": 28,
+          "height": 2,
+          "futureField": {
+            "n": 308,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-ibufoyus",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 6,
+            "futureField": {
+              "n": 309,
+              "note": "from version 4"
+            }
+          },
+          "width": 28,
+          "height": 1,
+          "futureField": {
+            "n": 310,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-33h4i5tk",
+          "name": "OL_501",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 40,
+            "y": 38,
+            "futureField": {
+              "n": 311,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 312,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-aqj4xmzk",
+          "name": "OL_502",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 40,
+            "y": 40,
+            "futureField": {
+              "n": 313,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 314,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-fenb1uwj",
+          "name": "OL_502",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 28,
+            "y": 40,
+            "futureField": {
+              "n": 315,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 316,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-s1xa9nom",
+          "name": "OL_501",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 28,
+            "y": 38,
+            "futureField": {
+              "n": 317,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 318,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-8gk9el8g",
+          "name": "OL_493",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 7,
+            "y": 26,
+            "futureField": {
+              "n": 319,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 320,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-6vzfs87j",
+          "name": "OL_494",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 7,
+            "y": 28,
+            "futureField": {
+              "n": 321,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 322,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-gjci1uhr",
+          "name": "OL_485",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 11,
+            "y": 32,
+            "futureField": {
+              "n": 323,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 324,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-aqctxoxb",
+          "name": "OL_07",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 22,
+            "futureField": {
+              "n": 325,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 326,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-cva5v8jt",
+          "name": "OL_08",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 24,
+            "futureField": {
+              "n": 327,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 328,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-qhjjibqz",
+          "name": "OL_09",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 26,
+            "futureField": {
+              "n": 329,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 330,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-uqlg3k8x",
+          "name": "OL_10",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 28,
+            "futureField": {
+              "n": 331,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 332,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-96u9o6dm",
+          "name": "OL_07",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 22,
+            "futureField": {
+              "n": 333,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 334,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-c862fhk3",
+          "name": "OL_08",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 24,
+            "futureField": {
+              "n": 335,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 336,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-rfjhrte7",
+          "name": "OL_09",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 26,
+            "futureField": {
+              "n": 337,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 338,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-4slxp2ou",
+          "name": "OL_10",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 28,
+            "futureField": {
+              "n": 339,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 340,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-22vqs8w5",
+          "name": "OL_12",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 23,
+            "y": 34,
+            "futureField": {
+              "n": 341,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 342,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-dxcolq96",
+          "name": "OL_11",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 23,
+            "y": 32,
+            "futureField": {
+              "n": 343,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 344,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-0qcn6y7q",
+          "name": "OL_12",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 51,
+            "y": 34,
+            "futureField": {
+              "n": 345,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 346,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-vyo75fx4",
+          "name": "OL_11",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 51,
+            "y": 32,
+            "futureField": {
+              "n": 347,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 348,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-epmnj3li",
+          "name": "OL_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 47,
+            "y": 10,
+            "futureField": {
+              "n": 349,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 350,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-r0fzf72e",
+          "name": "OL_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 47,
+            "y": 8,
+            "futureField": {
+              "n": 351,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 352,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-gfpoft1i",
+          "name": "OL_02",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 21,
+            "y": 10,
+            "futureField": {
+              "n": 353,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 354,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-rrlen5vq",
+          "name": "OL_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 21,
+            "y": 8,
+            "futureField": {
+              "n": 355,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 356,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-nci077lx",
+          "name": "OL_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 21,
+            "y": 14,
+            "futureField": {
+              "n": 357,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 358,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-u6ahhzvo",
+          "name": "OL_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 21,
+            "y": 16,
+            "futureField": {
+              "n": 359,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 360,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-roy2oz4k",
+          "name": "OL_451",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 5,
+            "y": 13,
+            "futureField": {
+              "n": 361,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 362,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-ts666agr",
+          "name": "OL_480",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 6,
+            "y": 16,
+            "futureField": {
+              "n": 363,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 364,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-b2tbk96c",
+          "name": "OL_481",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 13,
+            "y": 18,
+            "futureField": {
+              "n": 365,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 366,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-y05t3om1",
+          "name": "OL_490",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 16,
+            "y": 30,
+            "futureField": {
+              "n": 367,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 368,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-gftze9pt",
+          "name": "OL_486",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 18,
+            "y": 34,
+            "futureField": {
+              "n": 369,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 370,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-bbj9d1p0",
+          "name": "OL_390",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 34,
+            "futureField": {
+              "n": 371,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 372,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-w7d9djsa",
+          "name": "OL_388",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 56,
+            "y": 30,
+            "futureField": {
+              "n": 373,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 374,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-g3o8qzi3",
+          "name": "OL_383",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 18,
+            "futureField": {
+              "n": 375,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 376,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-5ljvz08u",
+          "name": "OL_382",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 50,
+            "y": 14,
+            "futureField": {
+              "n": 377,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 378,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-jo1r28h4",
+          "name": "OL_681",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 54,
+            "y": 6,
+            "futureField": {
+              "n": 379,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 380,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-dizryehs",
+          "name": "OL_681",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 55,
+            "y": 7,
+            "futureField": {
+              "n": 381,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 382,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-yw194a3a",
+          "name": "OL_681",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 56,
+            "y": 8,
+            "futureField": {
+              "n": 383,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 384,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-n7vr95xn",
+          "name": "OL_389",
+          "kind": "track",
+          "points": [
+            {
+              "x": 55,
+              "y": 32,
+              "futureField": {
+                "n": 385,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 67,
+              "y": 32,
+              "futureField": {
+                "n": 386,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 387,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-x7if2k4k",
+          "name": "OL_365",
+          "kind": "track",
+          "points": [
+            {
+              "x": 59,
+              "y": 26,
+              "futureField": {
+                "n": 388,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 67,
+              "y": 26,
+              "futureField": {
+                "n": 389,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 390,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-vxnvpi0a",
+          "name": "OL_364",
+          "kind": "track",
+          "points": [
+            {
+              "x": 59,
+              "y": 24,
+              "futureField": {
+                "n": 391,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 67,
+              "y": 24,
+              "futureField": {
+                "n": 392,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 393,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-t0y2wqeh",
+          "name": "OL_364",
+          "kind": "connector",
+          "at": {
+            "x": 67,
+            "y": 24,
+            "futureField": {
+              "n": 394,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ff0000",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-r1tq8f4s",
+            "connectorId": "connector-kxrkx2fn",
+            "futureField": {
+              "n": 395,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 396,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-m0mptqyg",
+          "name": "OL_365",
+          "kind": "connector",
+          "at": {
+            "x": 67,
+            "y": 26,
+            "futureField": {
+              "n": 397,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ffbe00",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-r1tq8f4s",
+            "connectorId": "connector-hmdrbqqd",
+            "futureField": {
+              "n": 398,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 399,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-1b1p0q5k",
+          "name": "OL_389",
+          "kind": "connector",
+          "at": {
+            "x": 67,
+            "y": 32,
+            "futureField": {
+              "n": 400,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#00ff26",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-0xff2biq",
+            "futureField": {
+              "n": 401,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 402,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-kc5ftbtg",
+          "name": "OL_381",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 10,
+              "futureField": {
+                "n": 403,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 63,
+              "y": 10,
+              "futureField": {
+                "n": 404,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 68,
+              "y": 5,
+              "futureField": {
+                "n": 405,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 406,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-0xff2biq",
+          "name": "OL_381",
+          "kind": "connector",
+          "at": {
+            "x": 68,
+            "y": 5,
+            "futureField": {
+              "n": 407,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#00ff26",
+          "direction": "NE",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-1b1p0q5k",
+            "futureField": {
+              "n": 408,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 409,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-2rj51u3j",
+          "name": "OL_451",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": -17,
+            "y": 5,
+            "futureField": {
+              "n": 410,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 411,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 412,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-x1onux5z",
+          "name": "OL_485",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": -14,
+            "y": 32,
+            "futureField": {
+              "n": 413,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 414,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 415,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-l3rxyqvs",
+          "name": "OL_499",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": -24,
+            "y": 22,
+            "futureField": {
+              "n": 416,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "S",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 417,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 418,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-h052evva",
+          "name": "OL_485",
+          "kind": "track",
+          "points": [
+            {
+              "x": 17,
+              "y": 32,
+              "futureField": {
+                "n": 419,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -13,
+              "y": 32,
+              "futureField": {
+                "n": 420,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 421,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-piym6m1i",
+          "name": "Line",
+          "kind": "track",
+          "points": [
+            {
+              "x": -15,
+              "y": 31,
+              "futureField": {
+                "n": 422,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -23,
+              "y": 23,
+              "futureField": {
+                "n": 423,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 424,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-my90eczg",
+          "name": "Line",
+          "kind": "track",
+          "points": [
+            {
+              "x": -18,
+              "y": 6,
+              "futureField": {
+                "n": 425,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -24,
+              "y": 12,
+              "futureField": {
+                "n": 426,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -24,
+              "y": 21,
+              "futureField": {
+                "n": 427,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 428,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-3s2chjhl",
+          "name": "Line",
+          "kind": "track",
+          "points": [
+            {
+              "x": 7,
+              "y": 15,
+              "futureField": {
+                "n": 429,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -3,
+              "y": 5,
+              "futureField": {
+                "n": 430,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -16,
+              "y": 5,
+              "futureField": {
+                "n": 431,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 432,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-70c7ulmy",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": -18,
+              "y": 5,
+              "futureField": {
+                "n": 433,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -27,
+              "y": 5,
+              "futureField": {
+                "n": 434,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 435,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-4x5ncgxv",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": -15,
+              "y": 32,
+              "futureField": {
+                "n": 436,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -27,
+              "y": 32,
+              "futureField": {
+                "n": 437,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 438,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-zbtyy132",
+          "name": "",
+          "kind": "track",
+          "points": [
+            {
+              "x": -24,
+              "y": 23,
+              "futureField": {
+                "n": 439,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": -24,
+              "y": 35,
+              "futureField": {
+                "n": 440,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 441,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-0ywn3ru3",
+          "name": "",
+          "kind": "connector",
+          "at": {
+            "x": -27,
+            "y": 32,
+            "futureField": {
+              "n": 442,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 443,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-fvsuuf55",
+          "name": "",
+          "kind": "connector",
+          "at": {
+            "x": -24,
+            "y": 35,
+            "futureField": {
+              "n": 444,
+              "note": "from version 4"
+            }
+          },
+          "direction": "S",
+          "futureField": {
+            "n": 445,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-y987v3kx",
+          "name": "",
+          "kind": "connector",
+          "at": {
+            "x": -27,
+            "y": 5,
+            "futureField": {
+              "n": 446,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 447,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-qv6w3dn8",
+          "name": "OL_451",
+          "kind": "virtualPoint",
+          "at": {
+            "x": -15,
+            "y": 5,
+            "futureField": {
+              "n": 448,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 449,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-14sgp6c4",
+          "name": "OL_485",
+          "kind": "virtualPoint",
+          "at": {
+            "x": -12,
+            "y": 32,
+            "futureField": {
+              "n": 450,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 451,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-rdb6ax3s",
+          "name": "",
+          "kind": "virtualPoint",
+          "at": {
+            "x": -24,
+            "y": 20,
+            "futureField": {
+              "n": 452,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 453,
+            "note": "from version 4"
+          }
+        },
+        {
+          "kind": "turntable",
+          "id": "turntable-1",
+          "name": "TT",
+          "at": {
+            "x": 40,
+            "y": 20
+          },
+          "tracks": 24
+        },
+        {
+          "kind": "levelCrossing",
+          "id": "crossing-1",
+          "name": "LC 1",
+          "at": {
+            "x": 12,
+            "y": 4
+          },
+          "barriers": true
+        }
+      ],
+      "futureField": {
+        "n": 454,
+        "note": "from version 4"
+      }
+    },
+    {
+      "id": "view-r1tq8f4s",
+      "name": "inselburg-dettingen",
+      "areaId": "area-m5u112x6",
+      "elements": [
+        {
+          "id": "track-2u95t8h8",
+          "name": "INS_888",
+          "kind": "track",
+          "points": [
+            {
+              "x": 47,
+              "y": 2,
+              "futureField": {
+                "n": 455,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 40,
+              "y": 2,
+              "futureField": {
+                "n": 456,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 37,
+              "y": 5,
+              "futureField": {
+                "n": 457,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 458,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-vfrn09sj",
+          "name": "INS_887",
+          "kind": "track",
+          "points": [
+            {
+              "x": 39,
+              "y": 5,
+              "futureField": {
+                "n": 459,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 40,
+              "y": 4,
+              "futureField": {
+                "n": 460,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 43,
+              "y": 4,
+              "futureField": {
+                "n": 461,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 462,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-29h5guk9",
+          "name": "INS_806",
+          "kind": "track",
+          "points": [
+            {
+              "x": 31,
+              "y": 6,
+              "futureField": {
+                "n": 463,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 35,
+              "y": 6,
+              "futureField": {
+                "n": 464,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 465,
+            "note": "from version 4"
+          }
+        },
+        {
+          "kind": "turntable",
+          "id": "turntable-2",
+          "name": "TT 2",
+          "at": {
+            "x": 2,
+            "y": 2
+          }
+        },
+        {
+          "id": "track-suzn4fvx",
+          "name": "INS_886",
+          "kind": "track",
+          "points": [
+            {
+              "x": 39,
+              "y": 6,
+              "futureField": {
+                "n": 466,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 43,
+              "y": 6,
+              "futureField": {
+                "n": 467,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 468,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-5ml1iji0",
+          "name": "INS_05",
+          "kind": "track",
+          "points": [
+            {
+              "x": 25,
+              "y": 9,
+              "futureField": {
+                "n": 469,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 26,
+              "y": 8,
+              "futureField": {
+                "n": 470,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 29,
+              "y": 8,
+              "futureField": {
+                "n": 471,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 472,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-9v1iwi7j",
+          "name": "INS_805",
+          "kind": "track",
+          "points": [
+            {
+              "x": 31,
+              "y": 8,
+              "futureField": {
+                "n": 473,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 35,
+              "y": 8,
+              "futureField": {
+                "n": 474,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 475,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-swaccf98",
+          "name": "INS_885",
+          "kind": "track",
+          "points": [
+            {
+              "x": 39,
+              "y": 8,
+              "futureField": {
+                "n": 476,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 43,
+              "y": 8,
+              "futureField": {
+                "n": 477,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 478,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-sthmzfyz",
+          "name": "INS_04",
+          "kind": "track",
+          "points": [
+            {
+              "x": 25,
+              "y": 10,
+              "futureField": {
+                "n": 479,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 33,
+              "y": 10,
+              "futureField": {
+                "n": 480,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 481,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-3mfd2fgi",
+          "name": "INS_894",
+          "kind": "track",
+          "points": [
+            {
+              "x": 35,
+              "y": 10,
+              "futureField": {
+                "n": 482,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 39,
+              "y": 10,
+              "futureField": {
+                "n": 483,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 484,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-pegvs4sc",
+          "name": "INS_804",
+          "kind": "track",
+          "points": [
+            {
+              "x": 41,
+              "y": 10,
+              "futureField": {
+                "n": 485,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 47,
+              "y": 10,
+              "futureField": {
+                "n": 486,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 487,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-stg7y3jf",
+          "name": "INS_803",
+          "kind": "track",
+          "points": [
+            {
+              "x": 11,
+              "y": 12,
+              "futureField": {
+                "n": 488,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 21,
+              "y": 12,
+              "futureField": {
+                "n": 489,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 490,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-xeouiuhs",
+          "name": "INS_814",
+          "kind": "track",
+          "points": [
+            {
+              "x": 41,
+              "y": 11,
+              "futureField": {
+                "n": 491,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 43,
+              "y": 13,
+              "futureField": {
+                "n": 492,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 493,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-pn9c9td7",
+          "name": "INS_03",
+          "kind": "track",
+          "points": [
+            {
+              "x": 21,
+              "y": 14,
+              "futureField": {
+                "n": 494,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 43,
+              "y": 14,
+              "futureField": {
+                "n": 495,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 496,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-bpu9f8d3",
+          "name": "INS_802",
+          "kind": "track",
+          "points": [
+            {
+              "x": 45,
+              "y": 14,
+              "futureField": {
+                "n": 497,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 52,
+              "y": 14,
+              "futureField": {
+                "n": 498,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 499,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-rgbghdmh",
+          "name": "INS_02",
+          "kind": "track",
+          "points": [
+            {
+              "x": 21,
+              "y": 16,
+              "futureField": {
+                "n": 500,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 41,
+              "y": 16,
+              "futureField": {
+                "n": 501,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 502,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-ct5n1m11",
+          "name": "INS_801",
+          "kind": "track",
+          "points": [
+            {
+              "x": 43,
+              "y": 16,
+              "futureField": {
+                "n": 503,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 52,
+              "y": 16,
+              "futureField": {
+                "n": 504,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 505,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-lylu96yo",
+          "name": "INS_800",
+          "kind": "track",
+          "points": [
+            {
+              "x": 13,
+              "y": 18,
+              "futureField": {
+                "n": 506,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 21,
+              "y": 18,
+              "futureField": {
+                "n": 507,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 508,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-1udn6p16",
+          "name": "INS_01",
+          "kind": "track",
+          "points": [
+            {
+              "x": 23,
+              "y": 18,
+              "futureField": {
+                "n": 509,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 39,
+              "y": 18,
+              "futureField": {
+                "n": 510,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 511,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-vi0kpmi8",
+          "name": "INS_890",
+          "kind": "track",
+          "points": [
+            {
+              "x": 41,
+              "y": 18,
+              "futureField": {
+                "n": 512,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 45,
+              "y": 18,
+              "futureField": {
+                "n": 513,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 514,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-gov3s15h",
+          "name": "INS_197",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 36,
+            "y": 6,
+            "futureField": {
+              "n": 515,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 516,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 517,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-v1si5yzw",
+          "name": "INS_198",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 38,
+            "y": 6,
+            "futureField": {
+              "n": 518,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 519,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 520,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-58jbwgo0",
+          "name": "INS_195",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 36,
+            "y": 8,
+            "futureField": {
+              "n": 521,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 522,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 523,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-1ld3u8za",
+          "name": "INS_196",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 38,
+            "y": 8,
+            "futureField": {
+              "n": 524,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 525,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 526,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-f9ryvkcs",
+          "name": "INS_194",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 24,
+            "y": 10,
+            "futureField": {
+              "n": 527,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "NE",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 528,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 529,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-ecbipytt",
+          "name": "INS_106",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 34,
+            "y": 10,
+            "futureField": {
+              "n": 530,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              106
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 531,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 532,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-5wmh0vl9",
+          "name": "INS_194",
+          "kind": "turnout",
+          "type": "doubleSlip",
+          "at": {
+            "x": 40,
+            "y": 10,
+            "futureField": {
+              "n": 533,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "SE",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 534,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 535,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-qpctmpaz",
+          "name": "INS_101",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 22,
+            "y": 12,
+            "futureField": {
+              "n": 536,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "SW",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              101
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 537,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 538,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-mbgf1jk9",
+          "name": "INS_103",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 20,
+            "y": 14,
+            "futureField": {
+              "n": 539,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              103
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 540,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 541,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-abph7vhm",
+          "name": "INS_105",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 44,
+            "y": 14,
+            "futureField": {
+              "n": 542,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              105
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 543,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 544,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-iyy6clhv",
+          "name": "INS_102",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 20,
+            "y": 16,
+            "futureField": {
+              "n": 545,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              102
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 546,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 547,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-ubt8y9yp",
+          "name": "INS_107",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 42,
+            "y": 16,
+            "futureField": {
+              "n": 548,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              107
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 549,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 550,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-shv1ur2v",
+          "name": "INS_190",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 22,
+            "y": 18,
+            "futureField": {
+              "n": 551,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 552,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 553,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-sknue4fm",
+          "name": "INS_191",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 40,
+            "y": 18,
+            "futureField": {
+              "n": 554,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "manual",
+            "futureField": {
+              "n": 555,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 556,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-433pg38b",
+          "name": "DEN_202",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 27,
+            "y": 30,
+            "futureField": {
+              "n": 557,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              202
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 558,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 559,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-1av0o8yj",
+          "name": "DEN_201",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 29,
+            "y": 30,
+            "futureField": {
+              "n": 560,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              201
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 561,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 562,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-5u986owz",
+          "name": "DEN_204",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 27,
+            "y": 32,
+            "futureField": {
+              "n": 563,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              204
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 564,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 565,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-hhcf04r5",
+          "name": "DEN_203",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 29,
+            "y": 32,
+            "futureField": {
+              "n": 566,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              203
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 567,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 568,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-hmdrbqqd",
+          "name": "INS_802",
+          "kind": "connector",
+          "at": {
+            "x": 52,
+            "y": 14,
+            "futureField": {
+              "n": 569,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ffbe00",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-m0mptqyg",
+            "futureField": {
+              "n": 570,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 571,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-kxrkx2fn",
+          "name": "INS_801",
+          "kind": "connector",
+          "at": {
+            "x": 52,
+            "y": 16,
+            "futureField": {
+              "n": 572,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ff0000",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-t0y2wqeh",
+            "futureField": {
+              "n": 573,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 574,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-tcvzsy4v",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 32,
+            "y": 9,
+            "futureField": {
+              "n": 575,
+              "note": "from version 4"
+            }
+          },
+          "text": "4",
+          "size": "small",
+          "futureField": {
+            "n": 576,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-6w3d530l",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 32,
+            "y": 13,
+            "futureField": {
+              "n": 577,
+              "note": "from version 4"
+            }
+          },
+          "text": "3",
+          "size": "small",
+          "futureField": {
+            "n": 578,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-ctuda0oj",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 32,
+            "y": 15,
+            "futureField": {
+              "n": 579,
+              "note": "from version 4"
+            }
+          },
+          "text": "2",
+          "size": "small",
+          "futureField": {
+            "n": 580,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-myr9reyr",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 32,
+            "y": 17,
+            "futureField": {
+              "n": 581,
+              "note": "from version 4"
+            }
+          },
+          "text": "1",
+          "size": "small",
+          "futureField": {
+            "n": 582,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-5m3jie2c",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 11,
+            "y": 12,
+            "futureField": {
+              "n": 583,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 584,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-ybzybxsw",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 13,
+            "y": 18,
+            "futureField": {
+              "n": 585,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 586,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-n1cjw3nl",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 29,
+            "y": 8,
+            "futureField": {
+              "n": 587,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 588,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-ec9gdaei",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 31,
+            "y": 8,
+            "futureField": {
+              "n": 589,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 590,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-13gbq7p2",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 31,
+            "y": 6,
+            "futureField": {
+              "n": 591,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 592,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-kmnruxkm",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 43,
+            "y": 4,
+            "futureField": {
+              "n": 593,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 594,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-h0kekaeg",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 43,
+            "y": 6,
+            "futureField": {
+              "n": 595,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 596,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-etm7wmz1",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 43,
+            "y": 8,
+            "futureField": {
+              "n": 597,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 598,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-x9s16247",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 47,
+            "y": 10,
+            "futureField": {
+              "n": 599,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 600,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-w9q7yacm",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 47,
+            "y": 2,
+            "futureField": {
+              "n": 601,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 602,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-ixwgljv2",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 45,
+            "y": 18,
+            "futureField": {
+              "n": 603,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 604,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-r6o032au",
+          "name": "INS_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 39,
+            "y": 18,
+            "futureField": {
+              "n": 605,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 606,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-jbgvo0yl",
+          "name": "INS_02",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 39,
+            "y": 16,
+            "futureField": {
+              "n": 607,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 608,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-gr28h15f",
+          "name": "INS_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 41,
+            "y": 14,
+            "futureField": {
+              "n": 609,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 610,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-uay0u9d9",
+          "name": "INS_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 38,
+            "y": 10,
+            "futureField": {
+              "n": 611,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 612,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-4oyhsi37",
+          "name": "INS_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 26,
+            "y": 10,
+            "futureField": {
+              "n": 613,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 614,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-nyscxvl4",
+          "name": "INS_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 23,
+            "y": 18,
+            "futureField": {
+              "n": 615,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 616,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-fiiwdl6w",
+          "name": "INS_92",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 23,
+            "y": 16,
+            "futureField": {
+              "n": 617,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 618,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-t3vw6rws",
+          "name": "INS_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 23,
+            "y": 14,
+            "futureField": {
+              "n": 619,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 620,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-66cpnpzc",
+          "name": "DEN_912",
+          "kind": "track",
+          "points": [
+            {
+              "x": 19,
+              "y": 14,
+              "futureField": {
+                "n": 621,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 11,
+              "y": 14,
+              "futureField": {
+                "n": 622,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 6,
+              "y": 19,
+              "futureField": {
+                "n": 623,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 6,
+              "y": 28,
+              "futureField": {
+                "n": 624,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 10,
+              "y": 32,
+              "futureField": {
+                "n": 625,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 26,
+              "y": 32,
+              "futureField": {
+                "n": 626,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 627,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-p97k3uo6",
+          "name": "DEN_911",
+          "kind": "track",
+          "points": [
+            {
+              "x": 26,
+              "y": 30,
+              "futureField": {
+                "n": 628,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 11,
+              "y": 30,
+              "futureField": {
+                "n": 629,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 8,
+              "y": 27,
+              "futureField": {
+                "n": 630,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 8,
+              "y": 20,
+              "futureField": {
+                "n": 631,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 12,
+              "y": 16,
+              "futureField": {
+                "n": 632,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 19,
+              "y": 16,
+              "futureField": {
+                "n": 633,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 634,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-4w44e2ae",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 29,
+            "futureField": {
+              "n": 635,
+              "note": "from version 4"
+            }
+          },
+          "width": 6,
+          "height": 1,
+          "futureField": {
+            "n": 636,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-fyab32hw",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 20,
+            "y": 32,
+            "futureField": {
+              "n": 637,
+              "note": "from version 4"
+            }
+          },
+          "width": 6,
+          "height": 1,
+          "futureField": {
+            "n": 638,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-pnm5ueto",
+          "name": "DEN_002",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 32,
+            "futureField": {
+              "n": 639,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 640,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-wts9u0nv",
+          "name": "DEN_001",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 26,
+            "y": 30,
+            "futureField": {
+              "n": 641,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 642,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-u3gzrbx3",
+          "name": "DEN_901",
+          "kind": "track",
+          "points": [
+            {
+              "x": 30,
+              "y": 30,
+              "futureField": {
+                "n": 643,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 33,
+              "y": 30,
+              "futureField": {
+                "n": 644,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 645,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-t2irjlfn",
+          "name": "DEN_902",
+          "kind": "track",
+          "points": [
+            {
+              "x": 30,
+              "y": 32,
+              "futureField": {
+                "n": 646,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 33,
+              "y": 32,
+              "futureField": {
+                "n": 647,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 648,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-mzl7j15t",
+          "name": "DEN_901",
+          "kind": "connector",
+          "at": {
+            "x": 33,
+            "y": 30,
+            "futureField": {
+              "n": 649,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ff0000",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-78aa6la2",
+            "connectorId": "connector-f2ifo6yj",
+            "futureField": {
+              "n": 650,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 651,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-b7uuwnx1",
+          "name": "DEN_902",
+          "kind": "connector",
+          "at": {
+            "x": 33,
+            "y": 32,
+            "futureField": {
+              "n": 652,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ffbe00",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-78aa6la2",
+            "connectorId": "connector-yn33ydjv",
+            "futureField": {
+              "n": 653,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 654,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-0dndrfal",
+          "name": "INS_800",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 18,
+            "futureField": {
+              "n": 655,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 656,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-i3e5xi8g",
+          "name": "INS_803",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 20,
+            "y": 12,
+            "futureField": {
+              "n": 657,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 658,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-oqrw13m4",
+          "name": "INS_05",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 26,
+            "y": 8,
+            "futureField": {
+              "n": 659,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 660,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-sr4omedl",
+          "name": "",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 42,
+            "y": 10,
+            "futureField": {
+              "n": 661,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 662,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-nx5ksd83",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 24,
+            "y": 11,
+            "futureField": {
+              "n": 663,
+              "note": "from version 4"
+            }
+          },
+          "width": 16,
+          "height": 2,
+          "futureField": {
+            "n": 664,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-7u917h1h",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 23,
+            "y": 19,
+            "futureField": {
+              "n": 665,
+              "note": "from version 4"
+            }
+          },
+          "width": 17,
+          "height": 1,
+          "futureField": {
+            "n": 666,
+            "note": "from version 4"
+          }
+        }
+      ],
+      "futureField": {
+        "n": 667,
+        "note": "from version 4"
+      }
+    },
+    {
+      "id": "view-78aa6la2",
+      "name": "Sissach",
+      "areaId": "area-r5qestfp",
+      "elements": [
+        {
+          "id": "track-u5ty8476",
+          "name": "SS_200",
+          "kind": "track",
+          "points": [
+            {
+              "x": 50,
+              "y": 21,
+              "futureField": {
+                "n": 668,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 46,
+              "y": 21,
+              "futureField": {
+                "n": 669,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 670,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-bzj7sxub",
+          "name": "SS_01",
+          "kind": "track",
+          "points": [
+            {
+              "x": 44,
+              "y": 21,
+              "futureField": {
+                "n": 671,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 24,
+              "y": 21,
+              "futureField": {
+                "n": 672,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 673,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-p50gpzdq",
+          "name": "SS_100",
+          "kind": "track",
+          "points": [
+            {
+              "x": 22,
+              "y": 21,
+              "futureField": {
+                "n": 674,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 18,
+              "y": 21,
+              "futureField": {
+                "n": 675,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 676,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-i3o9g6m9",
+          "name": "SS_201",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 19,
+              "futureField": {
+                "n": 677,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 48,
+              "y": 19,
+              "futureField": {
+                "n": 678,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 679,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-rwr5w4aj",
+          "name": "SS_02",
+          "kind": "track",
+          "points": [
+            {
+              "x": 46,
+              "y": 19,
+              "futureField": {
+                "n": 680,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 22,
+              "y": 19,
+              "futureField": {
+                "n": 681,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 682,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-dxj2eook",
+          "name": "SS_202",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 17,
+              "futureField": {
+                "n": 683,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 48,
+              "y": 17,
+              "futureField": {
+                "n": 684,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 685,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-ujhscwmg",
+          "name": "SS_03",
+          "kind": "track",
+          "points": [
+            {
+              "x": 46,
+              "y": 17,
+              "futureField": {
+                "n": 686,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 22,
+              "y": 17,
+              "futureField": {
+                "n": 687,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 688,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-f6nwzbeh",
+          "name": "SS_203",
+          "kind": "track",
+          "points": [
+            {
+              "x": 50,
+              "y": 15,
+              "futureField": {
+                "n": 689,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 46,
+              "y": 15,
+              "futureField": {
+                "n": 690,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 691,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-309uzmew",
+          "name": "SS_04",
+          "kind": "track",
+          "points": [
+            {
+              "x": 44,
+              "y": 15,
+              "futureField": {
+                "n": 692,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 24,
+              "y": 15,
+              "futureField": {
+                "n": 693,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 694,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-qvzq35af",
+          "name": "SS_103",
+          "kind": "track",
+          "points": [
+            {
+              "x": 22,
+              "y": 15,
+              "futureField": {
+                "n": 695,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 18,
+              "y": 15,
+              "futureField": {
+                "n": 696,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 697,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-jie7iyfk",
+          "name": "SS_304",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 45,
+            "y": 21,
+            "futureField": {
+              "n": 698,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              304
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 699,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 700,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-721ke1bw",
+          "name": "SS_307",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 23,
+            "y": 21,
+            "futureField": {
+              "n": 701,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              307
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 702,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 703,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-ksu7r9n7",
+          "name": "SS_303",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 47,
+            "y": 19,
+            "futureField": {
+              "n": 704,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              303
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 705,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 706,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-sfhnxnl2",
+          "name": "SS_305",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 21,
+            "y": 19,
+            "futureField": {
+              "n": 707,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              305
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 708,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 709,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-b88c3du0",
+          "name": "SS_310",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 17,
+            "y": 19,
+            "futureField": {
+              "n": 710,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              310
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 711,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 712,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-mrpz8l7q",
+          "name": "SS_312",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 15,
+            "y": 19,
+            "futureField": {
+              "n": 713,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              312
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 714,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 715,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-p1jjhdlw",
+          "name": "SS_302",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 47,
+            "y": 17,
+            "futureField": {
+              "n": 716,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              302
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 717,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 718,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-2w7tjjua",
+          "name": "SS_306",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 21,
+            "y": 17,
+            "futureField": {
+              "n": 719,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              306
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 720,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 721,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-qzi2w4cb",
+          "name": "SS_309",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 17,
+            "y": 17,
+            "futureField": {
+              "n": 722,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              309
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 723,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 724,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-8zulhvoh",
+          "name": "SS_311",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 15,
+            "y": 17,
+            "futureField": {
+              "n": 725,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              311
+            ],
+            "invert": false,
+            "futureField": {
+              "n": 726,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 727,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-c06iaplh",
+          "name": "SS_301",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 45,
+            "y": 15,
+            "futureField": {
+              "n": 728,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              301
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 729,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 730,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "turnout-p0l36lbj",
+          "name": "SS_308",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 23,
+            "y": 15,
+            "futureField": {
+              "n": 731,
+              "note": "from version 4"
+            }
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              308
+            ],
+            "invert": true,
+            "futureField": {
+              "n": 732,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 733,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-yn33ydjv",
+          "name": "SS_202",
+          "kind": "connector",
+          "at": {
+            "x": 53,
+            "y": 17,
+            "futureField": {
+              "n": 734,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ffbe00",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-r1tq8f4s",
+            "connectorId": "connector-b7uuwnx1",
+            "futureField": {
+              "n": 735,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 736,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-f2ifo6yj",
+          "name": "SS_201",
+          "kind": "connector",
+          "at": {
+            "x": 53,
+            "y": 19,
+            "futureField": {
+              "n": 737,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ff0000",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-r1tq8f4s",
+            "connectorId": "connector-mzl7j15t",
+            "futureField": {
+              "n": 738,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 739,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-ei4kzy1e",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 22,
+            "futureField": {
+              "n": 740,
+              "note": "from version 4"
+            }
+          },
+          "text": "1",
+          "size": "small",
+          "futureField": {
+            "n": 741,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-w1m9dfrf",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 20,
+            "futureField": {
+              "n": 742,
+              "note": "from version 4"
+            }
+          },
+          "text": "2",
+          "size": "small",
+          "futureField": {
+            "n": 743,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-yqp0o06t",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 18,
+            "futureField": {
+              "n": 744,
+              "note": "from version 4"
+            }
+          },
+          "text": "3",
+          "size": "small",
+          "futureField": {
+            "n": 745,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "label-sm1n7zd3",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 16,
+            "futureField": {
+              "n": 746,
+              "note": "from version 4"
+            }
+          },
+          "text": "4",
+          "size": "small",
+          "futureField": {
+            "n": 747,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-lw3pb86x",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 50,
+            "y": 21,
+            "futureField": {
+              "n": 748,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 749,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-nyhna7uk",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 50,
+            "y": 15,
+            "futureField": {
+              "n": 750,
+              "note": "from version 4"
+            }
+          },
+          "direction": "W",
+          "futureField": {
+            "n": 751,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-bxtheaxo",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 18,
+            "y": 15,
+            "futureField": {
+              "n": 752,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 753,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "stop-t40d86jx",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 18,
+            "y": 21,
+            "futureField": {
+              "n": 754,
+              "note": "from version 4"
+            }
+          },
+          "direction": "E",
+          "futureField": {
+            "n": 755,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-fjlkqlbe",
+          "name": "SS_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 21,
+            "futureField": {
+              "n": 756,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 757,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-5c617l3a",
+          "name": "SS_02",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 19,
+            "futureField": {
+              "n": 758,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 759,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-zmd15cew",
+          "name": "SS_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 17,
+            "futureField": {
+              "n": 760,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 761,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-le4j8ckn",
+          "name": "SS_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 15,
+            "futureField": {
+              "n": 762,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 763,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-9osoxjhy",
+          "name": "SS_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 15,
+            "futureField": {
+              "n": 764,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 765,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-uakhfs8q",
+          "name": "SS_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 17,
+            "futureField": {
+              "n": 766,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 767,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-s3dpqo65",
+          "name": "SS_02",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 19,
+            "futureField": {
+              "n": 768,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 769,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "point-x6mp414o",
+          "name": "SS_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 21,
+            "futureField": {
+              "n": 770,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 771,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-fq88cmk1",
+          "name": "SS_101",
+          "kind": "track",
+          "points": [
+            {
+              "x": 20,
+              "y": 19,
+              "futureField": {
+                "n": 772,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 18,
+              "y": 19,
+              "futureField": {
+                "n": 773,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 774,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-27bx60x5",
+          "name": "SS_102",
+          "kind": "track",
+          "points": [
+            {
+              "x": 20,
+              "y": 17,
+              "futureField": {
+                "n": 775,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 18,
+              "y": 17,
+              "futureField": {
+                "n": 776,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 777,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-8fcnwkar",
+          "name": "SS_101",
+          "kind": "track",
+          "points": [
+            {
+              "x": 14,
+              "y": 19,
+              "futureField": {
+                "n": 778,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 7,
+              "y": 19,
+              "futureField": {
+                "n": 779,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 780,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "track-4z93msbu",
+          "name": "SS_102",
+          "kind": "track",
+          "points": [
+            {
+              "x": 14,
+              "y": 17,
+              "futureField": {
+                "n": 781,
+                "note": "from version 4"
+              }
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "futureField": {
+                "n": 782,
+                "note": "from version 4"
+              }
+            }
+          ],
+          "futureField": {
+            "n": 783,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-j2cvvmf0",
+          "name": "SS_101",
+          "kind": "connector",
+          "at": {
+            "x": 7,
+            "y": 19,
+            "futureField": {
+              "n": 784,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ff0000",
+          "direction": "W",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-xedg3alo",
+            "futureField": {
+              "n": 785,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 786,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "connector-r4f9pte6",
+          "name": "SS_102",
+          "kind": "connector",
+          "at": {
+            "x": 7,
+            "y": 17,
+            "futureField": {
+              "n": 787,
+              "note": "from version 4"
+            }
+          },
+          "textColor": "#ffbe00",
+          "direction": "W",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-43htub70",
+            "futureField": {
+              "n": 788,
+              "note": "from version 4"
+            }
+          },
+          "futureField": {
+            "n": 789,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-onhc9rwl",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 24,
+            "y": 22,
+            "futureField": {
+              "n": 790,
+              "note": "from version 4"
+            }
+          },
+          "width": 20,
+          "height": 1,
+          "futureField": {
+            "n": 791,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "platform-pb6z6rn0",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 24,
+            "y": 13,
+            "futureField": {
+              "n": 792,
+              "note": "from version 4"
+            }
+          },
+          "width": 20,
+          "height": 1,
+          "futureField": {
+            "n": 793,
+            "note": "from version 4"
+          }
+        }
+      ],
+      "futureField": {
+        "n": 794,
+        "note": "from version 4"
+      }
+    }
+  ],
+  "arrangements": [
+    {
+      "id": "arrangement-qhbfnop2",
+      "name": "Sissach + Inselburg",
+      "frames": [
+        {
+          "id": "frame-18b1lcwt",
+          "viewId": "view-78aa6la2",
+          "x": -2,
+          "y": 26,
+          "width": 53,
+          "height": 14,
+          "rotation": 0,
+          "futureField": {
+            "n": 795,
+            "note": "from version 4"
+          }
+        },
+        {
+          "id": "frame-5j5cyqpj",
+          "viewId": "view-r1tq8f4s",
+          "x": -2,
+          "y": -2,
+          "width": 60,
+          "height": 28,
+          "rotation": 0,
+          "futureField": {
+            "n": 796,
+            "note": "from version 4"
+          }
+        }
+      ],
+      "lines": [],
+      "futureField": {
+        "n": 797,
+        "note": "from version 4"
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-y3jx4plk",
+      "name": "olten",
+      "level": 2,
+      "futureField": {
+        "n": 798,
+        "note": "from version 4"
+      }
+    },
+    {
+      "id": "area-m5u112x6",
+      "name": "inselburg-dettingen",
+      "level": 2,
+      "futureField": {
+        "n": 799,
+        "note": "from version 4"
+      }
+    },
+    {
+      "id": "area-r5qestfp",
+      "name": "Sissach",
+      "level": 2,
+      "futureField": {
+        "n": 800,
+        "note": "from version 4"
+      }
+    }
+  ],
+  "blocks": [],
+  "signalTypes": [],
+  "routes": [],
+  "futureField": {
+    "n": 801,
+    "note": "from version 4"
+  },
+  "minReaderVersion": 3,
+  "previousIds": [
+    "club-layout"
+  ],
+  "timetables": [
+    {
+      "id": "tt-1",
+      "name": "Weekday",
+      "entries": [
+        {
+          "train": "101",
+          "at": "08:15"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "line-pun",
+      "name": "Punainen",
+      "shortName": "Pun",
+      "color": "#d0312d",
+      "exits": [],
+      "loop": true,
+      "futureField": 1
+    }
+  ]
+}
