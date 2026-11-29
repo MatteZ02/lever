@@ -80,7 +80,7 @@ export const RouteOverlay = ({
     const inView = project.views
       .find((view) => view.id === viewId)
       ?.elements.some((e) => e.id === id);
-    return element && inView && 'at' in element ? [element.at] : [];
+    return element && inView && element.kind !== 'track' ? [element.at] : [];
   });
   return (
     <g pointerEvents="none">

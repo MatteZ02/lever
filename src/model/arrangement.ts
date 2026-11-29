@@ -8,6 +8,7 @@
 import {Bounds, GridPoint, rotatePoint90} from './geometry';
 import {
   Arrangement,
+  isExitPoint,
   LinePoint,
   newId,
   Project,
@@ -268,7 +269,7 @@ const withoutDeadLines = (
       ...line,
       points: line.points.filter(
         (point) =>
-          !('frameId' in point) ||
+          !isExitPoint(point) ||
           (frameIds.has(point.frameId) && point.frameId !== releasedFrame),
       ),
     }))
@@ -337,7 +338,7 @@ export const resolveLinePoint = (
   const frame = arrangement.frames.find((f) => f.id === point.frameId);
   const view = project.views.find((v) => v.id === frame?.viewId);
   const connector = view?.elements.find((e) => e.id === point.connectorId);
-  return frame && view && connector && 'at' in connector
+  return frame && view && connector && connector.kind !== 'track'
     ? toView(frameTransform(frame, view), connector.at)
     : undefined;
 };

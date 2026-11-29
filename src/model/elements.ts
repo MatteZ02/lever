@@ -49,7 +49,7 @@ const output = z.union([z.literal(1), z.literal(2)]);
 
 // One output of one of the element's addresses: address index into the
 // element's `addresses`, and output 1 or 2.
-export const outputRefSchema = z.object({
+export const outputRefSchema = z.looseObject({
   address: z.number().int().min(0).max(3),
   output,
 });
@@ -62,15 +62,15 @@ export type OutputRef = z.infer<typeof outputRefSchema>;
 //   outputs; `invert` swaps output 1 and 2 everywhere.
 // - extended: one extended accessory address (FW 1.40+), value per aspect.
 export const accessoryControlSchema = z.discriminatedUnion('kind', [
-  z.object({kind: z.literal('manual')}),
-  z.object({
+  z.looseObject({kind: z.literal('manual')}),
+  z.looseObject({
     kind: z.literal('dcc'),
     addresses: z.array(accessoryAddressSchema).max(4),
     invert: z.boolean().default(false),
     pulseMs: pulseMsSchema.optional(),
     outputMap: z.record(z.string(), z.array(outputRefSchema)).optional(),
   }),
-  z.object({
+  z.looseObject({
     kind: z.literal('extended'),
     address: extAccessoryAddressSchema,
     valueMap: z.record(z.string(), z.number().int().min(0).max(255)).optional(),
@@ -85,7 +85,7 @@ const base = {
   areaId: idSchema.optional(),
 };
 
-export const trackSchema = z.object({
+export const trackSchema = z.looseObject({
   ...base,
   kind: z.literal('track'),
   // Corners only; every step horizontal, vertical or 45°.
@@ -105,7 +105,7 @@ export const TURNOUT_TYPES = [
 export const turnoutTypeSchema = z.enum(TURNOUT_TYPES);
 export type TurnoutType = z.infer<typeof turnoutTypeSchema>;
 
-export const turnoutSchema = z.object({
+export const turnoutSchema = z.looseObject({
   ...base,
   kind: z.literal('turnout'),
   type: turnoutTypeSchema,
@@ -118,7 +118,7 @@ export const turnoutSchema = z.object({
   positionFeedback: z.record(z.string(), feedbackInputRefSchema).optional(),
 });
 
-export const signalSchema = z.object({
+export const signalSchema = z.looseObject({
   ...base,
   kind: z.literal('signal'),
   at: gridPointSchema,
@@ -131,7 +131,7 @@ export const signalSchema = z.object({
   distantFor: idSchema.optional(),
 });
 
-export const bufferStopSchema = z.object({
+export const bufferStopSchema = z.looseObject({
   ...base,
   kind: z.literal('bufferStop'),
   at: gridPointSchema,
@@ -139,7 +139,7 @@ export const bufferStopSchema = z.object({
   direction: directionSchema,
 });
 
-export const virtualPointSchema = z.object({
+export const virtualPointSchema = z.looseObject({
   ...base,
   kind: z.literal('virtualPoint'),
   at: gridPointSchema,
@@ -147,7 +147,7 @@ export const virtualPointSchema = z.object({
 
 // Where the drawn layout ends: an exit paired with an entry in another view,
 // or unpaired where the unmapped line begins (FULL-3).
-export const stationConnectorSchema = z.object({
+export const stationConnectorSchema = z.looseObject({
   ...base,
   kind: z.literal('connector'),
   at: gridPointSchema,
@@ -155,12 +155,14 @@ export const stationConnectorSchema = z.object({
   textColor: textColorSchema.optional(),
   // The direction out of the view.
   direction: directionSchema,
-  pairedWith: z.object({viewId: idSchema, connectorId: idSchema}).optional(),
+  pairedWith: z
+    .looseObject({viewId: idSchema, connectorId: idSchema})
+    .optional(),
 });
 
 // Generic accessory: uncoupler track, light, … (ACC-1). Momentary sends a
 // pulse on output 2 (or 1 if inverted); toggle switches between outputs.
-export const genericAccessorySchema = z.object({
+export const genericAccessorySchema = z.looseObject({
   ...base,
   kind: z.literal('accessory'),
   at: gridPointSchema,
@@ -169,7 +171,7 @@ export const genericAccessorySchema = z.object({
   control: accessoryControlSchema.default({kind: 'manual'}),
 });
 
-export const labelSchema = z.object({
+export const labelSchema = z.looseObject({
   ...base,
   kind: z.literal('label'),
   at: gridPointSchema,
@@ -179,7 +181,7 @@ export const labelSchema = z.object({
 });
 
 // Decorative rectangle, e.g. a platform (EDT-2).
-export const platformSchema = z.object({
+export const platformSchema = z.looseObject({
   ...base,
   kind: z.literal('platform'),
   at: gridPointSchema,

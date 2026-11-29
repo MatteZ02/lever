@@ -5,23 +5,57 @@ import {FrameTransform, transformBounds} from './arrangement';
 import {
   newId,
   PROJECT_FORMAT,
+  PROJECT_MIN_READER_VERSION,
   PROJECT_SCHEMA_VERSION,
   Project,
   projectSchema,
   StationView,
   stationViewSchema,
 } from './project';
+import {newProjectId} from './projectIds';
+
+// What a migration may need from outside (kept as a parameter so migrations
+// stay pure and testable).
+export type MigrationContext = {newProjectId: () => string};
 
 // A migration turns a version-N object into a version-N+1 object. Plain
 // objects in, plain objects out; validation happens after the last step.
 export type Migration = (
   data: Record<string, unknown>,
+  context: MigrationContext,
 ) => Record<string, unknown>;
 
 // Key = the version migrated FROM. Add one entry per schema change, with a
 // test using a real file of the old version.
 export const MIGRATIONS: Record<number, Migration> = {
   1: (data) => ({...data, arrangements: migrateArrangementsV1(data)}),
+  2: (data, context) => migrateIdsV2(data, context),
+};
+
+const defaultContext: MigrationContext = {
+  newProjectId: () => newProjectId(),
+};
+
+// v2 → v3 (docs/driver-link.md section 10): a new-format project id, the
+// old one kept in `previousIds` (turnout memory is looked up through them),
+// and `minReaderVersion`.
+const migrateIdsV2 = (
+  data: Record<string, unknown>,
+  context: MigrationContext,
+): Record<string, unknown> => {
+  const old = typeof data['id'] === 'string' ? data['id'] : undefined;
+  const previous = Array.isArray(data['previousIds'])
+    ? data['previousIds'].filter((id): id is string => typeof id === 'string')
+    : [];
+  return {
+    ...data,
+    id: context.newProjectId(),
+    previousIds:
+      old !== undefined && !previous.includes(old)
+        ? [...previous, old]
+        : previous,
+    minReaderVersion: PROJECT_MIN_READER_VERSION,
+  };
 };
 
 type ArrangementV1 = {
@@ -93,7 +127,9 @@ const migrateArrangementsV1 = (data: Record<string, unknown>): unknown => {
 };
 
 export type LoadResult =
-  | {ok: true; project: Project; migratedFrom?: number}
+  // `newerFormat`: written by a newer Lever whose minReaderVersion allows
+  // this one to read it; it keeps its own schemaVersion.
+  | {ok: true; project: Project; migratedFrom?: number; newerFormat?: number}
   | {ok: false; error: LoadError};
 
 export type LoadError =
@@ -107,6 +143,7 @@ export const loadProject = (
   text: string,
   migrations: Record<number, Migration> = MIGRATIONS,
   currentVersion: number = PROJECT_SCHEMA_VERSION,
+  context: MigrationContext = defaultContext,
 ): LoadResult => {
   let data: unknown;
   try {
@@ -127,14 +164,17 @@ export const loadProject = (
     return {ok: false, error: {code: 'notAProject'}};
   }
   if (version > currentVersion) {
-    return {ok: false, error: {code: 'newerVersion', version}};
+    const minReader = Number(current['minReaderVersion']);
+    if (!Number.isInteger(minReader) || minReader > currentVersion) {
+      return {ok: false, error: {code: 'newerVersion', version}};
+    }
   }
   for (let from = version; from < currentVersion; from++) {
     const migrate = migrations[from];
     if (!migrate) {
       return {ok: false, error: {code: 'missingMigration', version: from}};
     }
-    current = {...migrate(current), schemaVersion: from + 1};
+    current = {...migrate(current, context), schemaVersion: from + 1};
   }
   const parsed = projectSchema.safeParse(current);
   if (!parsed.success) {
@@ -143,11 +183,25 @@ export const loadProject = (
       error: {code: 'invalid', details: parsed.error.message.slice(0, 2000)},
     };
   }
-  return version < currentVersion
-    ? {ok: true, project: parsed.data, migratedFrom: version}
+  if (version < currentVersion) {
+    return {ok: true, project: parsed.data, migratedFrom: version};
+  }
+  return version > currentVersion
+    ? {ok: true, project: parsed.data, newerFormat: version}
     : {ok: true, project: parsed.data};
 };
 
+// The project as written to the file: elements of unknown kinds go back
+// into their views (after the known ones).
+export const toFileData = (project: Project): Record<string, unknown> => ({
+  ...project,
+  views: project.views.map(({foreignElements, ...view}) =>
+    foreignElements && foreignElements.length > 0
+      ? {...view, elements: [...view.elements, ...foreignElements]}
+      : view,
+  ),
+});
+
 // Pretty-printed with a trailing newline: readable and diffable (STK-3).
 export const serializeProject = (project: Project): string =>
-  `${JSON.stringify(project, null, 2)}\n`;
+  `${JSON.stringify(toFileData(project), null, 2)}\n`;

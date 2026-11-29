@@ -45,7 +45,8 @@ export type ProblemCode =
   | 'trackWithoutFeedback'
   | 'unpairedConnector'
   | 'brokenConnectorPair'
-  | 'tracksCrossWithoutConnection';
+  | 'tracksCrossWithoutConnection'
+  | 'foreignElements';
 
 export type Problem = {
   // Stable key (for React lists and filtering).
@@ -108,11 +109,16 @@ export const validateProject = (project: Project): Problem[] => {
 };
 
 const validateView = (context: Context, view: StationView) => {
+  // Elements of kinds a newer Lever wrote: kept and saved, not shown.
+  const foreign = view.foreignElements?.length ?? 0;
+  if (foreign > 0) {
+    add(context, 'info', 'foreignElements', [], view.id, {count: foreign});
+  }
   const topology = buildViewTopology(view);
   const elementsAt = new Map<string, DiagramElement[]>();
   for (const element of view.elements) {
     if (
-      'at' in element &&
+      element.kind !== 'track' &&
       element.kind !== 'platform' &&
       element.kind !== 'label'
     ) {
@@ -407,7 +413,7 @@ export const viewOfElement = (
 // Used by validation and the editor: a buffer stop or connector at a track
 // end point.
 export const isAtTrackEnd = (view: StationView, element: DiagramElement) =>
-  'at' in element &&
+  element.kind !== 'track' &&
   view.elements.some(
     (other) =>
       other.kind === 'track' &&

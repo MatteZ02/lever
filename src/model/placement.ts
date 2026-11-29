@@ -215,14 +215,14 @@ export const elementsReplacedBy = (
   element: DiagramElement,
 ): DiagramElement[] => {
   const spot = spotOf(element);
-  if (!spot || !('at' in element)) {
+  if (!spot || element.kind === 'track') {
     return [];
   }
   return view.elements.filter(
     (other) =>
       other.id !== element.id &&
       spotOf(other) === spot &&
-      'at' in other &&
+      other.kind !== 'track' &&
       samePoint(other.at, element.at),
   );
 };

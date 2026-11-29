@@ -48,6 +48,7 @@ import {
   projectSchema,
   StationView,
 } from './project';
+import {newProjectId} from './projectIds';
 import {DEFAULT_SIGNAL_TYPE_ID} from './signalTypes';
 
 export type Z21Page = {id: number; position: number; name: string};
@@ -210,7 +211,7 @@ export const importZ21 = (data: Z21Export): Z21ImportResult => {
   const project = projectSchema.parse({
     format: PROJECT_FORMAT,
     schemaVersion: PROJECT_SCHEMA_VERSION,
-    id: newId('project'),
+    id: newProjectId(),
     name: data.layoutName || 'Imported layout',
     views,
     areas,

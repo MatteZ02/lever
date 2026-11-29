@@ -179,7 +179,7 @@ const startStates = (topology: Topology, info: ElementInfo): Directed[] => {
       ),
     );
   }
-  if (!('at' in element)) {
+  if (element.kind === 'track') {
     return [];
   }
   const states = leavingFrom(nodeId(view.id, element.at));
@@ -204,7 +204,7 @@ const endsAt = (topology: Topology, info: ElementInfo, d: Directed) => {
       (port) => toNode(d) === nodeId(view.id, port.at),
     );
   }
-  if (!('at' in element) || toNode(d) !== nodeId(view.id, element.at)) {
+  if (element.kind === 'track' || toNode(d) !== nodeId(view.id, element.at)) {
     return false;
   }
   // A signal is approached in the direction it faces: the train stops in

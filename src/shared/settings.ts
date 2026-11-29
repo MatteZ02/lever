@@ -1,7 +1,8 @@
 // App settings, stored separately from layout projects (STK-7) in the user
 // data folder. Several instances on one PC share the file read-mostly: it is
 // read at start-up and written only when the user changes a setting
-// (MULTI-5).
+// (MULTI-5). Unknown fields (from a newer Lever) are kept, so a newer
+// version's settings survive this one saving the file.
 import {z} from 'zod';
 import {LANGUAGES} from './language';
 import {windowTargetTextSchema} from './windowTarget';
@@ -11,8 +12,11 @@ export const SETTINGS_VERSION = 1;
 export const DEFAULT_CENTRAL_UNIT_HOST = '192.168.0.111';
 export const DEFAULT_CENTRAL_UNIT_PORT = 21105;
 
-export const settingsSchema = z.object({
+export const settingsSchema = z.looseObject({
   version: z.literal(SETTINGS_VERSION).default(SETTINGS_VERSION),
+  // This installation (`lvr-…`, docs/driver-link.md section 3). Created by
+  // the main process at the first start; never changed afterwards.
+  instanceId: z.string().min(1).max(64).optional(),
   centralUnit: z
     .object({
       host: z.string().min(1).default(DEFAULT_CENTRAL_UNIT_HOST),
@@ -55,9 +59,9 @@ export const settingsSchema = z.object({
   // where they were, e.g. one per monitor. Set by the main process only.
   windows: z
     .array(
-      z.object({
+      z.looseObject({
         target: windowTargetTextSchema,
-        bounds: z.object({
+        bounds: z.looseObject({
           x: z.number().int(),
           y: z.number().int(),
           width: z.number().int().min(100),

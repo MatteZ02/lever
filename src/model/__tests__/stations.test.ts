@@ -50,8 +50,10 @@ const twoStations = (): Project => {
   });
   return {
     format: 'lever-project',
-    schemaVersion: 2,
+    schemaVersion: 3,
+    minReaderVersion: 3,
     id: 'p',
+    previousIds: [],
     name: 'Test',
     settings: {} as Project['settings'],
     views: [

@@ -675,6 +675,8 @@ const en = {
       'Station exit linked to an exit that is gone or linked elsewhere. Choose its partner again.',
     tracksCrossWithoutConnection: () =>
       'Tracks cross without being connected (an overpass).',
+    foreignElements: (p: Record<string, string | number>) =>
+      `${p['count']} element${p['count'] === 1 ? '' : 's'} from a newer version of Lever: kept and saved, but not shown.`,
   },
 
   addressTable: {

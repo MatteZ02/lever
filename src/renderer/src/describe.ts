@@ -9,7 +9,12 @@ import {strings} from '../../shared/strings';
 
 export const describeElement = (element: DiagramElement): string => {
   const kind = strings.kinds[element.kind] ?? element.kind;
-  const control = 'control' in element ? element.control : undefined;
+  const control =
+    element.kind === 'turnout' ||
+    element.kind === 'signal' ||
+    element.kind === 'accessory'
+      ? element.control
+      : undefined;
   const detail =
     element.name.trim() ||
     (control?.kind === 'dcc'

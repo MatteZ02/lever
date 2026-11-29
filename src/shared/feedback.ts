@@ -8,20 +8,20 @@ export type FeedbackSource = z.infer<typeof feedbackSourceSchema>;
 
 export const feedbackInputRefSchema = z.discriminatedUnion('source', [
   // R-Bus feedback module 1..20, input 1..8 (as printed on the module).
-  z.object({
+  z.looseObject({
     source: z.literal('rbus'),
     module: z.number().int().min(1).max(20),
     input: z.number().int().min(1).max(8),
   }),
   // LocoNet occupancy detector feedback address (user-configured, e.g. via
   // LNCV).
-  z.object({
+  z.looseObject({
     source: z.literal('loconet'),
     address: z.number().int().min(0).max(65535),
   }),
   // CAN occupancy detector: module address (user-configured) and port 0..7.
   // The detector's fixed network id is shown for information only.
-  z.object({
+  z.looseObject({
     source: z.literal('can'),
     module: z.number().int().min(0).max(65535),
     port: z.number().int().min(0).max(7),

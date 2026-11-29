@@ -3,7 +3,7 @@
 // x grows to the right, y grows downwards, so "N" is negative y.
 import {z} from 'zod';
 
-export const gridPointSchema = z.object({
+export const gridPointSchema = z.looseObject({
   x: z.number().int(),
   y: z.number().int(),
 });

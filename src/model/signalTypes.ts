@@ -19,7 +19,7 @@ export const aspectIconSchema = z.enum([
 ]);
 export type AspectIcon = z.infer<typeof aspectIconSchema>;
 
-export const signalAspectSchema = z.object({
+export const signalAspectSchema = z.looseObject({
   id: idSchema,
   name: z.string().min(1).max(60),
   icon: aspectIconSchema,
@@ -31,7 +31,7 @@ export const signalAspectSchema = z.object({
 });
 export type SignalAspect = z.infer<typeof signalAspectSchema>;
 
-export const signalTypeSchema = z.object({
+export const signalTypeSchema = z.looseObject({
   id: idSchema,
   name: z.string().min(1).max(60),
   category: z.enum(['main', 'distant', 'shunting']),

@@ -6,7 +6,7 @@
 import {z} from 'zod';
 import {feedbackSourceSchema} from '../shared/feedback';
 
-export const centralUnitProfileSchema = z.object({
+export const centralUnitProfileSchema = z.looseObject({
   // Added to every displayed turnout/accessory number before it is sent
   // (LOAD-5). 0 = Roco numbering (turnout #1 is FAdr 0). Use e.g. +4 or -4 if
   // the central unit or its decoders count differently.

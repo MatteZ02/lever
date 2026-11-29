@@ -25,7 +25,7 @@ export const DEFAULT_APPROACH_KMH = 20;
 const kmhSchema = z.number().min(0).max(500);
 const rateSchema = z.number().min(0.1).max(200);
 
-export const locoSchema = z.object({
+export const locoSchema = z.looseObject({
   id: idSchema,
   name: z.string().min(1).max(100),
   // DCC address (§4.1: 1–9999).
@@ -48,11 +48,11 @@ export type Loco = z.infer<typeof locoSchema>;
 
 // Level 4: the blocks a train is driven to in turn, waiting `dwellS` at
 // each. `repeat`: start again from the first stop after the last.
-export const scheduleStopSchema = z.object({
+export const scheduleStopSchema = z.looseObject({
   blockId: idSchema,
   dwellS: z.number().int().min(0).max(3600).default(30),
 });
-export const scheduleSchema = z.object({
+export const scheduleSchema = z.looseObject({
   id: idSchema,
   name: z.string().min(1).max(100),
   stops: z.array(scheduleStopSchema).max(100).default([]),

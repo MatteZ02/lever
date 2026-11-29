@@ -672,6 +672,8 @@ export const fi: Strings = {
       'Liikennepaikan raja on linkitetty rajaan, joka on poistettu tai linkitetty muualle. Valitse sen pari uudelleen.',
     tracksCrossWithoutConnection: () =>
       'Raiteet risteävät ilman yhteyttä (ylikulku).',
+    foreignElements: (p: Record<string, string | number>) =>
+      `${p['count']} ${p['count'] === 1 ? 'kohde' : 'kohdetta'} Leverin uudemmasta versiosta: säilytetään ja tallennetaan, mutta ei näytetä.`,
   },
 
   addressTable: {
