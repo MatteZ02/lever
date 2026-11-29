@@ -16,7 +16,8 @@
 //
 // Route checks before setting (and the override the operator may confirm)
 // are in model/routeChecks.ts (the route preview uses them too).
-import {BlockGraph, NextBlock, nextBlock} from '../model/blockGraph';
+import {BlockGraph} from '../model/blockGraph';
+import {lookAhead} from '../model/lookAhead';
 import {AutomationLevel} from '../model/project';
 import {Train} from './trains';
 
@@ -59,65 +60,52 @@ export const holdReason = (
   ) {
     return undefined; // set to run backwards: not held
   }
-  const first = nextBlock(
-    context.graph,
+  // One walk, shared with the driver's view (model/lookAhead.ts). The
+  // decisions below read it in the same order as before the walk was shared.
+  const needed = context.clearAhead(front.blockId);
+  const ahead = lookAhead(
     front.blockId,
     front.entryNode,
-    context.position,
+    context,
+    Math.max(needed, 1),
   );
+  const first = ahead.steps[0];
   const protectedHere = context.levelOfBlock(front.blockId) >= 3;
-  const protectedAhead =
-    first.kind === 'block' &&
-    first.exit.to !== null &&
-    context.levelOfBlock(first.exit.to) >= 3;
+  const protectedAhead = first.next.kind === 'block' && first.protected;
   if (!protectedHere && !protectedAhead) {
     return undefined;
   }
   if (train.enteredOccupied && protectedHere) {
     return 'enteredOccupied';
   }
-  if (first.kind === 'unknown') {
+  if (first.next.kind === 'unknown') {
     return 'turnoutUnknown';
   }
-  if (first.kind === 'blocked') {
+  if (first.next.kind === 'blocked') {
     return 'turnoutAgainst';
   }
-  if (first.exit.signals.some(context.signalAtStop)) {
+  // Only the signal at the end of the train's own block holds it.
+  if (first.signalAtStop) {
     return 'signalAtStop';
   }
-  const needed = context.clearAhead(front.blockId);
   if (needed === 0) {
     return undefined;
   }
-  if (first.kind === 'end') {
-    return 'endOfTrack';
-  }
   // `needed` blocks ahead must be free, as far as they lie in protected
-  // areas.
-  let step: NextBlock = first;
-  for (let n = 1; n <= needed; n++) {
-    if (step.kind === 'end') {
-      return n === 1 ? 'endOfTrack' : undefined;
+  // areas. The walk stops where this decides.
+  for (const [index, step] of ahead.steps.entries()) {
+    if (step.next.kind === 'end') {
+      return index === 0 ? 'endOfTrack' : undefined;
     }
-    if (step.kind !== 'block' || step.exit.to === null) {
-      return step.kind === 'blocked' ? 'turnoutAgainst' : 'turnoutUnknown';
+    if (step.next.kind !== 'block') {
+      return step.next.kind === 'blocked' ? 'turnoutAgainst' : 'turnoutUnknown';
     }
-    const block = step.exit.to;
-    if (context.levelOfBlock(block) < 3) {
+    if (!step.protected) {
       return undefined;
     }
-    if (context.occupied(block)) {
+    if (step.occupied) {
       return 'occupiedAhead';
     }
-    if (n === needed) {
-      break;
-    }
-    step = nextBlock(
-      context.graph,
-      block,
-      step.exit.entryNode,
-      context.position,
-    );
   }
   return undefined;
 };

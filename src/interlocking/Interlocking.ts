@@ -24,6 +24,7 @@ import {
   Signal,
   Turnout,
 } from '../model/elements';
+import {readLayout} from '../model/layoutReading';
 import {Loco} from '../model/locos';
 import {turnoutPositions} from '../model/ports';
 import {AutomationLevel, Block, Project, StationView} from '../model/project';
@@ -185,9 +186,11 @@ export class Interlocking {
       },
     });
     this.traffic = new TrafficControl({
-      position: (id) => this.live.turnouts[id]?.position,
-      occupied: (id) => this.live.blocks[id]?.occupied ?? false,
-      signalAtStop: (id) => this.signalAtStop(id),
+      // The same reading the driver's view uses (model/layoutReading.ts).
+      ...readLayout(
+        () => this.live,
+        (id) => this.infos.get(id)?.signalType,
+      ),
       levelOfBlock: (id) => this.levelOfBlock(id),
       levelOfElement: (id) => this.levelOfElement(id),
       routes: () => this.live.routes,
@@ -477,16 +480,6 @@ export class Interlocking {
   // A loco's speed or direction changed (driven or reported).
   locosChanged(): void {
     this.flush(true);
-  }
-
-  private signalAtStop(signalId: string): boolean {
-    const info = this.infos.get(signalId);
-    const aspect = this.live.signals[signalId]?.aspect;
-    return (
-      info?.signalType !== undefined &&
-      aspect !== undefined &&
-      aspect === info.signalType.stopAspectId
-    );
   }
 
   private levelOfBlock(blockId: string): AutomationLevel {
