@@ -31,6 +31,31 @@ describe('last known turnout positions (ACC-4)', () => {
     expect(reopened.get('unknown')).toEqual({});
   });
 
+  it('looks up a project’s earlier ids, the current id winning', async () => {
+    const store = new TurnoutPositionStore(join(dir, 'turnout-positions.json'));
+    store.update('club-layout', {W1: 'straight', W2: 'diverging'});
+    store.update('prj-mi4r2k1c-q8zl0d3v7a', {W2: 'straight'});
+    expect(store.get('prj-mi4r2k1c-q8zl0d3v7a', ['club-layout'])).toEqual({
+      W1: 'straight',
+      W2: 'straight',
+    });
+    expect(store.get('prj-mi4r2k1c-q8zl0d3v7a')).toEqual({W2: 'straight'});
+  });
+
+  it('copies the memory to a new id (Save as)', async () => {
+    const store = new TurnoutPositionStore(join(dir, 'turnout-positions.json'));
+    store.update('old', {W1: 'straight'});
+    store.update('p', {W2: 'diverging'});
+    store.copy('p', 'q', ['old']);
+    store.copy('empty', 'r');
+    expect(store.get('q')).toEqual({W1: 'straight', W2: 'diverging'});
+    expect(store.get('r')).toEqual({});
+    // The original keeps its own memory.
+    store.update('q', {W1: 'diverging'});
+    expect(store.get('p', ['old'])).toEqual({W1: 'straight', W2: 'diverging'});
+    await store.flush();
+  });
+
   it('ignores a broken file instead of failing', async () => {
     const path = join(dir, 'turnout-positions.json');
     await writeFile(path, '{not json', 'utf8');

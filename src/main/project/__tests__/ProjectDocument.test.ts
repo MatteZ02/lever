@@ -1,6 +1,7 @@
 import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {isLinkId} from '@lever/driver-link-protocol';
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 import {serializeProject} from '../../../model/migrations';
 import {createProject} from '../../../model/project';
@@ -53,6 +54,57 @@ describe('ProjectDocument', () => {
     await wait(AUTOSAVE_DELAY_MS + 200);
     expect(JSON.parse(await readFile(path, 'utf8')).name).toBe('Renamed');
     expect(document.get().unsaved).toBe(false);
+  });
+
+  it('gives Save as a new project id and reports the change', async () => {
+    const changes: [string, string][] = [];
+    const document = new ProjectDocument({
+      instanceId: 'a',
+      recoveryDir: join(dir, 'recovery'),
+      initial: {...createProject('Layout'), previousIds: ['older']},
+      onChange: () => undefined,
+      onProjectIdChanged: (from, toId) => changes.push([from.id, toId]),
+    });
+    documents.push(document);
+    const before = document.get().project.id;
+    await document.saveAs(join(dir, 'A.lever'));
+    const after = document.get().project;
+    expect(isLinkId(after.id, 'prj')).toBe(true);
+    expect(after.id).not.toBe(before);
+    expect(after.previousIds).toEqual([]);
+    expect(changes).toEqual([[before, after.id]]);
+    const written = JSON.parse(await readFile(join(dir, 'A.lever'), 'utf8'));
+    expect(written.id).toBe(after.id);
+  });
+
+  it('migrates an older file once: a new id, saved, the same on reopening', async () => {
+    const path = join(dir, 'Old.lever');
+    const v2 = {...JSON.parse(serializeProject(createProject('Old')))};
+    v2.schemaVersion = 2;
+    v2.id = 'club-layout';
+    delete v2.previousIds;
+    delete v2.minReaderVersion;
+    await writeFile(path, JSON.stringify(v2));
+    const {document} = makeDocument();
+    await document.open(path);
+    const migrated = document.get().project;
+    expect(isLinkId(migrated.id, 'prj')).toBe(true);
+    expect(migrated.previousIds).toEqual(['club-layout']);
+    await document.close();
+    const again = makeDocument('b');
+    await again.document.open(path);
+    expect(again.document.get().project.id).toBe(migrated.id);
+    expect(again.document.get().migratedFrom).toBeUndefined();
+  });
+
+  it('gives an imported project file its own id', async () => {
+    const path = join(dir, 'Other.lever');
+    const other = createProject('Other');
+    await writeFile(path, serializeProject(other));
+    const {document} = makeDocument();
+    await document.importCopy(path);
+    expect(document.get().project.id).not.toBe(other.id);
+    expect(isLinkId(document.get().project.id, 'prj')).toBe(true);
   });
 
   it('opens a file read-only while another instance has it (MULTI-5)', async () => {

@@ -1,6 +1,7 @@
 // Last known turnout positions per project (ACC-4), in the user data folder.
 // Kept out of the .lever file so that throwing a turnout never changes the
-// project. Written atomically and debounced; several instances on one PC
+// project. Keyed by project id; a project's earlier ids (`previousIds`, from
+// migration) are looked up too, and Save as copies the memory to the new id. Written atomically and debounced; several instances on one PC
 // simply write the latest merge (the positions are only a convenience).
 import {existsSync} from 'node:fs';
 import {readFile, rename, writeFile} from 'node:fs/promises';
@@ -39,8 +40,29 @@ export class TurnoutPositionStore {
     }
   }
 
-  get(projectId: string): Record<string, string> {
-    return {...(this.data.projects[projectId] ?? {})};
+  // Positions under the project's earlier ids first (oldest first), then
+  // under its current id, which win.
+  get(
+    projectId: string,
+    previousIds: readonly string[] = [],
+  ): Record<string, string> {
+    const merged: Record<string, string> = {};
+    for (const id of [...previousIds, projectId]) {
+      Object.assign(merged, this.data.projects[id] ?? {});
+    }
+    return merged;
+  }
+
+  // Save as: the copy starts with the memory of the project it came from.
+  copy(
+    fromId: string,
+    toId: string,
+    previousIds: readonly string[] = [],
+  ): void {
+    const positions = this.get(fromId, previousIds);
+    if (Object.keys(positions).length > 0) {
+      this.update(toId, positions);
+    }
   }
 
   update(projectId: string, positions: Record<string, string>): void {

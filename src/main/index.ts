@@ -13,6 +13,7 @@ import {
 } from 'electron';
 import iconPath from '../../assets/icon.png?asset';
 import {Project} from '../model/project';
+import {newInstanceId} from '../model/projectIds';
 import {ProjectFileAction, ProjectState} from '../shared/projectApi';
 import {Settings, settingsUpdateSchema} from '../shared/settings';
 import {setLanguage, strings} from '../shared/strings';
@@ -78,7 +79,7 @@ const restoreTurnouts = (project: Project): void => {
     return;
   }
   restoredProjects.add(project.id);
-  const positions = turnoutPositions.get(project.id);
+  const positions = turnoutPositions.get(project.id, project.previousIds);
   if (
     project.settings.restoreTurnoutsOnStartup &&
     Object.keys(positions).length > 0
@@ -311,6 +312,12 @@ const start = async (): Promise<void> => {
   app.setAppUserModelId('fi.alppirautatiet.lever');
   applySecurityPolicy();
   settings = await loadSettings();
+  if (!settings.instanceId) {
+    settings = {...settings, instanceId: newInstanceId()};
+    await saveSettings(settings).catch((error: unknown) =>
+      console.error('Could not save settings:', error),
+    );
+  }
   setLanguage(settings.language);
   turnoutPositions = new TurnoutPositionStore(
     join(app.getPath('userData'), 'turnout-positions.json'),
@@ -324,6 +331,8 @@ const start = async (): Promise<void> => {
   projects = new ProjectController({
     onState: broadcastProject,
     rememberPath: rememberProjectPath,
+    onProjectIdChanged: (from, toId) =>
+      turnoutPositions.copy(from.id, toId, from.previousIds),
   });
   buildMenu();
   registerIpc();

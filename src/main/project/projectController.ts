@@ -5,7 +5,11 @@ import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {app, BrowserWindow, dialog} from 'electron';
 import {LoadError} from '../../model/migrations';
-import {createProject, PROJECT_FILE_EXTENSION} from '../../model/project';
+import {
+  createProject,
+  Project,
+  PROJECT_FILE_EXTENSION,
+} from '../../model/project';
 import {importZ21, Z21ImportIssue} from '../../model/z21Import';
 import {ProjectFileAction, ProjectState} from '../../shared/projectApi';
 import {strings} from '../../shared/strings';
@@ -25,6 +29,7 @@ const z21Filters = () => [
 export type ProjectControllerOptions = {
   onState: (state: ProjectState) => void;
   rememberPath: (path: string | null) => void;
+  onProjectIdChanged?: (from: Project, toId: string) => void;
 };
 
 export class ProjectController {
@@ -36,6 +41,7 @@ export class ProjectController {
       recoveryDir: join(app.getPath('userData'), 'recovery'),
       initial: createProject(strings.project.untitled),
       onChange: options.onState,
+      onProjectIdChanged: options.onProjectIdChanged,
       onError: (message) => {
         void dialog.showMessageBox({
           type: 'error',

@@ -5,6 +5,7 @@ import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {LoadError} from '../../model/migrations';
 import {Project, projectSchema} from '../../model/project';
+import {newProjectId} from '../../model/projectIds';
 import {ProjectState} from '../../shared/projectApi';
 import {
   BACKUP_INTERVAL_MS,
@@ -48,6 +49,9 @@ export type ProjectDocumentOptions = {
   initial: Project;
   onChange: (state: ProjectState) => void;
   onError?: (message: string) => void;
+  // Save as gave the project a new id (docs/driver-link.md section 3);
+  // `from` is the project as it was (for its turnout memory).
+  onProjectIdChanged?: (from: Project, toId: string) => void;
 };
 
 export class ProjectDocument {
@@ -129,7 +133,12 @@ export class ProjectDocument {
     if (!result.ok) {
       return {ok: false, error: result.error};
     }
-    await this.newProject(result.project);
+    // An import creates a project: it gets its own id.
+    await this.newProject({
+      ...result.project,
+      id: newProjectId(),
+      previousIds: [],
+    });
     return {ok: true};
   }
 
@@ -154,8 +163,11 @@ export class ProjectDocument {
     return true;
   }
 
+  // Save as makes a new project: a new id, no earlier ids (its turnout
+  // memory is copied by `onProjectIdChanged`).
   async saveAs(path: string): Promise<void> {
-    const project = this.state.project;
+    const from = this.state.project;
+    const project: Project = {...from, id: newProjectId(), previousIds: []};
     await this.close();
     const locked = await acquireLock(path, this.options.instanceId);
     if (!locked.ok) {
@@ -163,6 +175,7 @@ export class ProjectDocument {
     }
     this.lock = locked.lock;
     this.lastBackupAt = Date.now();
+    this.options.onProjectIdChanged?.(from, project.id);
     this.replace({
       path,
       project,
