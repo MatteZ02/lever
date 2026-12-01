@@ -69,6 +69,9 @@ type ProjectStore = {
   tool: Tool;
   clipboard: DiagramElement[];
   viewports: Record<string, Viewport>;
+  // Operating mode: the mouse, wheel and touch do not move or zoom the
+  // diagram (Fit to view and following an exit still do). Per window.
+  viewLocked: boolean;
   // Short message for the operator (e.g. "Not a 45° step"), cleared on the
   // next edit.
   hint: string | null;
@@ -88,6 +91,7 @@ export const useProjectStore = create<ProjectStore>()(() => ({
   tool: {kind: 'select'},
   clipboard: [],
   viewports: {},
+  viewLocked: false,
   hint: null,
 }));
 
@@ -239,6 +243,8 @@ export const setMode = (mode: Mode) =>
   });
 
 export const setTestMode = (testMode: boolean) => set({testMode});
+
+export const setViewLocked = (viewLocked: boolean) => set({viewLocked});
 
 export const copySelection = (): void => {
   const view = activeView();

@@ -412,6 +412,9 @@ const en = {
     notUsed: '—',
     areas: 'Automation levels',
     areasShort: 'Levels',
+    lockView: 'Lock view',
+    lockViewHelp:
+      'While on, the mouse and touch do not move or zoom the diagram. Fit to view still works.',
     areasHelp:
       'Level 1: switch turnouts and signals by hand. Level 2: also set routes. Level 3: also train protection (routes are checked, their turnouts locked, trains with a loco are stopped before occupied track or a stop signal). Level 4: also automatic routes and driving. Changing a level never moves a turnout or changes a signal.',
     stationDefault: 'whole station',

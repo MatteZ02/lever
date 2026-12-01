@@ -96,6 +96,7 @@ export const ViewCanvas = ({
   const viewport = useProjectStore(
     (state) => state.viewports[key] ?? DEFAULT_VIEWPORT,
   );
+  const viewLocked = useProjectStore((state) => state.viewLocked);
   const {click, clickable, popups, layout} = useOperateActions(project);
   // The drag in progress and where the pointer is, also in refs: pointer
   // events can arrive before React has rendered the previous one.
@@ -357,7 +358,11 @@ export const ViewCanvas = ({
         className="diagram full-layout"
         project={project}
         viewport={viewport}
-        onViewportChange={(next) => setViewport(key, next)}
+        onViewportChange={(next) => {
+          if (editing || !viewLocked) {
+            setViewport(key, next);
+          }
+        }}
         panOnEmpty={!editing || tool.kind === 'select'}
         cursor={editing && tool.kind !== 'select' ? 'crosshair' : undefined}
         onPointerDown={onDown}

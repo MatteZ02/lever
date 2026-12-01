@@ -406,6 +406,9 @@ export const fi: Strings = {
     notUsed: '—',
     areas: 'Automaatiotasot',
     areasShort: 'Tasot',
+    lockView: 'Lukitse näkymä',
+    lockViewHelp:
+      'Kun päällä, hiiri ja kosketus eivät siirrä tai zoomaa kaaviota. Sovita näkymään toimii silti.',
     areasHelp:
       'Taso 1: vaihteet käännetään ja opastimet asetetaan yksitellen. Taso 2: lisäksi kulkutiet. Taso 3: lisäksi junakulunvalvonta (kulkutiet tarkistetaan ja niiden vaihteet lukitaan, veturilla varustetut junat pysäytetään ennen varattua raideosuutta tai Seis-opastetta). Taso 4: lisäksi automaattiset kulkutiet ja ajo. Tason vaihtaminen ei koskaan käännä vaihdetta eikä muuta opastetta.',
     stationDefault: 'koko asema',

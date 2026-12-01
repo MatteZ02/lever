@@ -2,6 +2,7 @@
 // the live diagram and the view/station picker. No editing, settings,
 // drawers or track power buttons; always operating. Esc is STOP here too
 // (main.tsx).
+import {LockViewButton} from './components/LockViewButton';
 import {ViewCanvas} from './full/ViewCanvas';
 import {OperateCanvas} from './operate/OperateCanvas';
 import {TrafficBoard} from './operate/TrafficBoard';
@@ -39,6 +40,7 @@ export const PlainWorkspace = () => {
           ) : (
             view && <OperateCanvas project={project} view={view} />
           )}
+          {!traffic && <LockViewButton corner />}
         </div>
       </div>
       {!traffic && <TrafficStrip project={project} />}

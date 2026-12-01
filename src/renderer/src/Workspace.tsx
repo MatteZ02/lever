@@ -8,6 +8,7 @@ import {GridPoint} from '../../model/geometry';
 import {createView} from '../../model/project';
 import {strings} from '../../shared/strings';
 import {DeveloperPanel} from './components/DeveloperPanel';
+import {LockViewButton} from './components/LockViewButton';
 import {Modal} from './components/Modal';
 import {ModeSwitch} from './components/ModeSwitch';
 import {ProtocolLog} from './components/ProtocolLog';
@@ -240,6 +241,7 @@ export const Workspace = () => {
           <button type="button" className="button" onClick={fit} title="F">
             {strings.editor.fit}
           </button>
+          {!editing && <LockViewButton />}
           <button
             type="button"
             className="button"

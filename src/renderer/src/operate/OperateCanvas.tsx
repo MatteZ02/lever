@@ -29,6 +29,7 @@ export const OperateCanvas = ({
   const viewport = useProjectStore(
     (state) => state.viewports[view.id] ?? DEFAULT_VIEWPORT,
   );
+  const viewLocked = useProjectStore((state) => state.viewLocked);
   const followExit = (connector: StationConnector) => {
     const partner = partnerOf(project, connector);
     if (!partner) {
@@ -60,7 +61,11 @@ export const OperateCanvas = ({
         project={project}
         view={view}
         viewport={viewport}
-        onViewportChange={(next) => setViewport(view.id, next)}
+        onViewportChange={(next) => {
+          if (!viewLocked) {
+            setViewport(view.id, next);
+          }
+        }}
         displays={displays}
         panOnEmpty
         onPointerUp={(pointer) => {

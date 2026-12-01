@@ -575,6 +575,53 @@ select {
   user-select: none;
 }
 
+/* Plain windows: the view lock in the top right corner of the diagram. */
+.lock-view {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.canvas-area:hover .lock-view,
+.lock-view:focus-visible,
+.lock-view--locked {
+  opacity: 1;
+}
+
+.lock-view--locked {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* Main window bar: icon only, as wide as it is tall. */
+.lock-view-button {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: 8px;
+}
+
+.lock-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hint {
   position: absolute;
   left: 50%;
