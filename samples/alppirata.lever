@@ -2335,6 +2335,677 @@
       ]
     },
     {
+      "id": "view-78aa6la2",
+      "name": "Sissach",
+      "areaId": "area-r5qestfp",
+      "elements": [
+        {
+          "id": "track-u5ty8476",
+          "name": "SS_200",
+          "kind": "track",
+          "points": [
+            {
+              "x": 50,
+              "y": 21
+            },
+            {
+              "x": 46,
+              "y": 21
+            }
+          ]
+        },
+        {
+          "id": "track-bzj7sxub",
+          "name": "SS_01",
+          "kind": "track",
+          "points": [
+            {
+              "x": 44,
+              "y": 21
+            },
+            {
+              "x": 24,
+              "y": 21
+            }
+          ]
+        },
+        {
+          "id": "track-p50gpzdq",
+          "name": "SS_100",
+          "kind": "track",
+          "points": [
+            {
+              "x": 22,
+              "y": 21
+            },
+            {
+              "x": 18,
+              "y": 21
+            }
+          ]
+        },
+        {
+          "id": "track-i3o9g6m9",
+          "name": "SS_201",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 19
+            },
+            {
+              "x": 48,
+              "y": 19
+            }
+          ]
+        },
+        {
+          "id": "track-rwr5w4aj",
+          "name": "SS_02",
+          "kind": "track",
+          "points": [
+            {
+              "x": 46,
+              "y": 19
+            },
+            {
+              "x": 22,
+              "y": 19
+            }
+          ]
+        },
+        {
+          "id": "track-dxj2eook",
+          "name": "SS_202",
+          "kind": "track",
+          "points": [
+            {
+              "x": 53,
+              "y": 17
+            },
+            {
+              "x": 48,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "id": "track-ujhscwmg",
+          "name": "SS_03",
+          "kind": "track",
+          "points": [
+            {
+              "x": 46,
+              "y": 17
+            },
+            {
+              "x": 22,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "id": "track-f6nwzbeh",
+          "name": "SS_203",
+          "kind": "track",
+          "points": [
+            {
+              "x": 50,
+              "y": 15
+            },
+            {
+              "x": 46,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "id": "track-309uzmew",
+          "name": "SS_04",
+          "kind": "track",
+          "points": [
+            {
+              "x": 44,
+              "y": 15
+            },
+            {
+              "x": 24,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "id": "track-qvzq35af",
+          "name": "SS_103",
+          "kind": "track",
+          "points": [
+            {
+              "x": 22,
+              "y": 15
+            },
+            {
+              "x": 18,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "id": "turnout-jie7iyfk",
+          "name": "SS_304",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 45,
+            "y": 21
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              304
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-721ke1bw",
+          "name": "SS_307",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 23,
+            "y": 21
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              307
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-ksu7r9n7",
+          "name": "SS_303",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 47,
+            "y": 19
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              303
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-sfhnxnl2",
+          "name": "SS_305",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 21,
+            "y": 19
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              305
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-b88c3du0",
+          "name": "SS_310",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 17,
+            "y": 19
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              310
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-mrpz8l7q",
+          "name": "SS_312",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 15,
+            "y": 19
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              312
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-p1jjhdlw",
+          "name": "SS_302",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 47,
+            "y": 17
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              302
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-2w7tjjua",
+          "name": "SS_306",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 21,
+            "y": 17
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              306
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-qzi2w4cb",
+          "name": "SS_309",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 17,
+            "y": 17
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              309
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-8zulhvoh",
+          "name": "SS_311",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 15,
+            "y": 17
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              311
+            ],
+            "invert": false
+          }
+        },
+        {
+          "id": "turnout-c06iaplh",
+          "name": "SS_301",
+          "kind": "turnout",
+          "type": "right",
+          "at": {
+            "x": 45,
+            "y": 15
+          },
+          "orientation": "E",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              301
+            ],
+            "invert": true
+          }
+        },
+        {
+          "id": "turnout-p0l36lbj",
+          "name": "SS_308",
+          "kind": "turnout",
+          "type": "left",
+          "at": {
+            "x": 23,
+            "y": 15
+          },
+          "orientation": "W",
+          "control": {
+            "kind": "dcc",
+            "addresses": [
+              308
+            ],
+            "invert": true
+          }
+        },
+        {
+          "id": "connector-yn33ydjv",
+          "name": "SS_202",
+          "kind": "connector",
+          "at": {
+            "x": 53,
+            "y": 17
+          },
+          "textColor": "#ffbe00",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-r1tq8f4s",
+            "connectorId": "connector-b7uuwnx1"
+          }
+        },
+        {
+          "id": "connector-f2ifo6yj",
+          "name": "SS_201",
+          "kind": "connector",
+          "at": {
+            "x": 53,
+            "y": 19
+          },
+          "textColor": "#ff0000",
+          "direction": "E",
+          "pairedWith": {
+            "viewId": "view-r1tq8f4s",
+            "connectorId": "connector-mzl7j15t"
+          }
+        },
+        {
+          "id": "label-ei4kzy1e",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 22
+          },
+          "text": "1",
+          "size": "small"
+        },
+        {
+          "id": "label-w1m9dfrf",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 20
+          },
+          "text": "2",
+          "size": "small"
+        },
+        {
+          "id": "label-yqp0o06t",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 18
+          },
+          "text": "3",
+          "size": "small"
+        },
+        {
+          "id": "label-sm1n7zd3",
+          "name": "",
+          "kind": "label",
+          "at": {
+            "x": 35,
+            "y": 16
+          },
+          "text": "4",
+          "size": "small"
+        },
+        {
+          "id": "stop-lw3pb86x",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 50,
+            "y": 21
+          },
+          "direction": "W"
+        },
+        {
+          "id": "stop-nyhna7uk",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 50,
+            "y": 15
+          },
+          "direction": "W"
+        },
+        {
+          "id": "stop-bxtheaxo",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 18,
+            "y": 15
+          },
+          "direction": "E"
+        },
+        {
+          "id": "stop-t40d86jx",
+          "name": "",
+          "kind": "bufferStop",
+          "at": {
+            "x": 18,
+            "y": 21
+          },
+          "direction": "E"
+        },
+        {
+          "id": "point-fjlkqlbe",
+          "name": "SS_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 21
+          }
+        },
+        {
+          "id": "point-5c617l3a",
+          "name": "SS_02",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 19
+          }
+        },
+        {
+          "id": "point-zmd15cew",
+          "name": "SS_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 17
+          }
+        },
+        {
+          "id": "point-le4j8ckn",
+          "name": "SS_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 44,
+            "y": 15
+          }
+        },
+        {
+          "id": "point-9osoxjhy",
+          "name": "SS_04",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 15
+          }
+        },
+        {
+          "id": "point-uakhfs8q",
+          "name": "SS_03",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 17
+          }
+        },
+        {
+          "id": "point-s3dpqo65",
+          "name": "SS_02",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 19
+          }
+        },
+        {
+          "id": "point-x6mp414o",
+          "name": "SS_01",
+          "kind": "virtualPoint",
+          "at": {
+            "x": 24,
+            "y": 21
+          }
+        },
+        {
+          "id": "track-fq88cmk1",
+          "name": "SS_101",
+          "kind": "track",
+          "points": [
+            {
+              "x": 20,
+              "y": 19
+            },
+            {
+              "x": 18,
+              "y": 19
+            }
+          ]
+        },
+        {
+          "id": "track-27bx60x5",
+          "name": "SS_102",
+          "kind": "track",
+          "points": [
+            {
+              "x": 20,
+              "y": 17
+            },
+            {
+              "x": 18,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "id": "track-8fcnwkar",
+          "name": "SS_101",
+          "kind": "track",
+          "points": [
+            {
+              "x": 14,
+              "y": 19
+            },
+            {
+              "x": 7,
+              "y": 19
+            }
+          ]
+        },
+        {
+          "id": "track-4z93msbu",
+          "name": "SS_102",
+          "kind": "track",
+          "points": [
+            {
+              "x": 14,
+              "y": 17
+            },
+            {
+              "x": 7,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "id": "connector-j2cvvmf0",
+          "name": "SS_101",
+          "kind": "connector",
+          "at": {
+            "x": 7,
+            "y": 19
+          },
+          "textColor": "#ff0000",
+          "direction": "W",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-xedg3alo"
+          }
+        },
+        {
+          "id": "connector-r4f9pte6",
+          "name": "SS_102",
+          "kind": "connector",
+          "at": {
+            "x": 7,
+            "y": 17
+          },
+          "textColor": "#ffbe00",
+          "direction": "W",
+          "pairedWith": {
+            "viewId": "view-vjzaj3un",
+            "connectorId": "connector-43htub70"
+          }
+        },
+        {
+          "id": "platform-onhc9rwl",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 24,
+            "y": 22
+          },
+          "width": 20,
+          "height": 1
+        },
+        {
+          "id": "platform-pb6z6rn0",
+          "name": "",
+          "kind": "platform",
+          "at": {
+            "x": 24,
+            "y": 13
+          },
+          "width": 20,
+          "height": 1
+        }
+      ]
+    },
+    {
       "id": "view-r1tq8f4s",
       "name": "inselburg-dettingen",
       "areaId": "area-m5u112x6",
@@ -3402,677 +4073,6 @@
             "y": 19
           },
           "width": 17,
-          "height": 1
-        }
-      ]
-    },
-    {
-      "id": "view-78aa6la2",
-      "name": "Sissach",
-      "areaId": "area-r5qestfp",
-      "elements": [
-        {
-          "id": "track-u5ty8476",
-          "name": "SS_200",
-          "kind": "track",
-          "points": [
-            {
-              "x": 50,
-              "y": 21
-            },
-            {
-              "x": 46,
-              "y": 21
-            }
-          ]
-        },
-        {
-          "id": "track-bzj7sxub",
-          "name": "SS_01",
-          "kind": "track",
-          "points": [
-            {
-              "x": 44,
-              "y": 21
-            },
-            {
-              "x": 24,
-              "y": 21
-            }
-          ]
-        },
-        {
-          "id": "track-p50gpzdq",
-          "name": "SS_100",
-          "kind": "track",
-          "points": [
-            {
-              "x": 22,
-              "y": 21
-            },
-            {
-              "x": 18,
-              "y": 21
-            }
-          ]
-        },
-        {
-          "id": "track-i3o9g6m9",
-          "name": "SS_201",
-          "kind": "track",
-          "points": [
-            {
-              "x": 53,
-              "y": 19
-            },
-            {
-              "x": 48,
-              "y": 19
-            }
-          ]
-        },
-        {
-          "id": "track-rwr5w4aj",
-          "name": "SS_02",
-          "kind": "track",
-          "points": [
-            {
-              "x": 46,
-              "y": 19
-            },
-            {
-              "x": 22,
-              "y": 19
-            }
-          ]
-        },
-        {
-          "id": "track-dxj2eook",
-          "name": "SS_202",
-          "kind": "track",
-          "points": [
-            {
-              "x": 53,
-              "y": 17
-            },
-            {
-              "x": 48,
-              "y": 17
-            }
-          ]
-        },
-        {
-          "id": "track-ujhscwmg",
-          "name": "SS_03",
-          "kind": "track",
-          "points": [
-            {
-              "x": 46,
-              "y": 17
-            },
-            {
-              "x": 22,
-              "y": 17
-            }
-          ]
-        },
-        {
-          "id": "track-f6nwzbeh",
-          "name": "SS_203",
-          "kind": "track",
-          "points": [
-            {
-              "x": 50,
-              "y": 15
-            },
-            {
-              "x": 46,
-              "y": 15
-            }
-          ]
-        },
-        {
-          "id": "track-309uzmew",
-          "name": "SS_04",
-          "kind": "track",
-          "points": [
-            {
-              "x": 44,
-              "y": 15
-            },
-            {
-              "x": 24,
-              "y": 15
-            }
-          ]
-        },
-        {
-          "id": "track-qvzq35af",
-          "name": "SS_103",
-          "kind": "track",
-          "points": [
-            {
-              "x": 22,
-              "y": 15
-            },
-            {
-              "x": 18,
-              "y": 15
-            }
-          ]
-        },
-        {
-          "id": "turnout-jie7iyfk",
-          "name": "SS_304",
-          "kind": "turnout",
-          "type": "left",
-          "at": {
-            "x": 45,
-            "y": 21
-          },
-          "orientation": "E",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              304
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-721ke1bw",
-          "name": "SS_307",
-          "kind": "turnout",
-          "type": "right",
-          "at": {
-            "x": 23,
-            "y": 21
-          },
-          "orientation": "W",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              307
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-ksu7r9n7",
-          "name": "SS_303",
-          "kind": "turnout",
-          "type": "left",
-          "at": {
-            "x": 47,
-            "y": 19
-          },
-          "orientation": "W",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              303
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-sfhnxnl2",
-          "name": "SS_305",
-          "kind": "turnout",
-          "type": "right",
-          "at": {
-            "x": 21,
-            "y": 19
-          },
-          "orientation": "E",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              305
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-b88c3du0",
-          "name": "SS_310",
-          "kind": "turnout",
-          "type": "right",
-          "at": {
-            "x": 17,
-            "y": 19
-          },
-          "orientation": "W",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              310
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-mrpz8l7q",
-          "name": "SS_312",
-          "kind": "turnout",
-          "type": "left",
-          "at": {
-            "x": 15,
-            "y": 19
-          },
-          "orientation": "E",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              312
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-p1jjhdlw",
-          "name": "SS_302",
-          "kind": "turnout",
-          "type": "right",
-          "at": {
-            "x": 47,
-            "y": 17
-          },
-          "orientation": "W",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              302
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-2w7tjjua",
-          "name": "SS_306",
-          "kind": "turnout",
-          "type": "left",
-          "at": {
-            "x": 21,
-            "y": 17
-          },
-          "orientation": "E",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              306
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-qzi2w4cb",
-          "name": "SS_309",
-          "kind": "turnout",
-          "type": "left",
-          "at": {
-            "x": 17,
-            "y": 17
-          },
-          "orientation": "W",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              309
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-8zulhvoh",
-          "name": "SS_311",
-          "kind": "turnout",
-          "type": "right",
-          "at": {
-            "x": 15,
-            "y": 17
-          },
-          "orientation": "E",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              311
-            ],
-            "invert": false
-          }
-        },
-        {
-          "id": "turnout-c06iaplh",
-          "name": "SS_301",
-          "kind": "turnout",
-          "type": "right",
-          "at": {
-            "x": 45,
-            "y": 15
-          },
-          "orientation": "E",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              301
-            ],
-            "invert": true
-          }
-        },
-        {
-          "id": "turnout-p0l36lbj",
-          "name": "SS_308",
-          "kind": "turnout",
-          "type": "left",
-          "at": {
-            "x": 23,
-            "y": 15
-          },
-          "orientation": "W",
-          "control": {
-            "kind": "dcc",
-            "addresses": [
-              308
-            ],
-            "invert": true
-          }
-        },
-        {
-          "id": "connector-yn33ydjv",
-          "name": "SS_202",
-          "kind": "connector",
-          "at": {
-            "x": 53,
-            "y": 17
-          },
-          "textColor": "#ffbe00",
-          "direction": "E",
-          "pairedWith": {
-            "viewId": "view-r1tq8f4s",
-            "connectorId": "connector-b7uuwnx1"
-          }
-        },
-        {
-          "id": "connector-f2ifo6yj",
-          "name": "SS_201",
-          "kind": "connector",
-          "at": {
-            "x": 53,
-            "y": 19
-          },
-          "textColor": "#ff0000",
-          "direction": "E",
-          "pairedWith": {
-            "viewId": "view-r1tq8f4s",
-            "connectorId": "connector-mzl7j15t"
-          }
-        },
-        {
-          "id": "label-ei4kzy1e",
-          "name": "",
-          "kind": "label",
-          "at": {
-            "x": 35,
-            "y": 22
-          },
-          "text": "1",
-          "size": "small"
-        },
-        {
-          "id": "label-w1m9dfrf",
-          "name": "",
-          "kind": "label",
-          "at": {
-            "x": 35,
-            "y": 20
-          },
-          "text": "2",
-          "size": "small"
-        },
-        {
-          "id": "label-yqp0o06t",
-          "name": "",
-          "kind": "label",
-          "at": {
-            "x": 35,
-            "y": 18
-          },
-          "text": "3",
-          "size": "small"
-        },
-        {
-          "id": "label-sm1n7zd3",
-          "name": "",
-          "kind": "label",
-          "at": {
-            "x": 35,
-            "y": 16
-          },
-          "text": "4",
-          "size": "small"
-        },
-        {
-          "id": "stop-lw3pb86x",
-          "name": "",
-          "kind": "bufferStop",
-          "at": {
-            "x": 50,
-            "y": 21
-          },
-          "direction": "W"
-        },
-        {
-          "id": "stop-nyhna7uk",
-          "name": "",
-          "kind": "bufferStop",
-          "at": {
-            "x": 50,
-            "y": 15
-          },
-          "direction": "W"
-        },
-        {
-          "id": "stop-bxtheaxo",
-          "name": "",
-          "kind": "bufferStop",
-          "at": {
-            "x": 18,
-            "y": 15
-          },
-          "direction": "E"
-        },
-        {
-          "id": "stop-t40d86jx",
-          "name": "",
-          "kind": "bufferStop",
-          "at": {
-            "x": 18,
-            "y": 21
-          },
-          "direction": "E"
-        },
-        {
-          "id": "point-fjlkqlbe",
-          "name": "SS_01",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 44,
-            "y": 21
-          }
-        },
-        {
-          "id": "point-5c617l3a",
-          "name": "SS_02",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 44,
-            "y": 19
-          }
-        },
-        {
-          "id": "point-zmd15cew",
-          "name": "SS_03",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 44,
-            "y": 17
-          }
-        },
-        {
-          "id": "point-le4j8ckn",
-          "name": "SS_04",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 44,
-            "y": 15
-          }
-        },
-        {
-          "id": "point-9osoxjhy",
-          "name": "SS_04",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 24,
-            "y": 15
-          }
-        },
-        {
-          "id": "point-uakhfs8q",
-          "name": "SS_03",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 24,
-            "y": 17
-          }
-        },
-        {
-          "id": "point-s3dpqo65",
-          "name": "SS_02",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 24,
-            "y": 19
-          }
-        },
-        {
-          "id": "point-x6mp414o",
-          "name": "SS_01",
-          "kind": "virtualPoint",
-          "at": {
-            "x": 24,
-            "y": 21
-          }
-        },
-        {
-          "id": "track-fq88cmk1",
-          "name": "SS_101",
-          "kind": "track",
-          "points": [
-            {
-              "x": 20,
-              "y": 19
-            },
-            {
-              "x": 18,
-              "y": 19
-            }
-          ]
-        },
-        {
-          "id": "track-27bx60x5",
-          "name": "SS_102",
-          "kind": "track",
-          "points": [
-            {
-              "x": 20,
-              "y": 17
-            },
-            {
-              "x": 18,
-              "y": 17
-            }
-          ]
-        },
-        {
-          "id": "track-8fcnwkar",
-          "name": "SS_101",
-          "kind": "track",
-          "points": [
-            {
-              "x": 14,
-              "y": 19
-            },
-            {
-              "x": 7,
-              "y": 19
-            }
-          ]
-        },
-        {
-          "id": "track-4z93msbu",
-          "name": "SS_102",
-          "kind": "track",
-          "points": [
-            {
-              "x": 14,
-              "y": 17
-            },
-            {
-              "x": 7,
-              "y": 17
-            }
-          ]
-        },
-        {
-          "id": "connector-j2cvvmf0",
-          "name": "SS_101",
-          "kind": "connector",
-          "at": {
-            "x": 7,
-            "y": 19
-          },
-          "textColor": "#ff0000",
-          "direction": "W",
-          "pairedWith": {
-            "viewId": "view-vjzaj3un",
-            "connectorId": "connector-xedg3alo"
-          }
-        },
-        {
-          "id": "connector-r4f9pte6",
-          "name": "SS_102",
-          "kind": "connector",
-          "at": {
-            "x": 7,
-            "y": 17
-          },
-          "textColor": "#ffbe00",
-          "direction": "W",
-          "pairedWith": {
-            "viewId": "view-vjzaj3un",
-            "connectorId": "connector-43htub70"
-          }
-        },
-        {
-          "id": "platform-onhc9rwl",
-          "name": "",
-          "kind": "platform",
-          "at": {
-            "x": 24,
-            "y": 22
-          },
-          "width": 20,
-          "height": 1
-        },
-        {
-          "id": "platform-pb6z6rn0",
-          "name": "",
-          "kind": "platform",
-          "at": {
-            "x": 24,
-            "y": 13
-          },
-          "width": 20,
           "height": 1
         }
       ]
