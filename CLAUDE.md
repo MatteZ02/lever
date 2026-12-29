@@ -38,7 +38,9 @@ merge into `release` without the user): **schema v3** adds `displays[]`, `settin
 (reserved loco address range, default 9900–9999) and the `screen` diagram element, with migration
 `2 → 3` (additive, `src/model/migrations.ts`; tested on a frozen v2 copy of the sample,
 `src/main/project/__tests__/alppirata-v2.lever`). `feat/driver-link` also changes the schema:
-whichever branch merges second renumbers its migration.
+whichever branch merges second renumbers its migration. Phase 1 of the brief is built (screen
+queue, raw keypad, address checks, `docs/smart-screen-measurements.md`); the profile, encoder and
+simulator wait for the user's measurements.
 
 Local-only reference material (gitignored, never commit): the spec PDF, the Z21 control-station
 screenshots (`Z21_control_station_*.PNG`: olten, inselburg-dettingen, Sissach), the JuliaData
@@ -105,9 +107,13 @@ src/main/turnoutPositions.ts  Last known turnout positions per project (ACC-4), 
                         never in the .lever (engine reports them over parentPort).
 src/preload/            contextBridge API `window.lever` (types in api.ts). Holds the raw port.
 src/engine/             utilityProcess entry (index.ts) + Engine (no Electron imports; tested),
-                        LocoControl.ts (drives locos along their ramps, Levels 3/4).
+                        LocoControl.ts (drives locos along their ramps, Levels 3/4),
+                        ScreenControl.ts (platform displays: owns the screen queue, halts
+                        it on STOP/power off/short/connection loss, pauses when interrupted).
 src/connection/         ConnectionManager (from Throttle, see COPIED_FROM.md; runtime broadcast
                         flags), Node dgram transport (ephemeral port), AccessoryQueue (LOAD-2),
+                        ScreenQueue (Smart Screen function/direction commands, own gap, never
+                        the accessory queue),
                         FeedbackTracker (R-Bus/LocoNet/CAN → one input-state shape).
 src/model/              PURE: project.ts (schema v3, .lever), migrations.ts, elements.ts,
                         geometry.ts (grid, 8 directions), ports.ts (turnout legs/positions —
@@ -121,7 +127,9 @@ src/model/              PURE: project.ts (schema v3, .lever), migrations.ts, ele
                         routeSignals.ts (RTE-5 rules), routeChecks.ts (Level 3 route checks),
                         blockGraph.ts (blocks as a graph), locos.ts (locos, schedules,
                         ramps), validation.ts, addressTable.ts,
-                        editing.ts (pure edit ops), placement.ts.
+                        editing.ts (pure edit ops), placement.ts,
+                        smartScreen/ (platform displays: display.ts schema, addresses.ts
+                        address safety).
 src/interlocking/       PURE: traffic.ts (trains + Levels 3/4, owned by the Interlocking),
                         trains.ts (trains follow occupancy), protection.ts (Level 3
                         automatic stop), automatic.ts (Level 4 state machine);
