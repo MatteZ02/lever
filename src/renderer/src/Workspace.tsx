@@ -29,6 +29,7 @@ import {LocoPanel} from './operate/LocoPanel';
 import {OperateCanvas} from './operate/OperateCanvas';
 import {TrafficBoard} from './operate/TrafficBoard';
 import {TrafficStrip} from './operate/TrafficStrip';
+import {ScreenKeypad} from './smartScreen/ScreenKeypad';
 import {
   edit,
   redo,
@@ -44,7 +45,14 @@ import {useShownView} from './useShownView';
 import {ViewTabs} from './ViewTabs';
 
 type Drawer =
-  'areas' | 'locos' | 'feedback' | 'settings' | 'developer' | 'log' | null;
+  | 'areas'
+  | 'locos'
+  | 'feedback'
+  | 'settings'
+  | 'developer'
+  | 'keypad'
+  | 'log'
+  | null;
 type BottomPanel = 'problems' | 'addresses';
 
 const ALL_DRAWERS = [
@@ -53,6 +61,7 @@ const ALL_DRAWERS = [
   'feedback',
   'settings',
   'developer',
+  'keypad',
   'log',
 ] as const;
 const OPERATOR_DRAWERS: readonly Exclude<Drawer, null>[] = [
@@ -67,6 +76,7 @@ const DRAWER_LABELS: Record<Exclude<Drawer, null>, string> = {
   feedback: strings.operate.feedbackShort,
   settings: strings.settings.title,
   developer: strings.developer.short,
+  keypad: strings.screenKeypad.short,
   log: strings.protocolLog.title,
 };
 
@@ -337,6 +347,7 @@ export const Workspace = () => {
             {drawer === 'feedback' && <FeedbackMonitor project={project} />}
             {drawer === 'settings' && <SettingsPanel />}
             {drawer === 'developer' && <DeveloperPanel />}
+            {drawer === 'keypad' && <ScreenKeypad project={project} />}
             {drawer === 'log' && <ProtocolLog />}
           </div>
         )}

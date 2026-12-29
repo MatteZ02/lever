@@ -352,6 +352,25 @@ select {
   gap: 8px;
 }
 
+/* Screen keypad (platform displays): F0–F12 in a grid. */
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.keypad-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.screen-log {
+  max-height: 320px;
+}
+
 .plain-list {
   margin: 0;
   padding: 0;
