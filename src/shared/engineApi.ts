@@ -16,6 +16,19 @@ const fAdrSchema = z.number().int().min(0).max(2047);
 
 // --- Commands (renderer → engine) -------------------------------------------
 
+// DCC loco addresses (§4.1).
+const locoAddressSchema = z.number().int().min(1).max(9999);
+const screenGapSchema = z.number().int().min(50).max(5000);
+export const screenKeySchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('function'),
+    index: z.number().int().min(0).max(28),
+    mode: z.enum(['on', 'off', 'toggle', 'press']),
+  }),
+  z.object({kind: z.literal('direction'), forward: z.boolean()}),
+]);
+export type ScreenKey = z.infer<typeof screenKeySchema>;
+
 export const engineCommandSchema = z.discriminatedUnion('type', [
   // Global emergency stop (LAN_X_SET_STOP). Never queued (CON-6, LOAD-2).
   z.object({v: version, type: z.literal('emergencyStop')}),
@@ -126,6 +139,22 @@ export const engineCommandSchema = z.discriminatedUnion('type', [
   }),
   z.object({v: version, type: z.literal('stopTrain'), trainId: z.string()}),
   // Level 4: every automatic train stands (not STOP: track power stays).
+  // Platform displays (Smart Screens): one raw key on any loco address,
+  // through the screen queue (never the accessory queue). `press` = on, then
+  // off. `direction` = speed 0 forward or backwards (selects message A/B).
+  z.object({
+    v: version,
+    type: z.literal('screenKeypad'),
+    address: locoAddressSchema,
+    key: screenKeySchema,
+    gapMs: screenGapSchema,
+  }),
+  // The operator's controls for the screen queue.
+  z.object({
+    v: version,
+    type: z.literal('screenQueue'),
+    action: z.enum(['pause', 'resume', 'abort']),
+  }),
   z.object({
     v: version,
     type: z.literal('setAutomationPaused'),
@@ -191,6 +220,55 @@ export const extAccessoryStateSchema = z.object({
 });
 export type ExtAccessoryStateValue = z.infer<typeof extAccessoryStateSchema>;
 
+// The screen queue (src/connection/ScreenQueue.ts) as the renderer sees it.
+export const screenHaltReasonSchema = z.enum([
+  'emergencyStop',
+  'powerOff',
+  'shortCircuit',
+  'connectionLost',
+  'aborted',
+]);
+export const screenQueueStateSchema = z.object({
+  current: z
+    .object({
+      id: z.number().int(),
+      tag: z.string().optional(),
+      step: z.number().int(),
+      steps: z.number().int(),
+    })
+    .optional(),
+  pending: z.number().int(),
+  paused: z.enum(['operator', 'interrupted']).nullable(),
+  // The last time work was halted, and why.
+  lastHalt: z
+    .object({reason: screenHaltReasonSchema, time: z.number()})
+    .optional(),
+});
+export type ScreenQueueStateValue = z.infer<typeof screenQueueStateSchema>;
+
+export const screenStepSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('function'),
+    address: z.number().int(),
+    index: z.number().int(),
+    state: z.enum(['on', 'off', 'toggle']),
+  }),
+  z.object({
+    kind: z.literal('direction'),
+    address: z.number().int(),
+    forward: z.boolean(),
+  }),
+]);
+
+// One command sent to a screen address (the keypad's log).
+export const screenSentSchema = z.object({
+  time: z.number(),
+  jobId: z.number().int(),
+  tag: z.string().optional(),
+  step: screenStepSchema,
+});
+export type ScreenSentValue = z.infer<typeof screenSentSchema>;
+
 // Things the operator should know that are not errors in Lever, e.g. a
 // command the central unit cannot do. The renderer words them (strings.ts).
 export const engineNoticeSchema = z.object({
@@ -219,6 +297,10 @@ export const engineNoticeSchema = z.object({
     'trainUnclear',
     'trainArrived',
     'automationPaused',
+    // Platform displays: a screen command refused (`reason`: notConnected,
+    // trackPower), or screen work halted (`reason`: a halt reason).
+    'screenRefused',
+    'screenHalted',
   ]),
   time: z.number(),
   elementId: z.string().optional(),
@@ -263,6 +345,7 @@ export const engineSnapshotSchema = z.object({
   accessoryQueueLength: z.number().int(),
   // Live state of the loaded layout's elements and blocks.
   layout: layoutLiveSchema,
+  screenQueue: screenQueueStateSchema,
 });
 export type EngineSnapshot = z.infer<typeof engineSnapshotSchema>;
 
@@ -319,6 +402,16 @@ export const engineEventSchema = z.discriminatedUnion('type', [
     length: z.number().int(),
   }),
   z.object({v: version, type: z.literal('notice'), notice: engineNoticeSchema}),
+  z.object({
+    v: version,
+    type: z.literal('screenQueue'),
+    state: screenQueueStateSchema,
+  }),
+  z.object({
+    v: version,
+    type: z.literal('screenSent'),
+    entry: screenSentSchema,
+  }),
   // Changed elements and blocks only.
   z.object({
     v: version,

@@ -99,6 +99,7 @@ describe('Engine', () => {
           feedbackInputs: [],
           accessoryQueueLength: 0,
           layout: emptyLayoutLive(),
+          screenQueue: {pending: 0, paused: null},
         },
       },
     ]);
@@ -354,5 +355,161 @@ describe('position refresh (positionRefreshMs)', () => {
     window.send({type: 'showViews', viewIds: []});
     await vi.advanceTimersByTimeAsync(30000);
     expect(transport().takeSent()).not.toContain(GET_INFO_5);
+  });
+});
+
+// Byte values: spec §4.3.1 / §4.2, address 9900 = 0x26AC sent as E6 AC
+// (long address, top bits 11); XOR over the X-Bus bytes.
+const F4_ON_9900 = '0A 00 40 00 E4 F8 E6 AC 44 12';
+const F4_OFF_9900 = '0A 00 40 00 E4 F8 E6 AC 04 52';
+const FORWARD_9900 = '0A 00 40 00 E4 13 E6 AC 80 3D';
+const BC_TRACK_POWER_OFF = '07 00 40 00 61 00 61';
+const BC_STOPPED = '07 00 40 00 81 00 81';
+
+const screenCommands = (sent: string[]) =>
+  sent.filter((hex) => hex.startsWith('0A 00 40 00 E4'));
+
+describe('screen keypad and queue (platform displays)', () => {
+  const pressF4 = {
+    type: 'screenKeypad',
+    address: 9900,
+    key: {kind: 'function', index: 4, mode: 'press'},
+    gapMs: 400,
+  };
+
+  it('given a press, sends function on, then off after the gap, outside the accessory queue', async () => {
+    const {transport, window} = await setup();
+    window.send({type: 'switchAccessory', fAdr: 4, output: 1});
+    window.send(pressF4);
+    expect(screenCommands(transport().takeSent())).toEqual([F4_ON_9900]);
+    vi.advanceTimersByTime(399);
+    expect(screenCommands(transport().takeSent())).toEqual([]);
+    vi.advanceTimersByTime(1);
+    expect(screenCommands(transport().takeSent())).toEqual([F4_OFF_9900]);
+    expect(
+      window.ofType('screenSent').map((event) => event.entry.step),
+    ).toEqual([
+      {kind: 'function', address: 9900, index: 4, state: 'on'},
+      {kind: 'function', address: 9900, index: 4, state: 'off'},
+    ]);
+  });
+
+  it('sends a direction as speed 0 in 128 steps', async () => {
+    const {transport, window} = await setup();
+    window.send({
+      type: 'screenKeypad',
+      address: 9900,
+      key: {kind: 'direction', forward: true},
+      gapMs: 400,
+    });
+    expect(screenCommands(transport().takeSent())).toEqual([FORWARD_9900]);
+  });
+
+  it('given screen commands waiting, when STOP is pressed, then STOP goes first and the rest is dropped', async () => {
+    const {transport, window} = await setup();
+    window.send(pressF4);
+    window.send(pressF4);
+    transport().takeSent();
+    window.send({type: 'emergencyStop'});
+    expect(transport().takeSent()).toEqual(['06 00 40 00 80 80']);
+    vi.advanceTimersByTime(2000);
+    expect(screenCommands(transport().takeSent())).toEqual([]);
+    expect(window.ofType('screenQueue').at(-1)?.state).toMatchObject({
+      pending: 0,
+      paused: null,
+      lastHalt: {reason: 'emergencyStop'},
+    });
+    expect(window.ofType('notice').at(-1)?.notice).toMatchObject({
+      code: 'screenHalted',
+      reason: 'emergencyStop',
+    });
+  });
+
+  it('given screen commands waiting, when the central unit reports power off or STOP, then they are dropped', async () => {
+    for (const [report, reason] of [
+      [BC_TRACK_POWER_OFF, 'powerOff'],
+      [BC_STOPPED, 'emergencyStop'],
+    ] as const) {
+      const {transport, window} = await setup();
+      window.send(pressF4);
+      transport().takeSent();
+      transport().receive(report);
+      vi.advanceTimersByTime(1000);
+      expect(screenCommands(transport().takeSent())).toEqual([]);
+      expect(window.ofType('screenQueue').at(-1)?.state.lastHalt?.reason).toBe(
+        reason,
+      );
+    }
+  });
+
+  it('given track power off, refuses a key with a notice', async () => {
+    const {transport, window} = await setup();
+    transport().receive(BC_TRACK_POWER_OFF);
+    window.send(pressF4);
+    expect(screenCommands(transport().takeSent())).toEqual([]);
+    expect(window.ofType('notice').at(-1)?.notice).toMatchObject({
+      code: 'screenRefused',
+      reason: 'trackPower',
+    });
+  });
+
+  it('given a lost connection, drops screen work and does not resume after reconnecting', async () => {
+    const {transport, transports, window} = await setup();
+    for (let i = 0; i < 10; i++) {
+      window.send({...pressF4, gapMs: 5000});
+    }
+    transport().takeSent();
+    vi.advanceTimersByTime(CONNECTION_LOST_AFTER_MS + 5000);
+    expect(window.ofType('screenQueue').at(-1)?.state.lastHalt?.reason).toBe(
+      'connectionLost',
+    );
+    await vi.advanceTimersByTimeAsync(RECONNECT_DELAYS_MS[0]);
+    transports[1].receive(STATUS_NORMAL);
+    vi.advanceTimersByTime(6000);
+    expect(screenCommands(transports[1].takeSent())).toEqual([]);
+  });
+
+  it('given an interrupted connection, pauses until the operator resumes', async () => {
+    const {engine, transport, window} = await setup();
+    // A layout turns the status poll on (statusRefreshMs, default 1 s).
+    engine.loadLayout(projectWith());
+    window.send({
+      ...pressF4,
+      key: {kind: 'function', index: 4, mode: 'on'},
+      gapMs: 5000,
+    });
+    for (let i = 0; i < 10; i++) {
+      window.send({...pressF4, gapMs: 5000});
+    }
+    transport().takeSent();
+    await vi.advanceTimersByTimeAsync(
+      PROBE_TIMEOUT_MS * PROBES_BEFORE_INTERRUPTED + 1000,
+    );
+    const sentBefore = screenCommands(transport().takeSent());
+    expect(window.ofType('screenQueue').at(-1)?.state.paused).toBe(
+      'interrupted',
+    );
+    transport().receive(STATUS_NORMAL);
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(screenCommands(transport().takeSent())).toEqual([]);
+
+    window.send({type: 'screenQueue', action: 'resume'});
+    // The next step of the 10 presses (on or off, wherever it stopped).
+    expect(screenCommands(transport().takeSent())).toEqual([
+      sentBefore.length % 2 === 0 ? F4_ON_9900 : F4_OFF_9900,
+    ]);
+  });
+
+  it('given the operator aborts, drops the work without a halt notice', async () => {
+    const {transport, window} = await setup();
+    window.send(pressF4);
+    transport().takeSent();
+    window.send({type: 'screenQueue', action: 'abort'});
+    vi.advanceTimersByTime(1000);
+    expect(screenCommands(transport().takeSent())).toEqual([]);
+    expect(window.ofType('screenQueue').at(-1)?.state.lastHalt?.reason).toBe(
+      'aborted',
+    );
+    expect(window.ofType('notice')).toEqual([]);
   });
 });

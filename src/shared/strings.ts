@@ -818,7 +818,79 @@ const en = {
       ]
         .filter(Boolean)
         .join(' '),
+    screenRefused: (reason: string): string =>
+      reason === 'notConnected'
+        ? 'Screen: not connected to the central unit. Nothing was sent.'
+        : 'Screen: track power is off (or STOP is on). Nothing was sent.',
+    screenHalted: (reason: string) =>
+      `Screen commands stopped: ${
+        {
+          emergencyStop: 'STOP',
+          powerOff: 'track power off',
+          shortCircuit: 'short circuit',
+          connectionLost: 'connection to the central unit lost',
+        }[reason] ?? reason
+      }. Nothing more was sent. A screen being programmed may be left in its menu.`,
     dismiss: 'Dismiss',
+  },
+
+  // Raw keypad for platform displays (Smart Screens): any function on any
+  // loco address, for measuring the screen at the layout.
+  screenKeypad: {
+    title: 'Screen keypad',
+    short: 'Screen keypad',
+    intro:
+      'Sends loco function keys to any address, one at a time with the pause below. Use it with docs/smart-screen-measurements.md. Nothing here is checked against the screen: Lever cannot see what it shows.',
+    address: 'Loco address',
+    gap: 'Pause between commands (ms)',
+    mode: 'Key sends',
+    modes: {
+      press: 'Press (on, then off)',
+      on: 'On',
+      off: 'Off',
+      toggle: 'Toggle',
+    },
+    functionKey: (index: number) => `F${index}`,
+    lastSent: (state: string) => `last sent: ${state}`,
+    notSent: 'not sent yet',
+    forward: 'Direction forward',
+    backward: 'Direction backwards',
+    directionHint:
+      'Speed 0 in the chosen direction (message A or B on the control address).',
+    locoAddress: (name: string) =>
+      `Warning: this is the address of loco ${name} in this layout. A key here also switches that loco's functions.`,
+    invalidAddress: 'Enter an address from 1 to 9999.',
+    invalidGap: 'Enter a pause from 50 to 5000 ms.',
+    queueIdle: 'Nothing waiting.',
+    queueBusy: (sent: number, steps: number, pending: number) =>
+      `Sending: command ${sent} of ${steps}` +
+      (pending > 0 ? `, ${pending} more waiting` : ''),
+    paused: {
+      operator: 'Paused.',
+      interrupted:
+        'Paused: the central unit stopped answering for a moment. Resume when it is back.',
+    },
+    lastHalt: (reason: string, time: string) =>
+      `Stopped at ${time}: ${
+        {
+          emergencyStop: 'STOP',
+          powerOff: 'track power off',
+          shortCircuit: 'short circuit',
+          connectionLost: 'connection lost',
+          aborted: 'stopped by the operator',
+        }[reason] ?? reason
+      }.`,
+    pause: 'Pause',
+    resume: 'Resume',
+    abort: 'Stop sending',
+    logHeading: 'Sent',
+    logEmpty: 'Nothing sent yet.',
+    clearLog: 'Clear',
+    sentFunction: (address: number, index: number, state: string) =>
+      `${address}: F${index} ${state}`,
+    sentDirection: (address: number, forward: boolean) =>
+      `${address}: direction ${forward ? 'forward' : 'backwards'}`,
+    states: {on: 'on', off: 'off', toggle: 'toggle'},
   },
 
   // Developer tools: test accessories and feedback without a layout.

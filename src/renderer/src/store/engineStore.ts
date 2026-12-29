@@ -11,6 +11,8 @@ import {
   EngineNotice,
   ExtAccessoryStateValue,
   ProtocolLogEntryValue,
+  ScreenQueueStateValue,
+  ScreenSentValue,
   TrackStatusValue,
 } from '../../../shared/engineApi';
 import {FeedbackInputState, FeedbackSource} from '../../../shared/feedback';
@@ -22,6 +24,8 @@ import {
 
 // The log view keeps this many entries; older ones are dropped.
 export const PROTOCOL_LOG_LIMIT = 2000;
+// Screen commands kept for the keypad's log.
+export const SCREEN_LOG_LIMIT = 500;
 // Notices shown at once.
 const NOTICE_LIMIT = 5;
 
@@ -47,7 +51,11 @@ type EngineState = {
   // Live state of the open layout (turnouts, signals, blocks, accessories).
   layout: LayoutLive;
   notices: EngineNotice[];
+  // Platform displays: the screen queue and what it sent (newest last).
+  screenQueue: ScreenQueueStateValue;
+  screenLog: ScreenSentValue[];
   clearLog: () => void;
+  clearScreenLog: () => void;
   dismissNotice: (time: number) => void;
 };
 
@@ -65,7 +73,10 @@ export const useEngineStore = create<EngineState>()((set) => ({
   accessoryQueueLength: 0,
   layout: emptyLayoutLive(),
   notices: [],
+  screenQueue: {pending: 0, paused: null},
+  screenLog: [],
   clearLog: () => set({logEntries: []}),
+  clearScreenLog: () => set({screenLog: []}),
   dismissNotice: (time) =>
     set((state) => ({
       notices: state.notices.filter((notice) => notice.time !== time),
@@ -107,6 +118,7 @@ const handleEvent = (data: unknown): void => {
         feedbackInputs: byKey(snapshot.feedbackInputs, (state) => state.key),
         accessoryQueueLength: snapshot.accessoryQueueLength,
         layout: snapshot.layout,
+        screenQueue: snapshot.screenQueue,
       });
       break;
     }
@@ -165,6 +177,14 @@ const handleEvent = (data: unknown): void => {
     case 'notice':
       useEngineStore.setState((state) => ({
         notices: [...state.notices, event.notice].slice(-NOTICE_LIMIT),
+      }));
+      break;
+    case 'screenQueue':
+      useEngineStore.setState({screenQueue: event.state});
+      break;
+    case 'screenSent':
+      useEngineStore.setState((state) => ({
+        screenLog: [...state.screenLog, event.entry].slice(-SCREEN_LOG_LIMIT),
       }));
       break;
   }

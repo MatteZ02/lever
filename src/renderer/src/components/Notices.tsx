@@ -71,6 +71,10 @@ const noticeText = (notice: EngineNotice): string => {
       );
     case 'automationPaused':
       return strings.notices.automationPaused;
+    case 'screenRefused':
+      return strings.notices.screenRefused(notice.reason ?? '');
+    case 'screenHalted':
+      return strings.notices.screenHalted(notice.reason ?? '');
   }
 };
 

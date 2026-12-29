@@ -820,7 +820,79 @@ export const fi: Strings = {
       ]
         .filter(Boolean)
         .join(' '),
+    screenRefused: (reason: string) =>
+      reason === 'notConnected'
+        ? 'Näyttö: yhteyttä keskusyksikköön ei ole. Mitään ei lähetetty.'
+        : 'Näyttö: ajovirta on pois päältä (tai STOP päällä). Mitään ei lähetetty.',
+    screenHalted: (reason: string) =>
+      `Näytön komennot pysäytettiin: ${
+        {
+          emergencyStop: 'STOP',
+          powerOff: 'ajovirta katkaistiin',
+          shortCircuit: 'oikosulku',
+          connectionLost: 'yhteys keskusyksikköön katkesi',
+        }[reason] ?? reason
+      }. Enempää ei lähetetty. Ohjelmoitava näyttö voi jäädä valikkoonsa.`,
     dismiss: 'Sulje',
+  },
+
+  // Raw keypad for platform displays (Smart Screens): any function on any
+  // loco address, for measuring the screen at the layout.
+  screenKeypad: {
+    title: 'Näytön näppäimistö',
+    short: 'Näytön näppäimet',
+    intro:
+      'Lähettää veturin toimintonäppäimiä mihin tahansa osoitteeseen yksi kerrallaan alla olevalla tauolla. Käytä tiedoston docs/smart-screen-measurements.md kanssa. Mitään ei tarkisteta näytöltä: Lever ei näe, mitä näyttö näyttää.',
+    address: 'Veturin osoite',
+    gap: 'Tauko komentojen välillä (ms)',
+    mode: 'Näppäin lähettää',
+    modes: {
+      press: 'Painallus (päälle, sitten pois)',
+      on: 'Päälle',
+      off: 'Pois',
+      toggle: 'Vaihto',
+    },
+    functionKey: (index: number) => `F${index}`,
+    lastSent: (state: string) => `viimeksi lähetetty: ${state}`,
+    notSent: 'ei vielä lähetetty',
+    forward: 'Suunta eteen',
+    backward: 'Suunta taakse',
+    directionHint:
+      'Nopeus 0 valittuun suuntaan (viesti A tai B ohjausosoitteessa).',
+    locoAddress: (name: string) =>
+      `Varoitus: tämä on tämän radan veturin ${name} osoite. Näppäin vaihtaa myös sen veturin toimintoja.`,
+    invalidAddress: 'Anna osoite väliltä 1–9999.',
+    invalidGap: 'Anna tauko väliltä 50–5000 ms.',
+    queueIdle: 'Mitään ei odota.',
+    queueBusy: (sent: number, steps: number, pending: number) =>
+      `Lähetetään: komento ${sent}/${steps}` +
+      (pending > 0 ? `, ${pending} odottaa` : ''),
+    paused: {
+      operator: 'Tauolla.',
+      interrupted:
+        'Tauolla: keskusyksikkö lakkasi hetkeksi vastaamasta. Jatka, kun yhteys toimii.',
+    },
+    lastHalt: (reason: string, time: string) =>
+      `Pysäytetty klo ${time}: ${
+        {
+          emergencyStop: 'STOP',
+          powerOff: 'ajovirta katkaistiin',
+          shortCircuit: 'oikosulku',
+          connectionLost: 'yhteys katkesi',
+          aborted: 'käyttäjä pysäytti',
+        }[reason] ?? reason
+      }.`,
+    pause: 'Tauko',
+    resume: 'Jatka',
+    abort: 'Lopeta lähetys',
+    logHeading: 'Lähetetyt',
+    logEmpty: 'Mitään ei ole lähetetty.',
+    clearLog: 'Tyhjennä',
+    sentFunction: (address: number, index: number, state: string) =>
+      `${address}: F${index} ${state}`,
+    sentDirection: (address: number, forward: boolean) =>
+      `${address}: suunta ${forward ? 'eteen' : 'taakse'}`,
+    states: {on: 'päälle', off: 'pois', toggle: 'vaihto'},
   },
 
   // Developer tools: test accessories and feedback without a layout.

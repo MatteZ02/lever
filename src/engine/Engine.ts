@@ -34,6 +34,7 @@ import {
 import {FeedbackSource} from '../shared/feedback';
 import {LayoutLiveChanges} from '../shared/liveState';
 import {LocoControl} from './LocoControl';
+import {ScreenControl} from './ScreenControl';
 
 // LAN_X_SET_EXT_ACCESSORY exists from Z21 FW 1.40 (§5.4). The z21 start in
 // use runs 1.33 (REU-5).
@@ -85,6 +86,7 @@ const USER_ACTIONS: ReadonlySet<EngineCommand['type']> = new Set([
   'setSignal',
   'pressAccessory',
   'setTrainLabel',
+  'screenKeypad',
 ]);
 
 export class Engine {
@@ -108,6 +110,7 @@ export class Engine {
   private pendingRestore: Record<string, string> | null = null;
   // Levels 3 and 4.
   private readonly locoControl: LocoControl;
+  private readonly screens: ScreenControl;
   private project: Project | null = null;
   // Loco addresses subscribed (LAN_X_GET_LOCO_INFO), oldest first.
   private subscribed: number[] = [];
@@ -134,6 +137,14 @@ export class Engine {
       send: (datasets) => connection.sendDatasets(datasets),
       gapMs: options.accessoryGapMs,
       onStart: (job) => this.onJobStart(job),
+    });
+    this.screens = new ScreenControl({
+      sendDatasets: (datasets) => connection.sendDatasets(datasets),
+      schedule: this.schedule,
+      now: this.now,
+      connected: () => connection.getState() === 'connected',
+      trackStatus: () => connection.getTrackStatus(),
+      broadcast: (event) => this.broadcast(event),
     });
     this.locoControl = new LocoControl({
       drive: ({address, steps, speed, forward}) => {
@@ -179,6 +190,7 @@ export class Engine {
     });
     connection.on('interrupted', (interrupted) => {
       this.broadcastConnection();
+      this.screens.interruptedChanged(interrupted);
       if (!interrupted) {
         // Reports may have been lost meanwhile: ask every position again, in
         // the background (never ahead of the operator's commands). A set
@@ -188,6 +200,7 @@ export class Engine {
     });
     connection.on('trackStatus', (status) => {
       this.broadcast({type: 'trackStatus', status});
+      this.screens.trackStatusChanged(status);
       if (
         status === 'emergencyStop' ||
         status === 'powerOff' ||
@@ -348,6 +361,7 @@ export class Engine {
   shutdown(): void {
     this.stopPositionRefresh();
     this.queue.dispose();
+    this.screens.dispose();
     this.connection.disconnect();
   }
 
@@ -367,6 +381,7 @@ export class Engine {
       feedbackInputs: this.feedback.all(),
       accessoryQueueLength: this.queue.size(),
       layout: this.interlocking.state(),
+      screenQueue: this.screens.state(),
     };
   }
 
@@ -385,9 +400,25 @@ export class Engine {
       // STOP and track power go straight out, never through the queue.
       case 'emergencyStop':
         this.connection.emergencyStop();
+        this.screens.stopSent('emergencyStop');
         break;
       case 'setTrackPower':
         this.connection.setTrackPower(command.on);
+        if (!command.on) {
+          this.screens.stopSent('powerOff');
+        }
+        break;
+      case 'screenKeypad':
+        this.screens.keypad(command.address, command.key, command.gapMs);
+        break;
+      case 'screenQueue':
+        if (command.action === 'pause') {
+          this.screens.pause();
+        } else if (command.action === 'resume') {
+          this.screens.resume();
+        } else {
+          this.screens.abort();
+        }
         break;
       case 'setProtocolLog':
         this.setProtocolLog(command.enabled);
@@ -492,6 +523,7 @@ export class Engine {
 
   private onConnectionState(connected: boolean): void {
     this.queue.setConnected(connected);
+    this.screens.connectionChanged(connected);
     if (!connected) {
       // Nothing reported before can be trusted after a connection loss
       // (MULTI-3).
