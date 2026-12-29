@@ -9,6 +9,10 @@
 //                             [--turnout-info-on=activate|deactivate|both]
 //                             [--unsupported=unknown-command|silent]
 //                             [--never-switched=output1|notSwitched] [--verbose]
+//                             [--quiet-locos]
+//
+// Loco function and direction commands are printed by address (platform
+// displays are driven with them); --quiet-locos turns that off.
 //
 // Then type `help`. Use a port other than 21105 while Z21Sim is running.
 //
@@ -116,6 +120,11 @@ export const createFakeZ21 = async (options = {}) => {
   const loconet = new Map(); // feedback address → occupied
   const can = new Map(); // "module:port" → {networkId, module, port, value1, locos}
   const received = [];
+  // Loco state per address, as a central unit keeps it: direction, speed
+  // value and F0–F28. `locoLog`: every function and drive command received.
+  const locos = new Map(); // address → {forward, speed, functions: boolean[]}
+  const locoLog = [];
+  const onLocoCommand = options.onLocoCommand ?? (() => {});
 
   const clientKey = (address, port) => `${address}:${port}`;
 
@@ -154,6 +163,66 @@ export const createFakeZ21 = async (options = {}) => {
       known ? 0x00 : 0xff,
     ]);
   };
+  const loco = (address) => {
+    let state = locos.get(address);
+    if (!state) {
+      state = {forward: true, speed: 0, functions: new Array(29).fill(false)};
+      locos.set(address, state);
+    }
+    return state;
+  };
+  // LAN_X_LOCO_INFO (§4.4): 128 steps, DB4 0DSLFGHJ (L = F0, J..F = F1..F4),
+  // DB5 F5–F12, DB6 F13–F20, DB7 F21–F28.
+  const locoInfo = (address) => {
+    const {forward, speed, functions: f} = loco(address);
+    const bits = (from, count) =>
+      Array.from({length: count}, (_, i) => (f[from + i] ? 1 << i : 0)).reduce(
+        (a, b) => a | b,
+        0,
+      );
+    const db4 =
+      (f[0] ? 0x10 : 0) |
+      (f[1] ? 0x01 : 0) |
+      (f[2] ? 0x02 : 0) |
+      (f[3] ? 0x04 : 0) |
+      (f[4] ? 0x08 : 0);
+    return xbus([
+      0xef,
+      address >= 128 ? 0xc0 | (address >> 8) : 0,
+      address & 0xff,
+      0x04,
+      (forward ? 0x80 : 0) | speed,
+      db4,
+      bits(5, 8),
+      bits(13, 8),
+      bits(21, 8),
+    ]);
+  };
+  // LOCO_INFO goes to clients that asked for that address (§4: at most 16
+  // per client, the oldest dropped).
+  const subscribe = (client, address) => {
+    client.locos = (client.locos ?? []).filter((a) => a !== address);
+    client.locos.push(address);
+    if (client.locos.length > 16) {
+      client.locos.shift();
+    }
+  };
+  const broadcastLoco = (address) => {
+    for (const client of clients.values()) {
+      if (
+        (client.flags & FLAG.BASIC) !== 0 &&
+        client.locos?.includes(address)
+      ) {
+        sendTo(client, locoInfo(address));
+      }
+    }
+  };
+  const recordLoco = (client, entry) => {
+    const full = {time: Date.now(), port: client.port, ...entry};
+    locoLog.push(full);
+    onLocoCommand(full);
+  };
+
   const rbusData = (group) =>
     dataset(0x80, [group, ...rbus.slice(group * 10, group * 10 + 10)]);
   const loconetReport = (type, address, info) =>
@@ -218,9 +287,56 @@ export const createFakeZ21 = async (options = {}) => {
       case key === 'f1 a': // LAN_X_GET_FIRMWARE_VERSION
         sendTo(client, xbus([0xf3, 0x0a, ...bcd(firmware)]));
         return;
-      case x === 0xe3 && db0 === 0xf0: // LAN_X_GET_LOCO_INFO: standing loco
-        sendTo(client, xbus([0xef, db1, db2, 0x04, 0x00, 0, 0, 0, 0]));
+      case x === 0xe3 && db0 === 0xf0: {
+        // LAN_X_GET_LOCO_INFO: polls and subscribes.
+        const address = ((db1 & 0x3f) << 8) | db2;
+        subscribe(client, address);
+        sendTo(client, locoInfo(address));
         return;
+      }
+      case x === 0xe4 && db0 === 0xf8 && body.length >= 5: {
+        // LAN_X_SET_LOCO_FUNCTION: TTNNNNNN, TT 00 off, 01 on, 10 toggle.
+        const address = ((db1 & 0x3f) << 8) | db2;
+        const index = db3 & 0x3f;
+        const type = db3 >> 6;
+        const state = loco(address);
+        if (type === 3 || index > 28) {
+          log(`!! invalid function command from ${client.port}: ${hex(data)}`);
+          return;
+        }
+        const before = state.functions[index];
+        state.functions[index] = type === 2 ? !before : type === 1;
+        recordLoco(client, {
+          kind: 'function',
+          address,
+          index,
+          state: ['off', 'on', 'toggle'][type],
+          on: state.functions[index],
+          changed: before !== state.functions[index],
+        });
+        if (before !== state.functions[index]) {
+          broadcastLoco(address);
+        }
+        return;
+      }
+      case x === 0xe4 && (db0 & 0xf0) === 0x10 && body.length >= 5: {
+        // LAN_X_SET_LOCO_DRIVE: 0x10/0x12/0x13, RVVVVVVV.
+        const address = ((db1 & 0x3f) << 8) | db2;
+        const state = loco(address);
+        const before = {forward: state.forward, speed: state.speed};
+        state.forward = (db3 & 0x80) !== 0;
+        state.speed = db3 & 0x7f;
+        recordLoco(client, {
+          kind: 'drive',
+          address,
+          forward: state.forward,
+          speed: state.speed,
+          changed:
+            before.forward !== state.forward || before.speed !== state.speed,
+        });
+        broadcastLoco(address);
+        return;
+      }
       case x === 0x43 && body.length >= 3: // LAN_X_GET_TURNOUT_INFO
         sendTo(client, turnoutInfo((db0 << 8) | db1));
         return;
@@ -387,6 +503,8 @@ export const createFakeZ21 = async (options = {}) => {
     clientCount: () => clients.size,
     received,
     violations,
+    locoLog,
+    locoFunctions: (address) => [...loco(address).functions],
 
     setTrackPower(on) {
       centralState = on ? 0 : centralState | CENTRAL.POWER_OFF;
@@ -455,6 +573,7 @@ const HELP = `Commands:
   turnout <number> 1|2                        turnout switched elsewhere (Roco number)
   power on|off                                track power
   short                                       short circuit
+  locos [address]                             loco commands received (all, or one address)
   clients                                     number of clients
   violations                                  Q=0 overlaps seen (two outputs active)
   help, quit`;
@@ -470,7 +589,18 @@ const runCli = async () => {
       }),
   );
   const verbose = args.verbose === 'true';
+  const quietLocos = args['quiet-locos'] === 'true';
+  const describeLoco = (entry) =>
+    entry.kind === 'function'
+      ? `${entry.address}: F${entry.index} ${entry.state}${entry.state === 'toggle' ? ` → ${entry.on ? 'on' : 'off'}` : ''}${entry.changed ? '' : ' (no change)'}`
+      : `${entry.address}: ${entry.forward ? 'forward' : 'backwards'} speed ${entry.speed}${entry.changed ? '' : ' (no change)'}`;
   const fake = await createFakeZ21({
+    onLocoCommand: quietLocos
+      ? undefined
+      : (entry) =>
+          console.log(
+            `loco ${new Date(entry.time).toISOString().slice(11, 23)} ${describeLoco(entry)}`,
+          ),
     host: args.host ?? '0.0.0.0',
     port: Number(args.port ?? 21105),
     firmware: args.firmware,
@@ -526,6 +656,15 @@ const runCli = async () => {
         case 'short':
           fake.shortCircuit();
           break;
+        case 'locos': {
+          const entries = rest[0]
+            ? fake.locoLog.filter((entry) => entry.address === n(0))
+            : fake.locoLog;
+          console.log(
+            entries.length ? entries.map(describeLoco).join('\n') : 'none',
+          );
+          break;
+        }
         case 'clients':
           console.log(fake.clientCount());
           break;

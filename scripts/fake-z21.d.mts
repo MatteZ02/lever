@@ -17,7 +17,23 @@ export type FakeZ21Options = {
   // 'notSwitched' (ZZ=00, as the spec describes).
   neverSwitched?: 'output1' | 'notSwitched';
   log?: (line: string) => void;
+  // Called for every loco function or drive command received.
+  onLocoCommand?: (entry: FakeLocoCommand) => void;
 };
+
+// A loco command as the fake received it. `changed`: the stored state
+// changed (a decoder that reacts to changes would see it).
+export type FakeLocoCommand = {time: number; port: number; changed: boolean} & (
+  | {
+      kind: 'function';
+      address: number;
+      index: number;
+      state: 'on' | 'off' | 'toggle';
+      // The function's state after the command.
+      on: boolean;
+    }
+  | {kind: 'drive'; address: number; forward: boolean; speed: number}
+);
 
 export type FakeZ21 = {
   port: number;
@@ -26,6 +42,10 @@ export type FakeZ21 = {
   received: {port: number; header: number; data: string}[];
   // Q=0 activates that arrived while another output was still active.
   violations: string[];
+  // Loco function and drive commands received, in order.
+  locoLog: FakeLocoCommand[];
+  // F0–F28 of an address as the fake stores them.
+  locoFunctions(address: number): boolean[];
   setTrackPower(on: boolean): void;
   shortCircuit(): void;
   setTurnout(fAdr: number, output: 0 | 1): void;

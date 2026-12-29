@@ -189,6 +189,58 @@ describe('engine against the fake Z21', () => {
   });
 });
 
+describe('screen keypad against the fake Z21 (platform displays)', () => {
+  it('sends presses and directions that the fake logs by address', async () => {
+    const {fake, connection, send} = await start();
+    fake.setTrackPower(true);
+    await waitFor(() => connection.getTrackStatus() === 'normal', 'power on');
+    send({
+      type: 'screenKeypad',
+      address: 55,
+      key: {kind: 'function', index: 8, mode: 'press'},
+      gapMs: 50,
+    });
+    send({
+      type: 'screenKeypad',
+      address: 9900,
+      key: {kind: 'direction', forward: false},
+      gapMs: 50,
+    });
+    await waitFor(() => fake.locoLog.length === 3, 'three loco commands');
+    expect(fake.locoLog.map(({time: _t, port: _p, ...entry}) => entry)).toEqual(
+      [
+        {
+          kind: 'function',
+          address: 55,
+          index: 8,
+          state: 'on',
+          on: true,
+          changed: true,
+        },
+        {
+          kind: 'function',
+          address: 55,
+          index: 8,
+          state: 'off',
+          on: false,
+          changed: true,
+        },
+        {
+          kind: 'drive',
+          address: 9900,
+          forward: false,
+          speed: 0,
+          changed: true,
+        },
+      ],
+    );
+    expect(fake.locoLog[1].time - fake.locoLog[0].time).toBeGreaterThanOrEqual(
+      40,
+    );
+    expect(fake.locoFunctions(55)[8]).toBe(false);
+  });
+});
+
 describe('operating a layout (Level 1) against the fake Z21', () => {
   const project = {
     format: 'lever-project',
