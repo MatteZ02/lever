@@ -273,6 +273,14 @@ export const cloneForPaste = (
         };
       case 'connector':
         return {...copy, pairedWith: undefined};
+      case 'screen':
+        // Another physical screen: no display; its track if copied along.
+        return {
+          ...copy,
+          displayId: undefined,
+          trackId:
+            copy.trackId !== undefined ? idMap.get(copy.trackId) : undefined,
+        };
       default:
         return copy;
     }

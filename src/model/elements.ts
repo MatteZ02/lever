@@ -187,6 +187,19 @@ export const platformSchema = z.object({
   height: z.number().int().min(1).max(100),
 });
 
+// A platform display (Smart Screen) placed beside a track: clicking it opens
+// the screen's message panel, and its track decides which released routes
+// show the empty message (the screen's release rule).
+export const screenMarkerSchema = z.object({
+  ...base,
+  kind: z.literal('screen'),
+  at: gridPointSchema,
+  // The project display it stands for (Project.displays); unset until chosen.
+  displayId: idSchema.optional(),
+  // The track it stands beside; unset until chosen.
+  trackId: idSchema.optional(),
+});
+
 export const diagramElementSchema = z.discriminatedUnion('kind', [
   trackSchema,
   turnoutSchema,
@@ -197,6 +210,7 @@ export const diagramElementSchema = z.discriminatedUnion('kind', [
   genericAccessorySchema,
   labelSchema,
   platformSchema,
+  screenMarkerSchema,
 ]);
 
 export type DiagramElement = z.infer<typeof diagramElementSchema>;
@@ -210,6 +224,7 @@ export type StationConnector = z.infer<typeof stationConnectorSchema>;
 export type GenericAccessory = z.infer<typeof genericAccessorySchema>;
 export type Label = z.infer<typeof labelSchema>;
 export type Platform = z.infer<typeof platformSchema>;
+export type ScreenMarker = z.infer<typeof screenMarkerSchema>;
 
 export type ElementOf<K extends ElementKind> = Extract<
   DiagramElement,

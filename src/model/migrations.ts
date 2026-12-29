@@ -22,6 +22,9 @@ export type Migration = (
 // test using a real file of the old version.
 export const MIGRATIONS: Record<number, Migration> = {
   1: (data) => ({...data, arrangements: migrateArrangementsV1(data)}),
+  // v2 → v3: platform displays. Additive only: no displays, and the default
+  // reserved address range (applied by the schema). Nothing else changes.
+  2: (data) => ({...data, displays: []}),
 };
 
 type ArrangementV1 = {

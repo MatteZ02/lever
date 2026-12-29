@@ -12,6 +12,7 @@ import {
   GenericAccessory,
   Label,
   Platform,
+  ScreenMarker,
   Signal,
   StationConnector,
   TextColor,
@@ -768,6 +769,43 @@ export type ElementShapeProps = {
   display?: ElementDisplay;
 };
 
+// A platform display: a small screen on a post beside the track. It never
+// shows the screen's text (Lever cannot know it).
+const ScreenMarkerShape = ({
+  element,
+  selected,
+}: {
+  element: ScreenMarker;
+  selected: boolean;
+}) => {
+  const {x, y} = element.at;
+  const d = `M${x - 0.4} ${y - 0.25} h0.8 v0.4 h-0.8 Z M${x} ${y + 0.15} v0.3`;
+  return (
+    <g>
+      {selected && <Halo d={d} />}
+      <path
+        d={d}
+        style={{
+          fill: color.diagramBackground,
+          stroke: color.diagramLabel,
+          strokeWidth: 0.06,
+        }}
+      />
+      <path
+        d={`M${x - 0.28} ${y - 0.12} h0.56 M${x - 0.28} ${y + 0.02} h0.36`}
+        style={{stroke: color.diagramLabel, strokeWidth: 0.05}}
+      />
+      <circle
+        cx={x}
+        cy={y}
+        r={0.45}
+        data-element-id={element.id}
+        style={{fill: 'transparent'}}
+      />
+    </g>
+  );
+};
+
 export const ElementShape = memo(function ElementShape({
   element,
   selected,
@@ -814,6 +852,8 @@ export const ElementShape = memo(function ElementShape({
       return <LabelShape element={element} selected={selected} />;
     case 'platform':
       return <PlatformShape element={element} selected={selected} />;
+    case 'screen':
+      return <ScreenMarkerShape element={element} selected={selected} />;
   }
 });
 
@@ -828,4 +868,5 @@ export const LAYER: Record<DiagramElement['kind'], number> = {
   connector: 4,
   accessory: 5,
   signal: 6,
+  screen: 6,
 };

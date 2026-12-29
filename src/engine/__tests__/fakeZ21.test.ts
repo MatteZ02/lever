@@ -6,6 +6,7 @@ import {afterEach, describe, expect, it} from 'vitest';
 import {createFakeZ21, FakeZ21} from '../../../scripts/fake-z21.mjs';
 import {ConnectionManager} from '../../connection/ConnectionManager';
 import {NodeUdpTransport} from '../../connection/nodeUdpTransport';
+import {PROJECT_SCHEMA_VERSION} from '../../model/project';
 import {
   ENGINE_API_VERSION,
   EngineEvent,
@@ -191,7 +192,7 @@ describe('engine against the fake Z21', () => {
 describe('operating a layout (Level 1) against the fake Z21', () => {
   const project = {
     format: 'lever-project',
-    schemaVersion: 2,
+    schemaVersion: PROJECT_SCHEMA_VERSION,
     id: 'p',
     name: 'Test',
     settings: {

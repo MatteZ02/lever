@@ -50,7 +50,7 @@ const twoStations = (): Project => {
   });
   return {
     format: 'lever-project',
-    schemaVersion: 2,
+    schemaVersion: 3,
     id: 'p',
     name: 'Test',
     settings: {} as Project['settings'],
@@ -72,6 +72,7 @@ const twoStations = (): Project => {
     routes: [],
     locos: [],
     schedules: [],
+    displays: [],
   };
 };
 

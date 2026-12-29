@@ -33,6 +33,13 @@ app), which must keep working without Lever.
 | 6     | Packaging, documentation (fi/en)                                      | done: release build checked (installer + portable zip, unsigned); README, install guides fi/en (Finnish to be reviewed by the user), user guide; not published             |
 | 7     | Levels 3 and 4: trains, protection, automatic driving, loco list      | built after real operation; scenario tests and UI automation, **not tried on the layout**; MULTI-7 area ownership not built                                                |
 
+**Branch `feat/smart-screen`** (Train-Tech Smart Screen platform display; not merged, never
+merge into `release` without the user): **schema v3** adds `displays[]`, `settings.displays`
+(reserved loco address range, default 9900–9999) and the `screen` diagram element, with migration
+`2 → 3` (additive, `src/model/migrations.ts`; tested on a frozen v2 copy of the sample,
+`src/main/project/__tests__/alppirata-v2.lever`). `feat/driver-link` also changes the schema:
+whichever branch merges second renumbers its migration.
+
 Local-only reference material (gitignored, never commit): the spec PDF, the Z21 control-station
 screenshots (`Z21_control_station_*.PNG`: olten, inselburg-dettingen, Sissach), the JuliaData
 screenshot (style reference for diagrams), a `.z21` export (an **old demo layout**, not our
@@ -102,7 +109,7 @@ src/engine/             utilityProcess entry (index.ts) + Engine (no Electron im
 src/connection/         ConnectionManager (from Throttle, see COPIED_FROM.md; runtime broadcast
                         flags), Node dgram transport (ephemeral port), AccessoryQueue (LOAD-2),
                         FeedbackTracker (R-Bus/LocoNet/CAN → one input-state shape).
-src/model/              PURE: project.ts (schema v2, .lever), migrations.ts, elements.ts,
+src/model/              PURE: project.ts (schema v3, .lever), migrations.ts, elements.ts,
                         geometry.ts (grid, 8 directions), ports.ts (turnout legs/positions —
                         one source for drawing and routing), signalTypes.ts (built-in
                         templates), centralUnitProfile.ts (EVERYTHING that may differ on the

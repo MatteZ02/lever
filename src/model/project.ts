@@ -6,9 +6,10 @@ import {centralUnitProfileSchema} from './centralUnitProfile';
 import {diagramElementSchema, idSchema} from './elements';
 import {locoSchema, scheduleSchema} from './locos';
 import {signalTypeSchema} from './signalTypes';
+import {displaySchema, displaySettingsSchema} from './smartScreen/display';
 
 export const PROJECT_FORMAT = 'lever-project';
-export const PROJECT_SCHEMA_VERSION = 2;
+export const PROJECT_SCHEMA_VERSION = 3;
 export const PROJECT_FILE_EXTENSION = 'lever';
 
 export const automationLevelSchema = z.union([
@@ -130,6 +131,8 @@ export const projectSettingsSchema = z.object({
   // Level 3+: free blocks a train needs ahead (Block.clearAhead default).
   blocksClearAhead: z.number().int().min(0).max(5).default(1),
   editPassword: passwordHashSchema.optional(),
+  // Platform displays: the reserved loco address range (smartScreen/).
+  displays: displaySettingsSchema.prefault({}),
 });
 export type ProjectSettings = z.infer<typeof projectSettingsSchema>;
 
@@ -148,6 +151,8 @@ export const projectSchema = z.object({
   // Levels 3 and 4 (locos.ts).
   locos: z.array(locoSchema).default([]),
   schedules: z.array(scheduleSchema).default([]),
+  // Platform displays (smartScreen/display.ts), schema v3.
+  displays: z.array(displaySchema).default([]),
 });
 
 export type Project = z.infer<typeof projectSchema>;

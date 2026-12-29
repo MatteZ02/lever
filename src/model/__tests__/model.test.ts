@@ -269,7 +269,7 @@ describe('project files', () => {
   });
 
   it('migrates step by step and reports where it started (PRJ-5)', () => {
-    // A pretend version 1 → 2 → 3 chain, to test the mechanism.
+    // A pretend version 1 → 2 → 3 → 4 chain, to test the mechanism.
     const project = createProject('Old');
     const v1 = {...project, schemaVersion: 1, name: undefined, title: 'Old'};
     const migrations = {
@@ -279,13 +279,14 @@ describe('project files', () => {
         title: undefined,
       }),
       2: (data: Record<string, unknown>) => ({...data, schemaVersion: 1}),
+      3: (data: Record<string, unknown>) => ({...data, schemaVersion: 1}),
     };
-    const result = loadProject(JSON.stringify(v1), migrations, 3);
-    // Version 3 does not exist in the real schema, so validation fails at the
+    const result = loadProject(JSON.stringify(v1), migrations, 4);
+    // Version 4 does not exist in the real schema, so validation fails at the
     // end; what matters is that both steps ran.
     expect(result).toMatchObject({ok: false, error: {code: 'invalid'}});
     expect(
-      loadProject(JSON.stringify(v1), {1: migrations[1]}, 3),
+      loadProject(JSON.stringify(v1), {1: migrations[1]}, 4),
     ).toMatchObject({
       error: {code: 'missingMigration', version: 2},
     });

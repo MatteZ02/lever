@@ -114,7 +114,8 @@ const validateView = (context: Context, view: StationView) => {
     if (
       'at' in element &&
       element.kind !== 'platform' &&
-      element.kind !== 'label'
+      element.kind !== 'label' &&
+      element.kind !== 'screen'
     ) {
       const key = pointKey(element.at);
       elementsAt.set(key, [...(elementsAt.get(key) ?? []), element]);
