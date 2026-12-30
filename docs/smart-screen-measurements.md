@@ -260,3 +260,51 @@ the screen keep the time at every power-up.
 ## Anything else
 
 Anything that behaved differently from the manual, or surprised you: **Result:**
+
+---
+
+## Layout test of the screen features
+
+After (or together with) the measurements above. Use a copy of the club project. Note anything
+unexpected on the **Result:** lines.
+
+**T1 Add the screen.** **Screens → Add screen**, name it. Check that **Screen settings →
+Addresses** shows 55 / 56 / not set, and that no loco in the loco list uses 9900–9902.
+**Result:**
+
+**T2 Address wizard, step 1 (control address).** **Address wizard…**: it proposes 9900 for the
+control address. Press the listed keys (Open menu, Edit controls, Loco), enter 9 9 0 0 with
+Change digit / Next digit / Save address. Note what the entry showed first and where Save left
+you. **Show A on the new address**: does A show? Confirm. **Result:**
+
+**T3 Step 2 (clock address, 9901).** Same, through Settings → Clock address. **Set the clock on
+the new address**: is the time right? Confirm. **Result:**
+
+**T4 Step 3 (programming address, 9902).** Same, through Settings → Programming address. **Open
+the menu on the new address**: does the menu open? Confirm. Leave the menu with **Track power off
+for 5 s, then on…** (it asks first). Does the screen come back without the menu? **Result:**
+
+**T5 Messages.** Write A: top `RAIDE 1` with the clock, bottom `JUNA SAAPUU` (or your own text).
+Check the preview and the text checks. **Screen remote…**, slot A: follow the steps, and compare
+the hints (presses per character) with the screen. **Saved – mark as entered**. **Result:**
+
+**T6 Message J.** In the remote, choose **J (empty)**: open it, erase, save. Mark as entered.
+**Result:**
+
+**T7 Showing.** Close the remote. **Show A**, **J – empty**, **Show A** again (does the same
+direction twice work?), **Show C** (if C has a text). **Result:**
+
+**T8 Clock.** Switch track power off and on: after a few seconds the clock is set (check the time
+on the screen and "Clock last set at" in the settings). **Result:**
+
+**T9 STOP while entering.** Open the remote, start entering, press **STOP** (Esc). Lever stops
+sending at once. Power on, then use the power cycle to leave the menu. **Result:**
+
+**T10 Marker and release rule.** In the station editor, place a **Platform screen** marker beside
+the platform track and choose the screen. In the screen's settings, turn on **Show J (empty) when
+a route past this screen ends**. In operating mode, **Show A**, set a route over that track,
+release it: J shows. Try **Undo last route** too. Clicking the marker opens the screen's panel.
+**Result:**
+
+**T11 Own window.** **Open in new window** from the message panel; show a message from there.
+Close Lever and start it again: does the window come back? **Result:**
