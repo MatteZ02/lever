@@ -55,6 +55,12 @@ export type RouteNotice =
 
 export type ManualThrow = {turnoutId: string; position: string};
 
+// How a route ended: released by the operator or by Level 4 (`released`),
+// undone, released because a turnout moved, cancelled before it was set, or
+// cancelled by a conflicting new route.
+export type RouteRemoval =
+  'released' | 'undone' | 'moved' | 'cancelled' | 'conflict';
+
 export type RouteDeps = {
   project: () => Project | null;
   turnout: (id: string) => TurnoutLive | undefined;
@@ -67,6 +73,8 @@ export type RouteDeps = {
   recordManual: (id: string, position: string) => void;
   notice: (notice: RouteNotice) => void;
   changed: () => void;
+  // Every route that ends, and how (platform display rules).
+  removed?: (plan: RoutePlan, how: RouteRemoval) => void;
 };
 
 type Route = {
@@ -183,6 +191,7 @@ export class RouteManager {
     if (route && route.state !== 'set' && route.state !== 'unconfirmed') {
       this.routes.delete(routeId);
       this.deps.changed();
+      this.deps.removed?.(route.plan, 'cancelled');
     }
   }
 
@@ -210,6 +219,7 @@ export class RouteManager {
       toElementId: route.plan.to,
     });
     this.deps.changed();
+    this.deps.removed?.(route.plan, 'conflict');
   }
 
   // RTE-6: the route's signals return to stop; turnouts stay.
@@ -221,6 +231,7 @@ export class RouteManager {
     this.signalsToStop(route);
     this.routes.delete(routeId);
     this.deps.changed();
+    this.deps.removed?.(route.plan, 'released');
   }
 
   // RTE-6b: the most recent route: signals to stop, turnouts back where they
@@ -261,6 +272,7 @@ export class RouteManager {
       manualBack,
     });
     this.deps.changed();
+    this.deps.removed?.(route.plan, 'undone');
   }
 
   // Every route again: after an edit (elements no longer in the project).
@@ -294,6 +306,7 @@ export class RouteManager {
           routeId: route.id,
           elementId: moved.turnoutId,
         });
+        this.deps.removed?.(route.plan, 'moved');
         return true;
       }
       route.state = addressed.some((t) => this.deps.unconfirmed(t.turnoutId))

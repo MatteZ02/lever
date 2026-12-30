@@ -52,7 +52,7 @@ import {
   ElementCommand,
   RefusalReason,
 } from './levels';
-import {RouteManager, RouteNotice} from './routes';
+import {RouteManager, RouteNotice, RouteRemoval} from './routes';
 import {TrafficControl, TrafficNotice} from './traffic';
 import {LocoTarget} from './trains';
 
@@ -94,6 +94,12 @@ export type InterlockingDeps = {
   locoSpeed?: (loco: Loco) => number | undefined;
   locoForward?: (loco: Loco) => boolean | undefined;
   now?: () => number;
+  // A route ended, and how (platform display rules, in the engine), with the
+  // tracks it ran over.
+  onRouteRemoved?: (
+    route: {plan: RoutePlan; trackIds: string[]},
+    how: RouteRemoval,
+  ) => void;
 };
 
 // How long to wait for the answer to a position check.
@@ -183,6 +189,11 @@ export class Interlocking {
         this.live.routes = this.routes.live();
         this.changes.routes = this.live.routes;
       },
+      removed: (plan, how) =>
+        this.deps.onRouteRemoved?.(
+          {plan, trackIds: this.trackIdsOf(plan)},
+          how,
+        ),
     });
     this.traffic = new TrafficControl({
       position: (id) => this.live.turnouts[id]?.position,
@@ -433,6 +444,17 @@ export class Interlocking {
 
   // Level 4: a route for an automatic train, already checked (automatic.ts).
   // Conflicting routes outside Level 3+ areas are cancelled as usual.
+  private trackIdsOf(plan: RoutePlan): string[] {
+    const ids = new Set<string>();
+    for (const step of plan.steps) {
+      const edge = this.topology?.edgeById.get(step.edgeId);
+      if (edge?.kind === 'track') {
+        ids.add(edge.trackId);
+      }
+    }
+    return [...ids];
+  }
+
   private setRoutePlan(plan: RoutePlan): string | undefined {
     if (!this.topology) {
       return undefined;

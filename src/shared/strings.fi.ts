@@ -821,9 +821,19 @@ export const fi: Strings = {
         .filter(Boolean)
         .join(' '),
     screenRefused: (reason: string) =>
-      reason === 'notConnected'
-        ? 'Näyttö: yhteyttä keskusyksikköön ei ole. Mitään ei lähetetty.'
-        : 'Näyttö: ajovirta on pois päältä (tai STOP päällä). Mitään ei lähetetty.',
+      ({
+        notConnected:
+          'Näyttö: yhteyttä keskusyksikköön ei ole. Mitään ei lähetetty.',
+        trackPower:
+          'Näyttö: ajovirta on pois päältä (tai STOP päällä). Mitään ei lähetetty.',
+        unknownDisplay: 'Näyttö: tätä näyttöä ei ole projektissa.',
+        noControlAddress:
+          'Näyttö: ohjausosoitetta ei ole vielä. Aseta se osoiteoppaalla.',
+        unsafeAddress:
+          'Näyttö: jokin näytön osoitteista on veturin tai toisen näytön. Mitään ei lähetetty; korjaa se näytön muokkaimessa.',
+        menuOpen:
+          'Näyttö: sen valikot ovat käytössä (näytön kauko-ohjain on auki). Sulje kauko-ohjain ensin.',
+      })[reason] ?? `Näyttö: mitään ei lähetetty (${reason}).`,
     screenHalted: (reason: string) =>
       `Näytön komennot pysäytettiin: ${
         {
@@ -832,7 +842,15 @@ export const fi: Strings = {
           shortCircuit: 'oikosulku',
           connectionLost: 'yhteys keskusyksikköön katkesi',
         }[reason] ?? reason
-      }. Enempää ei lähetetty. Ohjelmoitava näyttö voi jäädä valikkoonsa.`,
+      }. Enempää ei lähetetty. Näyttö, jonka valikko oli auki, voi jäädä valikkoonsa.`,
+    screenOtherClient: (address: string) =>
+      `Toinen ohjain muutti näytön osoitetta ${address}. Se voi sotkea näytön, kun sen valikot ovat käytössä.`,
+    screenAddressBusy: (address: string) =>
+      `Toinen ohjain ajaa näytön osoitetta ${address} (nopeus yli 0).`,
+    screenPowerRestored:
+      'Ajovirta on taas päällä näytön palautuksen jälkeen. Tarkista näyttö.',
+    screenPowerCycleCancelled:
+      'Näytön palautus peruttiin: ajovirtaa käytettiin käsin.',
     dismiss: 'Sulje',
   },
 

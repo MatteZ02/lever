@@ -819,9 +819,19 @@ const en = {
         .filter(Boolean)
         .join(' '),
     screenRefused: (reason: string): string =>
-      reason === 'notConnected'
-        ? 'Screen: not connected to the central unit. Nothing was sent.'
-        : 'Screen: track power is off (or STOP is on). Nothing was sent.',
+      ({
+        notConnected:
+          'Screen: not connected to the central unit. Nothing was sent.',
+        trackPower:
+          'Screen: track power is off (or STOP is on). Nothing was sent.',
+        unknownDisplay: 'Screen: this screen is not in the project.',
+        noControlAddress:
+          'Screen: no control address yet. Set it with the address wizard.',
+        unsafeAddress:
+          'Screen: an address of this screen is a loco’s or another screen’s. Nothing was sent; fix it in the screen editor.',
+        menuOpen:
+          'Screen: its menus are in use (the screen remote is open). Close the remote first.',
+      })[reason] ?? `Screen: nothing was sent (${reason}).`,
     screenHalted: (reason: string) =>
       `Screen commands stopped: ${
         {
@@ -830,7 +840,15 @@ const en = {
           shortCircuit: 'short circuit',
           connectionLost: 'connection to the central unit lost',
         }[reason] ?? reason
-      }. Nothing more was sent. A screen being programmed may be left in its menu.`,
+      }. Nothing more was sent. A screen whose menu was open may be left in it.`,
+    screenOtherClient: (address: string) =>
+      `Another controller changed screen address ${address}. It could corrupt a screen while its menus are in use.`,
+    screenAddressBusy: (address: string) =>
+      `Screen address ${address} is being driven (speed above 0) by another controller.`,
+    screenPowerRestored:
+      'Track power is back on after the screen recovery. Check the screen.',
+    screenPowerCycleCancelled:
+      'Screen recovery cancelled: track power was switched by hand.',
     dismiss: 'Dismiss',
   },
 

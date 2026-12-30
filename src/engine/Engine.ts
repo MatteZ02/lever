@@ -87,6 +87,9 @@ const USER_ACTIONS: ReadonlySet<EngineCommand['type']> = new Set([
   'pressAccessory',
   'setTrainLabel',
   'screenKeypad',
+  'screenAction',
+  'showMessage',
+  'setScreenClock',
 ]);
 
 export class Engine {
@@ -145,6 +148,9 @@ export class Engine {
       connected: () => connection.getState() === 'connected',
       trackStatus: () => connection.getTrackStatus(),
       broadcast: (event) => this.broadcast(event),
+      project: () => this.project,
+      setTrackPower: (on) => connection.setTrackPower(on),
+      queryLoco: (address) => this.queryScreenLoco(address),
     });
     this.locoControl = new LocoControl({
       drive: ({address, steps, speed, forward}) => {
@@ -182,6 +188,7 @@ export class Engine {
       locoSpeed: (loco) => this.locoControl.kmh(loco),
       locoForward: (loco) => this.locoControl.forward(loco),
       now: this.now,
+      onRouteRemoved: (route, how) => this.screens.routeRemoved(route, how),
     });
 
     connection.on('state', (state) => {
@@ -263,6 +270,12 @@ export class Engine {
           emergencyStop: loco.emergencyStop,
         });
         this.interlocking.locosChanged();
+        this.screens.locoInfo({
+          address: loco.address,
+          forward: loco.forward,
+          speed: loco.speed,
+          functions: loco.functions,
+        });
         return;
       }
       const changes = this.feedback.handle(message, now);
@@ -281,6 +294,7 @@ export class Engine {
     port.onClose(() => {
       this.ports.delete(port);
       this.shownViews.delete(port);
+      this.screens.portClosed(port);
     });
     this.post(port, {type: 'snapshot', snapshot: this.snapshot()});
   }
@@ -326,6 +340,7 @@ export class Engine {
     this.projectId = project.id;
     this.project = project;
     this.interlocking.load(project);
+    this.screens.projectChanged();
     this.setAccessoryGap(project.settings.centralUnit.accessoryGapMs);
     this.setFeedbackSources(project.settings.centralUnit.feedbackSources);
     this.connection.setStatusPoll(project.settings.centralUnit.statusRefreshMs);
@@ -382,6 +397,7 @@ export class Engine {
       accessoryQueueLength: this.queue.size(),
       layout: this.interlocking.state(),
       screenQueue: this.screens.state(),
+      screens: this.screens.screens(),
     };
   }
 
@@ -404,9 +420,40 @@ export class Engine {
         break;
       case 'setTrackPower':
         this.connection.setTrackPower(command.on);
-        if (!command.on) {
+        if (command.on) {
+          this.screens.trackPowerCommanded();
+        } else {
           this.screens.stopSent('powerOff');
         }
+        break;
+      case 'screenAction':
+        this.screens.action(
+          command.displayId,
+          command.action,
+          command.address,
+          source,
+        );
+        break;
+      case 'showMessage':
+        this.screens.showMessage(
+          command.displayId,
+          command.slot,
+          'operator',
+          command.address,
+        );
+        break;
+      case 'setScreenClock':
+        this.screens.setClock(command.displayId, command.address);
+        break;
+      case 'screenSession':
+        if (command.open) {
+          this.screens.openSession(command.displayId, source);
+        } else {
+          this.screens.closeSession(command.displayId);
+        }
+        break;
+      case 'screenPowerCycle':
+        this.screens.powerCycleStart(command.seconds);
         break;
       case 'screenKeypad':
         this.screens.keypad(command.address, command.key, command.gapMs);
@@ -590,6 +637,20 @@ export class Engine {
       -MAX_LOCO_SUBSCRIPTIONS,
     );
     this.connection.sendDatasets(added.map(lanXGetLocoInfo));
+  }
+
+  // A platform display's address, asked once (it subscribes the address,
+  // oldest subscription out); the train locos are subscribed again after it.
+  private queryScreenLoco(address: number): void {
+    if (this.connection.getState() !== 'connected') {
+      return;
+    }
+    this.subscribed = [
+      ...this.subscribed.filter((a) => a !== address),
+      address,
+    ].slice(-MAX_LOCO_SUBSCRIPTIONS);
+    this.connection.sendDatasets([lanXGetLocoInfo(address)]);
+    this.subscribeTrainLocos();
   }
 
   private startLocoPoll(): void {

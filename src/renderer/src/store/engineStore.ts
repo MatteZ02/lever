@@ -12,6 +12,7 @@ import {
   ExtAccessoryStateValue,
   ProtocolLogEntryValue,
   ScreenQueueStateValue,
+  ScreensLiveValue,
   ScreenSentValue,
   TrackStatusValue,
 } from '../../../shared/engineApi';
@@ -53,6 +54,8 @@ type EngineState = {
   notices: EngineNotice[];
   // Platform displays: the screen queue and what it sent (newest last).
   screenQueue: ScreenQueueStateValue;
+  // Platform displays: what the engine sent to each screen.
+  screens: ScreensLiveValue;
   screenLog: ScreenSentValue[];
   clearLog: () => void;
   clearScreenLog: () => void;
@@ -74,6 +77,7 @@ export const useEngineStore = create<EngineState>()((set) => ({
   layout: emptyLayoutLive(),
   notices: [],
   screenQueue: {pending: 0, paused: null},
+  screens: {displays: {}},
   screenLog: [],
   clearLog: () => set({logEntries: []}),
   clearScreenLog: () => set({screenLog: []}),
@@ -119,6 +123,7 @@ const handleEvent = (data: unknown): void => {
         accessoryQueueLength: snapshot.accessoryQueueLength,
         layout: snapshot.layout,
         screenQueue: snapshot.screenQueue,
+        screens: snapshot.screens,
       });
       break;
     }
@@ -181,6 +186,9 @@ const handleEvent = (data: unknown): void => {
       break;
     case 'screenQueue':
       useEngineStore.setState({screenQueue: event.state});
+      break;
+    case 'screens':
+      useEngineStore.setState({screens: event.state});
       break;
     case 'screenSent':
       useEngineStore.setState((state) => ({

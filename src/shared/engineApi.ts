@@ -5,6 +5,8 @@
 // Every message carries the API version `v`. Receivers validate messages
 // with these schemas, because they cross a process boundary (STK-11).
 import {z} from 'zod';
+import {SCREEN_ACTIONS} from '../model/smartScreen/actions';
+import {slotSchema} from '../model/smartScreen/display';
 import {ENGINE_API_VERSION} from './apiVersion';
 import {feedbackInputStateSchema, feedbackSourceSchema} from './feedback';
 import {layoutLiveChangesSchema, layoutLiveSchema} from './liveState';
@@ -155,6 +157,49 @@ export const engineCommandSchema = z.discriminatedUnion('type', [
     type: z.literal('screenQueue'),
     action: z.enum(['pause', 'resume', 'abort']),
   }),
+  // One named key of a screen's menu (the guided screen remote), on its
+  // programming address, or on `address` (the address wizard trying an
+  // address before the project has it).
+  z.object({
+    v: version,
+    type: z.literal('screenAction'),
+    displayId: z.string(),
+    action: z.enum(SCREEN_ACTIONS),
+    address: locoAddressSchema.optional(),
+  }),
+  // Shows a message on a screen's control address (or `address`, as above).
+  // The typed command schedules and other rules will call later.
+  z.object({
+    v: version,
+    type: z.literal('showMessage'),
+    displayId: z.string(),
+    slot: slotSchema,
+    address: locoAddressSchema.optional(),
+  }),
+  // Sets the screen's clock from the PC's time now (on its clock address,
+  // or `address`).
+  z.object({
+    v: version,
+    type: z.literal('setScreenClock'),
+    displayId: z.string(),
+    address: locoAddressSchema.optional(),
+  }),
+  // The operator is (or stops) working in the screen's menus: no clock,
+  // shown message or release rule is sent to it meanwhile.
+  z.object({
+    v: version,
+    type: z.literal('screenSession'),
+    displayId: z.string(),
+    open: z.boolean(),
+  }),
+  // Recovery, after the operator confirmed it: track power off, and on again
+  // after `seconds` (a screen leaves its menu without saving). Any STOP or
+  // track power command meanwhile cancels the switch back on.
+  z.object({
+    v: version,
+    type: z.literal('screenPowerCycle'),
+    seconds: z.number().int().min(1).max(30),
+  }),
   z.object({
     v: version,
     type: z.literal('setAutomationPaused'),
@@ -269,6 +314,32 @@ export const screenSentSchema = z.object({
 });
 export type ScreenSentValue = z.infer<typeof screenSentSchema>;
 
+// What the engine knows about each screen: only what it sent (open loop).
+export const displayLiveSchema = z.object({
+  // The message Lever last sent to show, and why.
+  lastShown: z
+    .object({
+      slot: slotSchema,
+      time: z.number(),
+      cause: z.enum(['operator', 'releaseRule']),
+    })
+    .optional(),
+  // The central unit reported a change on one of the screen's addresses
+  // that Lever did not make (only when it reports such changes).
+  otherChangeAt: z.number().optional(),
+  // The operator is working in the screen's menus.
+  sessionOpen: z.boolean(),
+  clockSetAt: z.number().optional(),
+});
+export type DisplayLiveValue = z.infer<typeof displayLiveSchema>;
+
+export const screensLiveSchema = z.object({
+  displays: z.record(z.string(), displayLiveSchema),
+  // A recovery power cycle is running: track power comes back on then.
+  powerCycleEndsAt: z.number().optional(),
+});
+export type ScreensLiveValue = z.infer<typeof screensLiveSchema>;
+
 // Things the operator should know that are not errors in Lever, e.g. a
 // command the central unit cannot do. The renderer words them (strings.ts).
 export const engineNoticeSchema = z.object({
@@ -301,6 +372,14 @@ export const engineNoticeSchema = z.object({
     // trackPower), or screen work halted (`reason`: a halt reason).
     'screenRefused',
     'screenHalted',
+    // Another controller changed a screen address (`name`: the address).
+    'screenOtherClient',
+    // While asking a screen address before work: it is moving (`name`).
+    'screenAddressBusy',
+    // The recovery power cycle switched track power back on, or was
+    // cancelled by a STOP or power command.
+    'screenPowerRestored',
+    'screenPowerCycleCancelled',
   ]),
   time: z.number(),
   elementId: z.string().optional(),
@@ -346,6 +425,7 @@ export const engineSnapshotSchema = z.object({
   // Live state of the loaded layout's elements and blocks.
   layout: layoutLiveSchema,
   screenQueue: screenQueueStateSchema,
+  screens: screensLiveSchema,
 });
 export type EngineSnapshot = z.infer<typeof engineSnapshotSchema>;
 
@@ -411,6 +491,11 @@ export const engineEventSchema = z.discriminatedUnion('type', [
     v: version,
     type: z.literal('screenSent'),
     entry: screenSentSchema,
+  }),
+  z.object({
+    v: version,
+    type: z.literal('screens'),
+    state: screensLiveSchema,
   }),
   // Changed elements and blocks only.
   z.object({

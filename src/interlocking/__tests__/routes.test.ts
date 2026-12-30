@@ -106,11 +106,14 @@ const setup = (project: Project) => {
   const clock = fakeClock();
   const jobs: AccessoryJob[] = [];
   const notices: InterlockingNotice[] = [];
+  const removed: {how: string; trackIds: string[]}[] = [];
   const interlocking = new Interlocking({
     enqueue: (job) => jobs.push(job),
     schedule: clock.schedule,
     onChange: () => undefined,
     onNotice: (notice) => notices.push(notice),
+    onRouteRemoved: (ended, how) =>
+      removed.push({how, trackIds: [...ended.trackIds].sort()}),
   });
   interlocking.load(project);
   // Start-up: both turnouts reported straight (output 1), signals at stop.
@@ -137,7 +140,16 @@ const setup = (project: Project) => {
         ? [`${job.tag}:${job.output}`]
         : [],
     );
-  return {interlocking, clock, jobs, notices, reportJobs, route, signalOutputs};
+  return {
+    interlocking,
+    clock,
+    jobs,
+    notices,
+    removed,
+    reportJobs,
+    route,
+    signalOutputs,
+  };
 };
 
 describe('setting a route (RTE-4, RTE-5)', () => {
@@ -695,5 +707,27 @@ describe('scissors crossover drawn with four turnouts', () => {
     );
     expect(conflict?.kind).toBe('crossing');
     expect(conflict?.elementIds.sort()).toEqual(['TA', 'TB', 'TC', 'TD']);
+  });
+});
+
+describe('routes that end (platform display rules)', () => {
+  it('reports how each route ended, with the tracks it ran over', () => {
+    const {interlocking, removed, reportJobs, route} = setup(layout());
+    interlocking.setRoute('S1', 'S4', []);
+    reportJobs();
+    interlocking.releaseRoute(route().id);
+    interlocking.setRoute('S1', 'S4', []);
+    reportJobs();
+    interlocking.undoRoute();
+    reportJobs();
+    interlocking.setRoute('S1', 'S3', []);
+    reportJobs();
+    // T1 thrown by someone else: the route is released.
+    interlocking.accessoryReport(0, 'output2', false);
+    expect(removed).toEqual([
+      {how: 'released', trackIds: ['in', 't2']},
+      {how: 'undone', trackIds: ['in', 't2']},
+      {how: 'moved', trackIds: ['in', 't1']},
+    ]);
   });
 });

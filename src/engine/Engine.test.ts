@@ -100,6 +100,7 @@ describe('Engine', () => {
           accessoryQueueLength: 0,
           layout: emptyLayoutLive(),
           screenQueue: {pending: 0, paused: null},
+          screens: {displays: {}},
         },
       },
     ]);
@@ -511,5 +512,40 @@ describe('screen keypad and queue (platform displays)', () => {
       'aborted',
     );
     expect(window.ofType('notice')).toEqual([]);
+  });
+
+  it('sends a named screen key on the screen’s programming address, and the J rule shows J', async () => {
+    const {engine, transport, window} = await setup();
+    engine.loadLayout({
+      ...projectWith(),
+      displays: [
+        {
+          id: 'scr',
+          name: 'Screen',
+          programAddress: 9900,
+          clockAddress: 9901,
+          controlAddress: 9902,
+          clockOnConnect: false,
+        },
+      ],
+    });
+    transport().takeSent();
+    window.send({type: 'screenAction', displayId: 'scr', action: 'openMenu'});
+    expect(screenCommands(transport().takeSent())).toEqual([
+      '0A 00 40 00 E4 F8 E6 AC 48 1E',
+    ]);
+    // The session asked the address once (LAN_X_GET_LOCO_INFO 9900).
+    window.send({type: 'screenSession', displayId: 'scr', open: false});
+    vi.advanceTimersByTime(1000);
+    window.send({type: 'showMessage', displayId: 'scr', slot: 'A'});
+    expect(screenCommands(transport().takeSent())).toEqual([
+      '0A 00 40 00 E4 13 E6 AE 80 3F',
+    ]);
+    expect(
+      window.ofType('screens').at(-1)?.state.displays['scr'],
+    ).toMatchObject({
+      lastShown: {slot: 'A', cause: 'operator'},
+      sessionOpen: false,
+    });
   });
 });

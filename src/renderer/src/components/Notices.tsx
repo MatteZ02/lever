@@ -75,6 +75,14 @@ const noticeText = (notice: EngineNotice): string => {
       return strings.notices.screenRefused(notice.reason ?? '');
     case 'screenHalted':
       return strings.notices.screenHalted(notice.reason ?? '');
+    case 'screenOtherClient':
+      return strings.notices.screenOtherClient(notice.name ?? '');
+    case 'screenAddressBusy':
+      return strings.notices.screenAddressBusy(notice.name ?? '');
+    case 'screenPowerRestored':
+      return strings.notices.screenPowerRestored;
+    case 'screenPowerCycleCancelled':
+      return strings.notices.screenPowerCycleCancelled;
   }
 };
 
