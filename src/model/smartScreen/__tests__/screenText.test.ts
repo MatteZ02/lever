@@ -16,12 +16,14 @@ import {
   textHash,
   validateMessage,
 } from '../characters';
+import {displaySchema} from '../display';
 import {
   DEFAULT_PROFILE_ID,
   getProfile,
   ScreenProfile,
   unverifiedValues,
 } from '../profile';
+import {markSlot, slotStatus} from '../status';
 
 const profile = getProfile(DEFAULT_PROFILE_ID);
 
@@ -238,5 +240,41 @@ describe('screen text validation', () => {
     expect(textHash({top: 'A', bottom: 'B', clock: true})).not.toBe(a);
     expect(textHash({top: 'AB', bottom: '', clock: false})).not.toBe(a);
     expect(textHash({top: 'A', bottom: 'B', clock: false})).toBe(a);
+  });
+});
+
+describe('slot status', () => {
+  const display = displaySchema.parse({
+    id: 's',
+    name: 'S',
+    messages: [{slot: 'A', top: 'RAIDE 1', bottom: '', clock: false}],
+  });
+
+  it('given nothing entered, says so', () => {
+    expect(slotStatus(display, 'A')).toEqual({kind: 'never'});
+  });
+
+  it('given a slot marked entered, then changed in Lever, notices the change', () => {
+    const at = new Date('2026-01-02T10:00:00Z');
+    const marked = markSlot(display, 'A', 'programmed', at);
+    expect(slotStatus(marked, 'A')).toEqual({
+      kind: 'entered',
+      at: '2026-01-02T10:00:00.000Z',
+    });
+    const changed = {
+      ...marked,
+      messages: marked.messages.map((m) =>
+        m.slot === 'A' ? {...m, top: 'RAIDE 2'} : m,
+      ),
+    };
+    expect(slotStatus(changed, 'A').kind).toBe('changed');
+  });
+
+  it('given a slot marked unknown, says unknown', () => {
+    const marked = markSlot(display, 'B', 'unknown', new Date(0));
+    expect(slotStatus(marked, 'B')).toEqual({
+      kind: 'unknown',
+      at: '1970-01-01T00:00:00.000Z',
+    });
   });
 });

@@ -45,7 +45,10 @@ export type ProblemCode =
   | 'trackWithoutFeedback'
   | 'unpairedConnector'
   | 'brokenConnectorPair'
-  | 'tracksCrossWithoutConnection';
+  | 'tracksCrossWithoutConnection'
+  // Platform display markers: no screen chosen (or it is gone), no track.
+  | 'screenMarkerWithoutScreen'
+  | 'screenMarkerWithoutTrack';
 
 export type Problem = {
   // Stable key (for React lists and filtering).
@@ -100,11 +103,40 @@ export const validateProject = (project: Project): Problem[] => {
   }
   checkAddresses(context);
   checkFeedbackInputs(context);
+  checkScreenMarkers(context);
   return context.problems.sort(
     (a, b) =>
       SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] ||
       a.code.localeCompare(b.code),
   );
+};
+
+// A screen marker stands for a screen of the project, beside a track of its
+// view (the release rule needs both).
+const checkScreenMarkers = (context: Context) => {
+  const displayIds = new Set(context.project.displays.map((d) => d.id));
+  for (const view of context.project.views) {
+    const trackIds = new Set(
+      view.elements.filter((e) => e.kind === 'track').map((e) => e.id),
+    );
+    for (const element of view.elements) {
+      if (element.kind !== 'screen') {
+        continue;
+      }
+      if (!element.displayId || !displayIds.has(element.displayId)) {
+        add(
+          context,
+          'warning',
+          'screenMarkerWithoutScreen',
+          [element.id],
+          view.id,
+        );
+      }
+      if (!element.trackId || !trackIds.has(element.trackId)) {
+        add(context, 'info', 'screenMarkerWithoutTrack', [element.id], view.id);
+      }
+    }
+  }
 };
 
 const validateView = (context: Context, view: StationView) => {

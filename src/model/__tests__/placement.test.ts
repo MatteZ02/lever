@@ -8,6 +8,7 @@ import {
   sameAsExisting,
   trackAt,
 } from '../placement';
+import {validateProject} from '../validation';
 import {point, projectWith, track} from './testLayouts';
 
 const view = projectWith(
@@ -173,5 +174,42 @@ describe('placing where an element already is', () => {
     const withLabel = placeReplacing(project, project.views[0].id, first, []);
     const {element: second} = place([], 'label', point(3, 2));
     expect(elementsReplacedBy(withLabel.views[0], second)).toEqual([]);
+  });
+});
+
+describe('placing a platform screen marker', () => {
+  const view = projectWith(
+    track('near', [0, 0], [10, 0]),
+    track('far', [0, 6], [10, 6]),
+  ).views[0];
+
+  it('stands beside the nearest track, for the screen given', () => {
+    const result = placeElement(view, 'screen', point(4, 1), {displayId: 'd1'});
+    expect(result).toMatchObject({
+      ok: true,
+      element: {
+        kind: 'screen',
+        at: {x: 4, y: 1},
+        trackId: 'near',
+        displayId: 'd1',
+      },
+    });
+  });
+
+  it('far from any track, has no track (a problem says so)', () => {
+    const result = placeElement(view, 'screen', point(4, 3));
+    expect(
+      result.ok && result.element.kind === 'screen' && result.element.trackId,
+    ).toBe(undefined);
+    if (result.ok) {
+      const project = {
+        ...projectWith(...view.elements, result.element),
+      };
+      expect(
+        validateProject(project)
+          .filter((p) => p.code.startsWith('screenMarker'))
+          .map((p) => p.code),
+      ).toEqual(['screenMarkerWithoutScreen', 'screenMarkerWithoutTrack']);
+    }
   });
 });

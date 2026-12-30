@@ -191,6 +191,25 @@ describe('address wizard proposals', () => {
     });
   });
 
+  it('given a screen already moved into the range, keeps its addresses', () => {
+    expect(proposeAddresses(project([moved('s', 9900)]), 's')).toEqual({
+      control: 9902,
+      clock: 9901,
+      program: 9900,
+    });
+  });
+
+  it('never proposes an address the screen answers to now in another role', () => {
+    // Programming address already in the range, the others at the factory
+    // values: the control address must not be 9900.
+    const p = project([{id: 's', name: 'S', programAddress: 9900}]);
+    expect(proposeAddresses(p, 's')).toEqual({
+      control: 9901,
+      clock: 9902,
+      program: 9900,
+    });
+  });
+
   it('given a full range, proposes nothing for the roles that do not fit', () => {
     const p: Project = {
       ...project([{id: 's', name: 'Screen'}]),

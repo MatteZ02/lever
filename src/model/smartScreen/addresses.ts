@@ -249,24 +249,44 @@ export const displaySafeToDrive = (
           issue.otherDisplayId === displayId)),
   );
 
-// Addresses the address wizard proposes: the lowest free ones in the
-// reserved range, the control address first. A clock address another
-// screen already uses in the range is proposed again (one clock command
-// then sets both). Undefined for a role when the range is full.
+// Addresses the address wizard proposes: an address already in the
+// reserved range and safe is kept; otherwise the lowest free one, the
+// control address first. Never an address the screen answers to now in
+// another role (the screen would take a command for both). A clock address
+// another screen already uses in the range is proposed again (one clock
+// command then sets both). Undefined for a role when the range is full.
 export const proposeAddresses = (
   project: Project,
   displayId: string,
 ): Record<AddressRole, number | undefined> => {
   const {reservedFrom, reservedTo} = project.settings.displays;
-  const taken = new Set<number>();
+  const display = project.displays.find((d) => d.id === displayId);
+  const taken = new Set<number>(
+    display
+      ? ADDRESS_ROLES.flatMap((role) => {
+          const address = displayAddress(display, role);
+          return address === undefined ? [] : [address];
+        })
+      : [],
+  );
+  const keep = (role: AddressRole): number | undefined => {
+    const address = display ? displayAddress(display, role) : undefined;
+    return address !== undefined &&
+      inReservedRange(project, address) &&
+      !refuseDisplayAddress(project, displayId, role, address)
+      ? address
+      : undefined;
+  };
   const pick = (role: AddressRole): number | undefined => {
+    const kept = keep(role);
+    if (kept !== undefined) {
+      return kept;
+    }
     for (let address = reservedFrom; address <= reservedTo; address++) {
-      if (taken.has(address)) {
-        continue;
-      }
-      const refusal = refuseDisplayAddress(project, displayId, role, address);
-      // The display's own current address in another role is about to move.
-      if (!refusal || refusal.code === 'sameAddressTwice') {
+      if (
+        !taken.has(address) &&
+        !refuseDisplayAddress(project, displayId, role, address)
+      ) {
         taken.add(address);
         return address;
       }
@@ -278,10 +298,10 @@ export const proposeAddresses = (
     (other) =>
       other.id !== displayId && inReservedRange(project, other.clockAddress),
   )?.clockAddress;
-  if (sharedClock !== undefined) {
-    taken.add(sharedClock);
+  const clock = keep('clock') ?? sharedClock ?? pick('clock');
+  if (clock !== undefined) {
+    taken.add(clock);
   }
-  const clock = sharedClock ?? pick('clock');
   const program = pick('program');
   return {control, clock, program};
 };

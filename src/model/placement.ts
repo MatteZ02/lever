@@ -22,13 +22,16 @@ export type PlaceKind =
   | 'connector'
   | 'accessory'
   | 'label'
-  | 'platform';
+  | 'platform'
+  | 'screen';
 
 export type PlaceOptions = {
   turnoutType?: TurnoutType;
   // Extra 45° steps the user added with "rotate" while placing.
   rotation?: number;
   labelText?: string;
+  // A screen marker: the project's display it stands for.
+  displayId?: string;
 };
 
 export type PlaceResult =
@@ -184,7 +187,45 @@ export const placeElement = (
         ok: true,
         element: {...base, kind, id: newId('platform'), width: 6, height: 1},
       };
+    case 'screen': {
+      const trackId = nearestTrack(view, at, SCREEN_TRACK_DISTANCE);
+      return {
+        ok: true,
+        element: {
+          ...base,
+          kind,
+          id: newId('screen'),
+          ...(options.displayId ? {displayId: options.displayId} : {}),
+          ...(trackId ? {trackId} : {}),
+        },
+      };
+    }
   }
+};
+
+// A screen marker stands beside its track: at most this many grid steps
+// away (in any direction).
+export const SCREEN_TRACK_DISTANCE = 2;
+
+// The track nearest to `at`, within `distance` grid steps.
+export const nearestTrack = (
+  view: StationView,
+  at: GridPoint,
+  distance: number,
+): string | undefined => {
+  let best: {id: string; d: number} | undefined;
+  for (const element of view.elements) {
+    if (element.kind !== 'track') {
+      continue;
+    }
+    for (const point of expandPolyline(element.points)) {
+      const d = Math.max(Math.abs(point.x - at.x), Math.abs(point.y - at.y));
+      if (d <= distance && (!best || d < best.d)) {
+        best = {id: element.id, d};
+      }
+    }
+  }
+  return best?.id;
 };
 
 // --- replacing what is already there ----------------------------------------
@@ -242,6 +283,8 @@ export const holdsUserData = (element: DiagramElement): boolean => {
       return element.control.kind !== 'manual';
     case 'connector':
       return element.pairedWith !== undefined;
+    case 'screen':
+      return element.displayId !== undefined;
     default:
       return false;
   }
