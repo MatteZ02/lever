@@ -232,6 +232,9 @@ export const EditorCanvas = ({
     const result = placeElement(view, current.element, grid, {
       turnoutType: current.turnoutType as TurnoutType | undefined,
       rotation: placeRotation,
+      // A new screen marker stands for the only screen, if there is one.
+      displayId:
+        project.displays.length === 1 ? project.displays[0]?.id : undefined,
     });
     if (!result.ok) {
       setHint(hintFor(result.reason));

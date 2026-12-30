@@ -33,6 +33,7 @@ import {allSignalTypes, findSignalType} from '../../../../model/signalTypes';
 import {strings} from '../../../../shared/strings';
 import {COLOR_PRESETS} from '../../../theme';
 import {ColorPicker} from '../../components/ColorPicker';
+import {describeElementId} from '../../describe';
 import {useEngineStore} from '../../store/engineStore';
 import {edit, setHint, useProjectStore} from '../../store/projectStore';
 import {
@@ -327,6 +328,45 @@ const ElementProperties = ({
             max={100}
             onCommit={(height) => height && update({...element, height})}
           />
+        </>
+      )}
+      {element.kind === 'screen' && (
+        <>
+          <SelectField
+            label={strings.properties.screenDisplay}
+            value={element.displayId ?? ''}
+            options={[
+              {value: '', label: strings.properties.screenNone},
+              ...project.displays.map((display) => ({
+                value: display.id,
+                label: display.name,
+              })),
+            ]}
+            onCommit={(displayId) =>
+              update({...element, displayId: displayId || undefined})
+            }
+          />
+          <SelectField
+            label={strings.properties.screenTrack}
+            value={element.trackId ?? ''}
+            options={[
+              {value: '', label: strings.properties.screenNone},
+              ...view.elements.flatMap((other) =>
+                other.kind === 'track'
+                  ? [
+                      {
+                        value: other.id,
+                        label: describeElementId(project, other.id),
+                      },
+                    ]
+                  : [],
+              ),
+            ]}
+            onCommit={(trackId) =>
+              update({...element, trackId: trackId || undefined})
+            }
+          />
+          <p className="small muted">{strings.properties.screenHelp}</p>
         </>
       )}
       <SelectionButtons viewId={view.id} ids={[element.id]} />

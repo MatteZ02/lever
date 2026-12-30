@@ -6,7 +6,9 @@ import {z} from 'zod';
 export type WindowTarget =
   | {kind: 'view'; viewId: string}
   | {kind: 'full'; arrangementId: string}
-  | {kind: 'traffic'};
+  | {kind: 'traffic'}
+  // One platform display's message panel (a plain window).
+  | {kind: 'screen'; displayId: string};
 
 const TRAFFIC_TARGET = 'traffic:board';
 
@@ -17,7 +19,9 @@ export const formatWindowTarget = (target: WindowTarget): string =>
     ? `view:${target.viewId}`
     : target.kind === 'full'
       ? `full:${target.arrangementId}`
-      : TRAFFIC_TARGET;
+      : target.kind === 'screen'
+        ? `screen:${target.displayId}`
+        : TRAFFIC_TARGET;
 
 export const parseWindowTarget = (text: string): WindowTarget | undefined => {
   if (text === TRAFFIC_TARGET) {
@@ -32,7 +36,9 @@ export const parseWindowTarget = (text: string): WindowTarget | undefined => {
     ? {kind: 'view', viewId: id}
     : kind === 'full'
       ? {kind: 'full', arrangementId: id}
-      : undefined;
+      : kind === 'screen'
+        ? {kind: 'screen', displayId: id}
+        : undefined;
 };
 
 // A window's URL hash: its target, and whether it is a plain station window

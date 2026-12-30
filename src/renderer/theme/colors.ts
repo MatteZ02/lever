@@ -83,6 +83,11 @@ export type ColorTokens = {
   logOut: string;
   logIn: string;
   logInfo: string;
+
+  // Platform display preview (a lit dot-matrix screen, same in both themes)
+  screenFace: string;
+  screenText: string;
+  screenTextDim: string;
 };
 
 export const lightColors: ColorTokens = {
@@ -149,6 +154,10 @@ export const lightColors: ColorTokens = {
   logOut: palette.blue700,
   logIn: palette.green700,
   logInfo: palette.grey600,
+
+  screenFace: palette.grey950,
+  screenText: palette.amber300,
+  screenTextDim: palette.grey700,
 };
 
 export const darkColors: ColorTokens = {
@@ -215,4 +224,8 @@ export const darkColors: ColorTokens = {
   logOut: palette.blue300,
   logIn: palette.green300,
   logInfo: palette.grey400,
+
+  screenFace: palette.grey950,
+  screenText: palette.amber300,
+  screenTextDim: palette.grey700,
 };

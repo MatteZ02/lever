@@ -23,6 +23,7 @@ import {viewOfElement} from '../../../model/validation';
 import {strings} from '../../../shared/strings';
 import {describeElement} from '../describe';
 import {DiagramPointer} from '../diagram/DiagramView';
+import {useScreenUiStore} from '../smartScreen/screenUiStore';
 import {sendCommand, useEngineStore} from '../store/engineStore';
 import {
   addVia,
@@ -112,6 +113,11 @@ export const useOperateActions = (
           setPopup({kind: 'route', element, choices: ['from'], x, y});
         }
         return;
+      case 'screen':
+        if (element.displayId) {
+          useScreenUiStore.getState().openFor(element.displayId);
+        }
+        return;
       default:
         return;
     }
@@ -144,6 +150,8 @@ export const useOperateActions = (
         );
       case 'virtualPoint':
         return routesFrom(project, element);
+      case 'screen':
+        return element.displayId !== undefined;
       default:
         return false;
     }

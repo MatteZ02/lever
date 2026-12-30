@@ -96,6 +96,11 @@ const ENTRIES: Entry[][] = [
       tool: {kind: 'place', element: 'platform'},
       icon: 'platform',
     },
+    {
+      label: strings.editor.tools.screen,
+      tool: {kind: 'place', element: 'screen'},
+      icon: 'screen',
+    },
   ],
 ];
 

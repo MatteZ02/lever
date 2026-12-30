@@ -1,11 +1,17 @@
 import {Notices} from './components/Notices';
 import {StatusBar} from './components/StatusBar';
 import {PlainWorkspace} from './PlainWorkspace';
-import {isPlainWindow} from './store/projectStore';
+import {ScreenWindow} from './smartScreen/ScreenWindow';
+import {isPlainWindow, screenWindowTarget} from './store/projectStore';
 import {Workspace} from './Workspace';
 
 export const App = () =>
-  isPlainWindow() ? (
+  screenWindowTarget() ? (
+    <div className="app">
+      <Notices />
+      <ScreenWindow displayId={screenWindowTarget() as string} />
+    </div>
+  ) : isPlainWindow() ? (
     // Notices still appear: they report what happened to this window's
     // own commands (e.g. a turnout that did not move).
     <div className="app">

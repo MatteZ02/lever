@@ -25,7 +25,8 @@ export type PlaceableKind =
   | 'connector'
   | 'accessory'
   | 'label'
-  | 'platform';
+  | 'platform'
+  | 'screen';
 
 export type Viewport = {
   // Grid units at the top-left corner, and pixels per grid unit.
@@ -266,6 +267,12 @@ const initialTarget = () => windowHash().target;
 // A plain station window: only the diagram and the station picker, always
 // operating (opened with "New window").
 export const isPlainWindow = (): boolean => windowHash().plain;
+
+// A window showing one screen's message panel: its display id.
+export const screenWindowTarget = (): string | undefined => {
+  const target = initialTarget();
+  return target?.kind === 'screen' ? target.displayId : undefined;
+};
 
 // Keeps the store in sync with the main process. Call once.
 export const bindProjectStore = (): (() => void) => {

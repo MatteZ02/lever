@@ -1446,3 +1446,221 @@ span.level-badge {
   font-family: inherit;
   text-align: center;
 }
+
+/* --- Platform screens (Smart Screens) ------------------------------------ */
+
+/* Something about a screen is unknown or needs attention. The text says
+   what; the mark only draws the eye (status is never colour alone). */
+.screen-unknown {
+  padding-left: 6px;
+  border-left: 3px solid var(--color-statusEmergencyStop);
+  font-weight: 600;
+}
+
+.button--danger {
+  border: 2px solid var(--color-stopButton);
+  font-weight: 700;
+}
+
+.confirm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.message-slots {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message-slot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.message-slot > small {
+  grid-column: 1 / -1;
+}
+
+.screen-empty-button {
+  width: 100%;
+  margin: 4px 0;
+}
+
+/* The preview: a dark, lit dot-matrix face. */
+.screen-preview {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background-color: var(--color-screenFace);
+  background-image: radial-gradient(
+    var(--color-screenTextDim) 0.6px,
+    transparent 0.7px
+  );
+  background-size: 3px 3px;
+  color: var(--color-screenText);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.3;
+  text-transform: none;
+  overflow: hidden;
+}
+
+.screen-preview--compact {
+  font-size: 11px;
+}
+
+.screen-line {
+  display: flex;
+  justify-content: space-between;
+  width: var(--screen-width);
+  max-width: 100%;
+  min-height: 1.3em;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.screen-clock {
+  margin-left: 1ch;
+}
+
+.screen-scroll {
+  display: inline-block;
+  animation: screen-scroll var(--screen-scroll-time) linear infinite;
+}
+
+@keyframes screen-scroll {
+  from {
+    transform: translateX(var(--screen-scroll-from));
+  }
+  to {
+    transform: translateX(var(--screen-scroll-to));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-scroll {
+    animation: none;
+  }
+  .screen-line--bottom {
+    white-space: pre-wrap;
+  }
+}
+
+.screen-addresses {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 2px 12px;
+  margin: 4px 0;
+}
+
+.screen-addresses dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.screen-settings,
+.screen-messages,
+.message-editor {
+  margin: 8px 0;
+}
+
+.screen-settings summary,
+.screen-messages summary,
+.message-editor summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.text-issues {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.remote-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.remote-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.remote-key {
+  text-align: left;
+}
+
+.remote-key-f {
+  display: inline-block;
+  min-width: 2.6em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.remote-steps {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.remote-recovery {
+  margin: 12px 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.target-text {
+  margin: 8px 0;
+}
+
+.target-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 2px 0 6px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+.target-char {
+  min-width: 1.4em;
+  padding: 2px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  text-align: center;
+}
+
+/* The operator's place in the text: a thick outline and underline (not
+   colour alone). */
+.target-char--here {
+  outline: 2px solid var(--color-focusRing);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.target-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.screen-window {
+  max-width: 640px;
+  margin: 0 auto;
+  overflow: auto;
+}

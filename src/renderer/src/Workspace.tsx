@@ -2,7 +2,7 @@
 // diagram, and in edit mode the toolbox, properties and problem/address
 // panels. Settings, the accessory test panel and the protocol log open in a
 // side drawer.
-import {useCallback, useDeferredValue, useState} from 'react';
+import {useCallback, useDeferredValue, useEffect, useState} from 'react';
 import {deleteElements, rotateElements} from '../../model/editing';
 import {GridPoint} from '../../model/geometry';
 import {createView} from '../../model/project';
@@ -30,6 +30,8 @@ import {OperateCanvas} from './operate/OperateCanvas';
 import {TrafficBoard} from './operate/TrafficBoard';
 import {TrafficStrip} from './operate/TrafficStrip';
 import {ScreenKeypad} from './smartScreen/ScreenKeypad';
+import {ScreensPanel} from './smartScreen/ScreensPanel';
+import {useScreenUiStore} from './smartScreen/screenUiStore';
 import {
   edit,
   redo,
@@ -47,6 +49,7 @@ import {ViewTabs} from './ViewTabs';
 type Drawer =
   | 'areas'
   | 'locos'
+  | 'screens'
   | 'feedback'
   | 'settings'
   | 'developer'
@@ -58,6 +61,7 @@ type BottomPanel = 'problems' | 'addresses';
 const ALL_DRAWERS = [
   'areas',
   'locos',
+  'screens',
   'feedback',
   'settings',
   'developer',
@@ -67,12 +71,14 @@ const ALL_DRAWERS = [
 const OPERATOR_DRAWERS: readonly Exclude<Drawer, null>[] = [
   'areas',
   'locos',
+  'screens',
   'settings',
 ];
 
 const DRAWER_LABELS: Record<Exclude<Drawer, null>, string> = {
   areas: strings.operate.areasShort,
   locos: strings.locos.short,
+  screens: strings.screens.short,
   feedback: strings.operate.feedbackShort,
   settings: strings.settings.title,
   developer: strings.developer.short,
@@ -95,6 +101,16 @@ export const Workspace = () => {
   const [viewTool, setViewTool] = useState<ViewTool>({kind: 'select'});
   const [viewSelection, setViewSelection] = useState<ViewSelection>(null);
   const [openDrawer, setDrawer] = useState<Drawer>(null);
+  // A click on a screen marker opens the Screens drawer at that screen.
+  useEffect(
+    () =>
+      useScreenUiStore.subscribe((state, previous) => {
+        if (state.openRequests !== previous.openRequests) {
+          setDrawer('screens');
+        }
+      }),
+    [],
+  );
   const devTools = useSettingsStore((state) => state.settings.devTools);
   // Feedback, accessory test and protocol log only with developer tools on.
   const drawers = devTools ? ALL_DRAWERS : OPERATOR_DRAWERS;
@@ -344,6 +360,7 @@ export const Workspace = () => {
           <div className="drawer">
             {drawer === 'areas' && <AreasPanel project={project} />}
             {drawer === 'locos' && <LocoPanel project={project} />}
+            {drawer === 'screens' && <ScreensPanel project={project} />}
             {drawer === 'feedback' && <FeedbackMonitor project={project} />}
             {drawer === 'settings' && <SettingsPanel />}
             {drawer === 'developer' && <DeveloperPanel />}

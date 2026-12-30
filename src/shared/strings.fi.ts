@@ -451,6 +451,7 @@ export const fi: Strings = {
       accessory: 'Irrotusraide / lisälaite',
       label: 'Teksti',
       platform: 'Laituri',
+      screen: 'Laiturinäyttö',
     },
     toolHelp: {
       select:
@@ -505,6 +506,11 @@ export const fi: Strings = {
     presets: 'Värit',
   },
   properties: {
+    screenDisplay: 'Näyttö',
+    screenTrack: 'Raiteen vieressä',
+    screenNone: '(ei mitään)',
+    screenHelp:
+      'Merkin napsauttaminen käyttötilassa avaa näytön viestipaneelin. Sen raiteen yli kulkevat kulkutiet voivat näyttää tyhjän viestin (näytön purkusääntö).',
     title: 'Ominaisuudet',
     nothingSelected: 'Ei valintaa.',
     selectedCount: (count: number) =>
@@ -675,6 +681,10 @@ export const fi: Strings = {
       'Liikennepaikan raja on linkitetty rajaan, joka on poistettu tai linkitetty muualle. Valitse sen pari uudelleen.',
     tracksCrossWithoutConnection: () =>
       'Raiteet risteävät ilman yhteyttä (ylikulku).',
+    screenMarkerWithoutScreen: () =>
+      'Laiturinäytön merkillä ei ole näyttöä: valitse sen näyttö.',
+    screenMarkerWithoutTrack: () =>
+      'Laiturinäytön merkillä ei ole raidetta: kulkutien purkusääntö ei voi käyttää sitä.',
   },
 
   addressTable: {
@@ -706,6 +716,7 @@ export const fi: Strings = {
     accessory: 'Lisälaite',
     label: 'Teksti',
     platform: 'Laituri',
+    screen: 'Laiturinäyttö',
     block: 'Raideosuus',
   } as Record<string, string>,
 
@@ -911,6 +922,261 @@ export const fi: Strings = {
     sentDirection: (address: number, forward: boolean) =>
       `${address}: suunta ${forward ? 'eteen' : 'taakse'}`,
     states: {on: 'päälle', off: 'pois', toggle: 'vaihto'},
+  },
+  // Platform displays (Smart Screens): the Screens drawer, message panel and
+  // screen editor. Open loop: Lever never knows what a screen shows.
+  screens: {
+    title: 'Laiturinäytöt',
+    short: 'Näytöt',
+    help: 'Train-Tech Smart Screen -näytöt, joita ohjataan veturin toimintokomennoilla. Lever ei näe, mitä näytössä on: se tietää vain, mitä se viimeksi lähetti.',
+    empty: 'Ei vielä näyttöjä.',
+    add: 'Lisää näyttö',
+    newName: 'Laiturinäyttö',
+    select: 'Näyttö',
+    remote: 'Näytön kauko-ohjain…',
+    wizard: 'Osoiteopas…',
+    missing: 'Tätä näyttöä ei enää ole projektissa.',
+    lastSent: (slot: string, time: string, byRule: boolean) =>
+      `Viimeksi lähetetty: viesti ${slot} klo ${time}${byRule ? ' (kulkutien purkusääntö)' : ''}. Mitä näytössä on, ei tiedetä.`,
+    lastSentNone:
+      'Viimeksi lähetetty: ei mitään Leverin käynnistyksen jälkeen. Mitä näytössä on, ei tiedetä.',
+    lastSentShort: 'viimeksi lähetetty',
+    noControl:
+      'Ohjausosoitetta ei ole vielä: aja osoiteopas ennen viestien näyttämistä.',
+    sessionOpen:
+      'Näytön kauko-ohjain tai osoiteopas on auki: viestit odottavat, kunnes se suljetaan.',
+    otherChange: (time: string) =>
+      `Toinen ohjain muutti tämän näytön osoitteita klo ${time}.`,
+    unknownSlots: (slots: string[]) =>
+      `Sisältö tuntematon: ${slots.join(', ')} (syöttö keskeytyi). Syötä ${slots.length === 1 ? 'se' : 'ne'} uudelleen kauko-ohjaimella.`,
+    emptyMessage: 'J – tyhjä',
+    showSlot: (slot: string) => `Näytä ${slot}`,
+    blank: '(tyhjä)',
+    openWindow: 'Avaa uuteen ikkunaan',
+    status: {
+      never: 'Ei syötetty Leverillä',
+      entered: (date: string) => `Syötetty ${date}`,
+      changed: (date: string) =>
+        `Muutettu Leverissä syötön jälkeen (${date}): syötä uudelleen`,
+      unknown: (date: string) => `Tuntematon ${date} alkaen`,
+    },
+    previewLabel: (top: string, bottom: string, clock: boolean) =>
+      `Esikatselu. Ylärivi: ${top || 'tyhjä'}${clock ? ', kellon kanssa' : ''}. Alarivi: ${bottom || 'tyhjä'}.`,
+    settingsTitle: 'Näytön asetukset',
+    name: 'Nimi',
+    addresses: 'Osoitteet',
+    programAddress: 'Ohjelmointiosoite',
+    clockAddress: 'Kello-osoite',
+    controlAddress: 'Ohjausosoite',
+    notSet: 'ei asetettu',
+    addressHelp:
+      'Vaihda osoitteet osoiteoppaalla: se vaihtaa ne myös näyttöön.',
+    severity: {error: 'Virhe', warning: 'Varoitus', info: 'Huom.'},
+    addressIssue: (issue: {
+      code: string;
+      address?: number;
+      role?: string;
+    }): string =>
+      ({
+        locoAddress: `osoite ${issue.address} on veturilistan veturin. Lever ei lähetä tälle näytölle.`,
+        sameAddressTwice: `tämä näyttö käyttää osoitetta ${issue.address} kahdesti.`,
+        sharedWithDisplay: `osoite ${issue.address} on toisen näytön.`,
+        outsideReserved: `osoite ${issue.address} on varatun alueen ulkopuolella.`,
+        factoryAddress: `osoite ${issue.address} on tehdasasetus: ei vielä siirretty.`,
+        controlNotSet: 'ohjausosoitetta ei ole vielä.',
+      })[issue.code] ?? issue.code,
+    pacing: 'Tauko komentojen välillä (ms)',
+    pacingHelp: (min: number, verified: boolean) =>
+      verified
+        ? `Vähintään ${min} ms tällä keskusyksiköllä.`
+        : `Lyhintä luotettavaa taukoa ei ole vielä mitattu (arvio: ${min} ms).`,
+    clockTitle: 'Kello',
+    clockOnConnect: 'Aseta kello tämän tietokoneen ajasta automaattisesti',
+    clockResync:
+      'Aseta uudelleen … minuutin välein (0 = vain kun virta kytkeytyy)',
+    clockSet: (time: string) => `Kello asetettu viimeksi klo ${time}.`,
+    clockNotSet: 'Kelloa ei ole asetettu Leverin käynnistyksen jälkeen.',
+    clockNow: 'Aseta kello nyt',
+    releaseTitle: 'Kulkutien purkusääntö',
+    releaseRule:
+      'Näytä J (tyhjä), kun tämän näytön ohi kulkeva kulkutie päättyy',
+    releaseRuleHelp:
+      'Kun kulkutie puretaan (käsin tai automaattiajossa), perutaan tai purkautuu vaihteen kääntyessä, ja se kulki tämän näytön merkin raiteen yli. Ei silloin, kun näytön kauko-ohjain on auki.',
+    markers: (count: number) =>
+      count === 0
+        ? 'Tällä näytöllä ei ole merkkiä millään asemalla: sijoita se raiteensa viereen (aseman muokkain, Laiturinäyttö-työkalu).'
+        : `Merkkejä asemilla: ${count}`,
+    profile: (name: string, version: number) =>
+      `Näyttöprofiili: ${name}, versio ${version}`,
+    unverified: (names: string[]) =>
+      `Ei vielä mitattu näytöstä: ${names.join(', ')}.`,
+    remove: 'Poista näyttö',
+    messagesTitle: 'Viestit',
+    messagesHelp:
+      'Tekstit, jotka syötät näyttöön kauko-ohjaimella. Lever tarkistaa ne näytön merkkejä ja leveyksiä vasten.',
+    top: 'Ylärivi',
+    bottom: 'Alarivi',
+    clock: 'Kello ylärivin oikeassa reunassa',
+    chars: (count: number, max: number, unverified: boolean) =>
+      `${count} / ${max}${unverified ? ' (leveyttä ei vielä mitattu)' : ''}`,
+    unsupported: (char: string, count: number, line: string) =>
+      `Näyttö ei voi näyttää merkkiä ”${char}” (${line}: ${count}×).`,
+    substitute: (substitute: string) =>
+      `Korvaa merkillä ”${substitute === ' ' ? 'välilyönti' : substitute}”`,
+    noSubstitute: 'Ei korvaajaa: muuta tekstiä.',
+    tooLong: (line: string, length: number, max: number) =>
+      `${line[0]?.toUpperCase() ?? ''}${line.slice(1)}: ${length} merkkiä; enintään ${max}.`,
+    lowerCaseUnverified: 'Pieniä kirjaimia ei ole vielä mitattu näytöstä.',
+    lines: {top: 'ylärivi', bottom: 'alarivi'},
+    hasProblems: 'tarkista teksti',
+    jLocked: 'J on tyhjä viesti: aina tyhjä, ilman kelloa.',
+  },
+
+  // The guided screen remote: the screen's menu keys as named buttons.
+  screenRemote: {
+    title: (name: string) => `Näytön kauko-ohjain – ${name}`,
+    intro:
+      'Katso näyttöä painaessasi. Jokainen painike lähettää yhden näppäimen. Jos näyttö ei reagoinut (komento voi kadota), paina uudelleen.',
+    address: (address: number) => `Ohjelmointiosoite ${address}`,
+    slot: 'Syötettävä viesti',
+    slotJ: 'J (tyhjä)',
+    steps: (slot: string, nextPresses: number, empty: boolean): string[] => [
+      'Paina Avaa valikko ja sitten Muokkaa viestiä.',
+      nextPresses === 0
+        ? 'Valikko alkaa A:sta: Seuraava paikka -painallusta ei tarvita.'
+        : `Paina Seuraava paikka, kunnes näytössä on ${slot} (${nextPresses}× A:sta).`,
+      'Paina Avaa paikka.',
+      'Paina Tyhjennä viesti, ettei vanhaa jää.',
+      empty
+        ? 'Jätä tyhjäksi. Jos kello näkyy, paina Kello päälle/pois kerran.'
+        : 'Syötä teksti: Merkki ylös/alas kuhunkin merkkiin, Kursori oikealle seuraavaan. Kello päälle/pois, jos viestissä on kello.',
+      'Paina Tallenna ja lopeta. Tarkista näyttö ja merkitse viesti alla.',
+    ],
+    groups: {
+      menu: 'Valikko',
+      slots: 'Viestin valinta',
+      editor: 'Tekstin muokkaus',
+      controls: 'Ohjausasetukset',
+      settings: 'Asetukset',
+      address: 'Osoitteen syöttö',
+    },
+    actions: {
+      openMenu: 'Avaa valikko',
+      editMessage: 'Muokkaa viestiä',
+      editControls: 'Ohjausasetukset',
+      slotPrevious: 'Edellinen paikka',
+      slotNext: 'Seuraava paikka',
+      slotOpen: 'Avaa paikka',
+      cursorLeft: 'Kursori vasemmalle',
+      cursorRight: 'Kursori oikealle',
+      charDown: 'Merkki alas',
+      charUp: 'Merkki ylös',
+      toggleCase: 'Vaihda kirjainkoko',
+      duplicate: 'Monista',
+      delete: 'Poista',
+      erase: 'Tyhjennä viesti',
+      clock: 'Kello päälle/pois',
+      save: 'Tallenna ja lopeta',
+      controlsLoco: 'Veturi (ohjausosoite)',
+      controlsSettings: 'Asetukset',
+      settingsClockAddress: 'Kello-osoite',
+      settingsProgramAddress: 'Ohjelmointiosoite',
+      digitUp: 'Vaihda numero',
+      nextDigit: 'Seuraava numero',
+      digitSave: 'Tallenna osoite',
+    },
+    key: (index: number) => `F${index}`,
+    top: 'Ylärivi',
+    bottom: 'Alarivi',
+    emptyLine: '(tyhjä)',
+    positionBack: 'Kohta taaksepäin',
+    positionForward: 'Kohta eteenpäin',
+    position: (position: number, total: number) =>
+      `Kohta ${position} / ${total}`,
+    positionHelp:
+      'Kohta seuraa Kursori vasemmalle/oikealle -painikkeita. Se on vain paikkasi tekstissä: jos näyttö näyttää muuta, seuraa näyttöä ja siirrä kohtaa nuolilla.',
+    toBottom: 'Ylärivin loppu: Kursori oikealle siirtyy alariville.',
+    endOfText: 'Tekstin loppu.',
+    space: 'välilyönti',
+    hintStart: (char: string, start: string, count: number, key: string) =>
+      `”${char}”: uudesta kohdasta (${start}) ${count}× ${key}.`,
+    hintCase: 'Sitten Vaihda kirjainkoko.',
+    hintDuplicate: (count: number, key: string) =>
+      `Tai Monista edellinen merkki ja sitten ${count}× ${key}.`,
+    lastOfTop: 'Tämä on ylärivin viimeinen merkki.',
+    hintNone: 'Näyttö ei voi näyttää tätä merkkiä: muuta tekstiä.',
+    hintUnverified:
+      'Mistä merkistä uusi kohta alkaa, ei ole vielä mitattu: tarkista näytöstä.',
+    textErrors:
+      'Viestissä on merkkejä, joita näyttö ei voi näyttää, tai liian pitkä rivi (katso näytön muokkain).',
+    markEntered: 'Tallennettu – merkitse syötetyksi',
+    markUnknown: 'En ole varma – merkitse tuntemattomaksi',
+    recoveryTitle: 'Jäikö näyttö valikkoonsa?',
+    recoveryText:
+      'Näyttö poistuu valikostaan tallentamatta, kun se on ilman virtaa noin 5 sekuntia. Se tarkoittaa ajovirran katkaisemista koko radalta.',
+    powerCycle: (seconds: number) =>
+      `Ajovirta pois ${seconds} s ja takaisin päälle…`,
+    powerCycleConfirm: (seconds: number) =>
+      `Katkaistaanko ajovirta koko radalta ${seconds} sekunniksi ja kytketään sitten takaisin? Kaikki junat pysähtyvät.`,
+    powerCycleYes: (seconds: number) => `Katkaise ${seconds} s`,
+    powerCycleRunning: (seconds: number) =>
+      `Ajovirta palaa ${seconds} s kuluttua. STOP tai virtapainike peruu sen.`,
+    cancel: 'Peruuta',
+    close: 'Sulje',
+  },
+
+  // The address wizard: moves a screen's addresses into the reserved range.
+  addressWizard: {
+    title: (name: string) => `Osoiteopas – ${name}`,
+    intro:
+      'Siirtää näytön varatun alueen osoitteisiin yksi kerrallaan: ohjausosoite, kello-osoite ja lopuksi ohjelmointiosoite. Syötät kunkin näytön valikkoon, kokeilet sitä, ja vasta sitten projekti muuttuu.',
+    done: 'Kaikki vaiheet tehty. Jos näyttö on yhä valikossaan, katkaise ajovirta 5 sekunniksi alla.',
+    close: 'Sulje',
+    stepOf: (step: number, total: number) => `Vaihe ${step} / ${total}`,
+    roles: {
+      control: 'Ohjausosoite',
+      clock: 'Kello-osoite',
+      program: 'Ohjelmointiosoite',
+    },
+    current: (address: number | undefined) =>
+      `Nyt: ${address === undefined ? 'ei asetettu' : address}`,
+    programAddress: (address: number) =>
+      `valikkonäppäimet menevät osoitteeseen ${address}`,
+    target: 'Uusi osoite',
+    invalid: 'Anna osoite väliltä 1–9999.',
+    refusals: {
+      locoAddress: 'Veturilistan veturi käyttää tätä osoitetta.',
+      outsideReserved: 'Osoite on varatun alueen ulkopuolella.',
+      sharedWithDisplay: 'Toinen näyttö käyttää tätä osoitetta.',
+      sameAddressTwice: 'Tämä näyttö käyttää jo tätä osoitetta.',
+    },
+    path: (keys: string[]) => `Paina ${keys.join(', sitten ')}.`,
+    enterDigits: (digits: string) =>
+      `Syötä ${digits}: Vaihda numero, kunnes näytössä on oikea numero, sitten Seuraava numero; viimeisen jälkeen Tallenna osoite.`,
+    entryUnknown:
+      'Mitä syöttö näyttää ensin, ei ole vielä mitattu: seuraa näyttöä.',
+    tryStep: {
+      control: 'Kokeile: Lever näyttää viestin A uudella osoitteella.',
+      clock: 'Kokeile: Lever asettaa kellon uudella osoitteella.',
+      program: 'Kokeile: Lever avaa valikon uudella osoitteella.',
+    },
+    tryButton: {
+      control: 'Näytä A uudella osoitteella',
+      clock: 'Aseta kello uudella osoitteella',
+      program: 'Avaa valikko uudella osoitteella',
+    },
+    confirm: {
+      control: 'Näytössä näkyi A – käytä tätä osoitetta',
+      clock: 'Näytössä näkyy aika – käytä tätä osoitetta',
+      program: 'Näyttö avasi valikkonsa – käytä tätä osoitetta',
+    },
+    skip: 'Ohita vaihe',
+    programAfter:
+      'Valikko on nyt auki. Miten siitä poistutaan tallentamatta, ei vielä tiedetä, paitsi katkaisemalla ajovirta 5 sekunniksi.',
+    resetTitle: 'Osoitteet kadonneet?',
+    resetText:
+      'Oikosulje näytön L- ja C-pisteet: ohjelmointi- ja kello-osoite palaavat arvoihin 55 ja 56. Kerro siitä Leverille tässä ja aja opas uudelleen.',
+    resetButton: 'Näyttö nollattiin: käytä osoitteita 55 ja 56',
   },
 
   // Developer tools: test accessories and feedback without a layout.

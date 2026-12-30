@@ -88,6 +88,7 @@ const shapeOf = (element: DiagramElement): Shape | null => {
     case 'accessory':
     case 'connector':
     case 'virtualPoint':
+    case 'screen':
       return {
         centre: element.at,
         extends: true,

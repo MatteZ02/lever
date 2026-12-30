@@ -457,6 +457,7 @@ const en = {
       accessory: 'Uncoupler / accessory',
       label: 'Text',
       platform: 'Platform',
+      screen: 'Platform screen',
     },
     toolHelp: {
       select:
@@ -511,6 +512,11 @@ const en = {
     presets: 'Colours',
   },
   properties: {
+    screenDisplay: 'Screen',
+    screenTrack: 'Beside track',
+    screenNone: '(none)',
+    screenHelp:
+      'Clicking the marker in operating mode opens the screen’s message panel. Routes over its track can show the empty message (the screen’s release rule).',
     title: 'Properties',
     nothingSelected: 'Nothing selected.',
     selectedCount: (count: number) => `${count} elements selected`,
@@ -678,6 +684,10 @@ const en = {
       'Station exit linked to an exit that is gone or linked elsewhere. Choose its partner again.',
     tracksCrossWithoutConnection: () =>
       'Tracks cross without being connected (an overpass).',
+    screenMarkerWithoutScreen: () =>
+      'Platform screen marker without a screen: choose its screen.',
+    screenMarkerWithoutTrack: () =>
+      'Platform screen marker without a track: the route release rule cannot use it.',
   },
 
   addressTable: {
@@ -705,6 +715,7 @@ const en = {
     accessory: 'Accessory',
     label: 'Text',
     platform: 'Platform',
+    screen: 'Platform screen',
     block: 'Block',
   } as Record<string, string>,
 
@@ -909,6 +920,259 @@ const en = {
     sentDirection: (address: number, forward: boolean) =>
       `${address}: direction ${forward ? 'forward' : 'backwards'}`,
     states: {on: 'on', off: 'off', toggle: 'toggle'},
+  },
+  // Platform displays (Smart Screens): the Screens drawer, message panel and
+  // screen editor. Open loop: Lever never knows what a screen shows.
+  screens: {
+    title: 'Platform screens',
+    short: 'Screens',
+    help: 'Train-Tech Smart Screens, driven with loco function commands. Lever cannot see what a screen shows: it only knows what it last sent.',
+    empty: 'No screens yet.',
+    add: 'Add screen',
+    newName: 'Platform screen',
+    select: 'Screen',
+    remote: 'Screen remote…',
+    wizard: 'Address wizard…',
+    missing: 'This screen is no longer in the project.',
+    lastSent: (slot: string, time: string, byRule: boolean) =>
+      `Last sent: message ${slot} at ${time}${byRule ? ' (route release rule)' : ''}. What the screen shows is not known.`,
+    lastSentNone:
+      'Last sent: nothing since Lever started. What the screen shows is not known.',
+    lastSentShort: 'last sent',
+    noControl:
+      'No control address yet: run the address wizard before showing messages.',
+    sessionOpen:
+      'The screen remote or address wizard is open: messages wait until it is closed.',
+    otherChange: (time: string) =>
+      `Another controller changed this screen’s addresses at ${time}.`,
+    unknownSlots: (slots: string[]) =>
+      `Unknown content: ${slots.join(', ')} (entering was interrupted). Enter ${slots.length === 1 ? 'it' : 'them'} again with the screen remote.`,
+    emptyMessage: 'J – empty',
+    showSlot: (slot: string) => `Show ${slot}`,
+    blank: '(blank)',
+    openWindow: 'Open in new window',
+    status: {
+      never: 'Not entered with Lever',
+      entered: (date: string) => `Entered ${date}`,
+      changed: (date: string) =>
+        `Changed in Lever since it was entered (${date}): enter it again`,
+      unknown: (date: string) => `Unknown since ${date}`,
+    },
+    previewLabel: (top: string, bottom: string, clock: boolean) =>
+      `Preview. Top line: ${top || 'blank'}${clock ? ', with clock' : ''}. Bottom line: ${bottom || 'blank'}.`,
+    settingsTitle: 'Screen settings',
+    name: 'Name',
+    addresses: 'Addresses',
+    programAddress: 'Programming address',
+    clockAddress: 'Clock address',
+    controlAddress: 'Control address',
+    notSet: 'not set',
+    addressHelp:
+      'Change addresses with the address wizard: it changes them in the screen too.',
+    severity: {error: 'Error', warning: 'Warning', info: 'Note'},
+    addressIssue: (issue: {
+      code: string;
+      address?: number;
+      role?: string;
+    }): string =>
+      ({
+        locoAddress: `address ${issue.address} is a loco’s in the loco list. Lever will not send to this screen.`,
+        sameAddressTwice: `address ${issue.address} is used twice by this screen.`,
+        sharedWithDisplay: `address ${issue.address} is another screen’s.`,
+        outsideReserved: `address ${issue.address} is outside the reserved range.`,
+        factoryAddress: `address ${issue.address} is the factory address: not moved yet.`,
+        controlNotSet: 'no control address yet.',
+      })[issue.code] ?? issue.code,
+    pacing: 'Pause between commands (ms)',
+    pacingHelp: (min: number, verified: boolean) =>
+      verified
+        ? `At least ${min} ms on this central unit.`
+        : `The shortest reliable pause is not measured yet (guess: ${min} ms).`,
+    clockTitle: 'Clock',
+    clockOnConnect: 'Set the clock from this PC automatically',
+    clockResync: 'Set it again every … minutes (0 = only when power comes on)',
+    clockSet: (time: string) => `Clock last set at ${time}.`,
+    clockNotSet: 'Clock not set since Lever started.',
+    clockNow: 'Set clock now',
+    releaseTitle: 'Route release rule',
+    releaseRule: 'Show J (empty) when a route past this screen ends',
+    releaseRuleHelp:
+      'When a route is released (by hand or by automatic driving), undone, or released because a turnout moved, and it ran over the track of this screen’s marker. Not while the screen remote is open.',
+    markers: (count: number) =>
+      count === 0
+        ? 'No marker for this screen in any station: place one beside its track (station editor, Platform screen tool).'
+        : `Markers in stations: ${count}`,
+    profile: (name: string, version: number) =>
+      `Screen profile: ${name}, version ${version}`,
+    unverified: (names: string[]) =>
+      `Not yet measured on the screen: ${names.join(', ')}.`,
+    remove: 'Remove screen',
+    messagesTitle: 'Messages',
+    messagesHelp:
+      'The texts you enter on the screen with the screen remote. Lever checks them against the screen’s characters and widths.',
+    top: 'Top line',
+    bottom: 'Bottom line',
+    clock: 'Clock at the right of the top line',
+    chars: (count: number, max: number, unverified: boolean) =>
+      `${count} / ${max}${unverified ? ' (width not measured yet)' : ''}`,
+    unsupported: (char: string, count: number, line: string) =>
+      `The screen cannot show “${char}” (${count}× on the ${line}).`,
+    substitute: (substitute: string) =>
+      `Replace with “${substitute === ' ' ? 'space' : substitute}”`,
+    noSubstitute: 'No replacement: change the text.',
+    tooLong: (line: string, length: number, max: number) =>
+      `The ${line} is ${length} characters; at most ${max}.`,
+    lowerCaseUnverified:
+      'Lower-case letters are not measured on the screen yet.',
+    lines: {top: 'top line', bottom: 'bottom line'},
+    hasProblems: 'check the text',
+    jLocked: 'J is the empty message: always blank, without the clock.',
+  },
+
+  // The guided screen remote: the screen's menu keys as named buttons.
+  screenRemote: {
+    title: (name: string) => `Screen remote – ${name}`,
+    intro:
+      'Watch the screen while you press. Each button sends one key. If the screen did not react (a command can get lost), press again.',
+    address: (address: number) => `Programming address ${address}`,
+    slot: 'Message to enter',
+    slotJ: 'J (empty)',
+    steps: (slot: string, nextPresses: number, empty: boolean): string[] => [
+      'Press Open menu, then Edit message.',
+      nextPresses === 0
+        ? 'The menu starts at A: no Next slot needed.'
+        : `Press Next slot until the screen shows ${slot} (${nextPresses}× from A).`,
+      'Press Open slot.',
+      'Press Erase message, so nothing old is left.',
+      empty
+        ? 'Leave it blank. If the clock shows, press Clock on/off once.'
+        : 'Enter the text: Character up/down to each character, Cursor right to the next. Clock on/off if the message has the clock.',
+      'Press Save and finish. Check the screen, then mark the message below.',
+    ],
+    groups: {
+      menu: 'Menu',
+      slots: 'Choosing a message',
+      editor: 'Editing the text',
+      controls: 'Edit controls',
+      settings: 'Settings',
+      address: 'Entering an address',
+    },
+    actions: {
+      openMenu: 'Open menu',
+      editMessage: 'Edit message',
+      editControls: 'Edit controls',
+      slotPrevious: 'Previous slot',
+      slotNext: 'Next slot',
+      slotOpen: 'Open slot',
+      cursorLeft: 'Cursor left',
+      cursorRight: 'Cursor right',
+      charDown: 'Character down',
+      charUp: 'Character up',
+      toggleCase: 'Switch case',
+      duplicate: 'Duplicate',
+      delete: 'Delete',
+      erase: 'Erase message',
+      clock: 'Clock on/off',
+      save: 'Save and finish',
+      controlsLoco: 'Loco (control address)',
+      controlsSettings: 'Settings',
+      settingsClockAddress: 'Clock address',
+      settingsProgramAddress: 'Programming address',
+      digitUp: 'Change digit',
+      nextDigit: 'Next digit',
+      digitSave: 'Save address',
+    },
+    key: (index: number) => `F${index}`,
+    top: 'Top line',
+    bottom: 'Bottom line',
+    emptyLine: '(blank)',
+    positionBack: 'Position back',
+    positionForward: 'Position forward',
+    position: (position: number, total: number) =>
+      `Position ${position} of ${total}`,
+    positionHelp:
+      'The position follows Cursor left/right. It is only your place in the text: if the screen differs, follow the screen and move the position with the arrows.',
+    toBottom: 'End of the top line: Cursor right moves to the bottom line.',
+    endOfText: 'End of the text.',
+    space: 'space',
+    hintStart: (char: string, start: string, count: number, key: string) =>
+      `“${char}”: from a new position (${start}), ${count}× ${key}.`,
+    hintCase: 'Then Switch case.',
+    hintDuplicate: (count: number, key: string) =>
+      `Or Duplicate the previous character, then ${count}× ${key}.`,
+    lastOfTop: 'This is the last character of the top line.',
+    hintNone: 'The screen cannot show this character: change the text.',
+    hintUnverified:
+      'Where a new position starts is not measured yet: check the screen.',
+    textErrors:
+      'This message has characters the screen cannot show, or a line that is too long (see the screen editor).',
+    markEntered: 'Saved – mark as entered',
+    markUnknown: 'Not sure – mark as unknown',
+    recoveryTitle: 'Screen stuck in its menu?',
+    recoveryText:
+      'A screen leaves its menu without saving when it has no power for about 5 seconds. That means switching track power off for the whole layout.',
+    powerCycle: (seconds: number) =>
+      `Track power off for ${seconds} s, then on…`,
+    powerCycleConfirm: (seconds: number) =>
+      `Switch track power off for the whole layout for ${seconds} seconds, then on again? Every train stops.`,
+    powerCycleYes: (seconds: number) => `Switch off for ${seconds} s`,
+    powerCycleRunning: (seconds: number) =>
+      `Track power comes back on in ${seconds} s. STOP or a power button cancels that.`,
+    cancel: 'Cancel',
+    close: 'Close',
+  },
+
+  // The address wizard: moves a screen's addresses into the reserved range.
+  addressWizard: {
+    title: (name: string) => `Address wizard – ${name}`,
+    intro:
+      'Moves the screen to addresses in the reserved range, one at a time: control address, clock address, then programming address. You enter each one in the screen’s menu, try it, and only then is the project changed.',
+    done: 'All steps done. If the screen is still in its menu, switch track power off for 5 s below.',
+    close: 'Close',
+    stepOf: (step: number, total: number) => `Step ${step} of ${total}`,
+    roles: {
+      control: 'Control address',
+      clock: 'Clock address',
+      program: 'Programming address',
+    },
+    current: (address: number | undefined) =>
+      `Now: ${address === undefined ? 'not set' : address}`,
+    programAddress: (address: number) => `menu keys go to ${address}`,
+    target: 'New address',
+    invalid: 'Enter an address from 1 to 9999.',
+    refusals: {
+      locoAddress: 'A loco in the loco list uses this address.',
+      outsideReserved: 'This address is outside the reserved range.',
+      sharedWithDisplay: 'Another screen uses this address.',
+      sameAddressTwice: 'This screen already uses this address.',
+    },
+    path: (keys: string[]) => `Press ${keys.join(', then ')}.`,
+    enterDigits: (digits: string) =>
+      `Enter ${digits}: Change digit until the screen shows the digit, then Next digit; after the last digit, Save address.`,
+    entryUnknown:
+      'What the entry shows first is not measured yet: follow the screen.',
+    tryStep: {
+      control: 'Try it: Lever shows message A on the new address.',
+      clock: 'Try it: Lever sets the clock on the new address.',
+      program: 'Try it: Lever opens the menu on the new address.',
+    },
+    tryButton: {
+      control: 'Show A on the new address',
+      clock: 'Set the clock on the new address',
+      program: 'Open the menu on the new address',
+    },
+    confirm: {
+      control: 'The screen showed A – use this address',
+      clock: 'The screen shows the time – use this address',
+      program: 'The screen opened its menu – use this address',
+    },
+    skip: 'Skip this step',
+    programAfter:
+      'The menu is now open. How to leave it without saving is not known yet, except by switching track power off for 5 s.',
+    resetTitle: 'Addresses lost?',
+    resetText:
+      'Short the L and C pads on the screen: its programming and clock addresses go back to 55 and 56. Then tell Lever here, and run the wizard again.',
+    resetButton: 'The screen was reset: use 55 and 56',
   },
 
   // Developer tools: test accessories and feedback without a layout.

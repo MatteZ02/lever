@@ -17,7 +17,8 @@ export type ToolIconKind =
   | 'virtualPoint'
   | 'accessory'
   | 'label'
-  | 'platform';
+  | 'platform'
+  | 'screen';
 
 const line = {
   stroke: color.text,
@@ -43,6 +44,7 @@ const PATHS: Record<ToolIconKind, string> = {
   accessory: 'M3 18 L21 18 M7 6 L17 6 L17 14 L7 14 Z',
   label: 'M6 6 L18 6 M12 6 L12 19',
   platform: 'M3 8 L21 8 L21 15 L3 15 Z',
+  screen: 'M4 5 L20 5 L20 13 L4 13 Z M12 13 L12 20 M8 20 L16 20',
 };
 
 export const ToolIcon = ({kind}: {kind: ToolIconKind}) => (
