@@ -5,6 +5,7 @@ import {Project} from '../../project';
 import {
   checkDisplayAddresses,
   displaySafeToDrive,
+  proposeAddresses,
   refuseDisplayAddress,
 } from '../addresses';
 import {displaySchema, DisplayInput} from '../display';
@@ -171,5 +172,37 @@ describe('refusing an address in the editor or wizard', () => {
     });
     expect(refuseDisplayAddress(p, 'b', 'clock', 9901)).toBeUndefined();
     expect(refuseDisplayAddress(p, 'b', 'control', 9920)).toBeUndefined();
+  });
+});
+
+describe('address wizard proposals', () => {
+  it('given a new screen and an empty range, proposes control, clock and program in order', () => {
+    expect(proposeAddresses(project([{id: 's', name: 'Screen'}]), 's')).toEqual(
+      {control: 9900, clock: 9901, program: 9902},
+    );
+  });
+
+  it('given locos and another screen in the range, skips them and shares its clock address', () => {
+    const p = project([moved('a', 9900), {id: 'b', name: 'B'}], [9903]);
+    expect(proposeAddresses(p, 'b')).toEqual({
+      control: 9904,
+      clock: 9901,
+      program: 9905,
+    });
+  });
+
+  it('given a full range, proposes nothing for the roles that do not fit', () => {
+    const p: Project = {
+      ...project([{id: 's', name: 'Screen'}]),
+    };
+    p.settings = {
+      ...p.settings,
+      displays: {reservedFrom: 9900, reservedTo: 9901},
+    };
+    expect(proposeAddresses(p, 's')).toEqual({
+      control: 9900,
+      clock: 9901,
+      program: undefined,
+    });
   });
 });

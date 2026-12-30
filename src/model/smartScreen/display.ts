@@ -74,9 +74,11 @@ const messagesSchema = z
     ),
   );
 
-// What Lever last did to a slot. `hash` is of the texts and clock flag it
-// programmed (textHash in encoder terms), so a changed message is noticed.
-// `unknown`: programming was interrupted; the slot may hold anything.
+// What is known about a slot's content. The operator enters messages with
+// the guided screen remote and confirms each one: `programmed` records when,
+// and `hash` (characters.ts textHash) the texts and clock flag confirmed, so
+// a message changed afterwards is noticed. `unknown`: entering was
+// interrupted, or the operator was not sure it was saved.
 export const programmedSlotSchema = z.discriminatedUnion('state', [
   z.object({
     state: z.literal('programmed'),

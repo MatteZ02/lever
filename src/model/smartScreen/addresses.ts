@@ -248,3 +248,40 @@ export const displaySafeToDrive = (
         (issue.code === 'sharedWithDisplay' &&
           issue.otherDisplayId === displayId)),
   );
+
+// Addresses the address wizard proposes: the lowest free ones in the
+// reserved range, the control address first. A clock address another
+// screen already uses in the range is proposed again (one clock command
+// then sets both). Undefined for a role when the range is full.
+export const proposeAddresses = (
+  project: Project,
+  displayId: string,
+): Record<AddressRole, number | undefined> => {
+  const {reservedFrom, reservedTo} = project.settings.displays;
+  const taken = new Set<number>();
+  const pick = (role: AddressRole): number | undefined => {
+    for (let address = reservedFrom; address <= reservedTo; address++) {
+      if (taken.has(address)) {
+        continue;
+      }
+      const refusal = refuseDisplayAddress(project, displayId, role, address);
+      // The display's own current address in another role is about to move.
+      if (!refusal || refusal.code === 'sameAddressTwice') {
+        taken.add(address);
+        return address;
+      }
+    }
+    return undefined;
+  };
+  const control = pick('control');
+  const sharedClock = project.displays.find(
+    (other) =>
+      other.id !== displayId && inReservedRange(project, other.clockAddress),
+  )?.clockAddress;
+  if (sharedClock !== undefined) {
+    taken.add(sharedClock);
+  }
+  const clock = sharedClock ?? pick('clock');
+  const program = pick('program');
+  return {control, clock, program};
+};

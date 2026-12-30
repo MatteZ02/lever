@@ -1,0 +1,162 @@
+{
+  "id": "train-tech-smart-screen",
+  "profileVersion": 1,
+  "name": "Train-Tech Smart Screen",
+  "trigger": {
+    "value": "everyChange",
+    "verified": false,
+    "note": "Measured: switching a function on and switching it off both step the menu. Not yet checked for every key (opening the menu)."
+  },
+  "keys": {
+    "menu": {"openMenu": 8, "editMessage": 4, "editControls": 5},
+    "slots": {"slotPrevious": 4, "slotNext": 5, "slotOpen": 6},
+    "editor": {
+      "cursorRight": 1,
+      "cursorLeft": 2,
+      "charDown": 3,
+      "charUp": 4,
+      "toggleCase": 5,
+      "duplicate": 6,
+      "delete": 7,
+      "save": 8,
+      "erase": 9,
+      "clock": 0
+    },
+    "controls": {"controlsLoco": 4, "controlsSettings": 7},
+    "settings": {"settingsClockAddress": 4, "settingsProgramAddress": 6},
+    "address": {"digitUp": 4, "nextDigit": 5, "digitSave": 6}
+  },
+  "slotSelection": {
+    "value": {"startsAt": "A", "forwardKey": "slotNext", "wraps": null},
+    "verified": false,
+    "note": "Measured: starts at A, F5 goes forward. Wrapping from J to A is not known."
+  },
+  "charset": {
+    "value": [
+      {"char": "A"},
+      {"char": "B"},
+      {"char": "C"},
+      {"char": "D"},
+      {"char": "E"},
+      {"char": "F"},
+      {"char": "G"},
+      {"char": "H"},
+      {"char": "I"},
+      {"char": "J"},
+      {"char": "K"},
+      {"char": "L"},
+      {"char": "M"},
+      {"char": "N"},
+      {"char": "O"},
+      {"char": "P"},
+      {"char": "Q"},
+      {"char": "R"},
+      {"char": "S"},
+      {"char": "T"},
+      {"char": "U"},
+      {"char": "V"},
+      {"char": "W"},
+      {"char": "X"},
+      {"char": "Y"},
+      {"char": "Z"},
+      {"char": "Ä"},
+      {"char": "Ö"},
+      {"char": "Ü"},
+      {"char": "ß"},
+      {"char": "0"},
+      {"char": "1"},
+      {"char": "2"},
+      {"char": "3"},
+      {"char": "4"},
+      {"char": "5"},
+      {"char": "6"},
+      {"char": "7"},
+      {"char": "8"},
+      {"char": "9"},
+      {"char": "_"},
+      {"char": "╲", "note": "Like a backslash, but more diagonal."},
+      {
+        "char": "+",
+        "note": "The list has + twice; one of them may be another symbol."
+      },
+      {"char": "←"},
+      {"char": "!"},
+      {"char": "|"},
+      {"char": "\\"},
+      {"char": "^"},
+      {"char": "↓"},
+      {"char": "&"},
+      {"char": "•"},
+      {"char": "("},
+      {"char": ")"},
+      {"char": "#"},
+      {"char": "+"},
+      {"char": ","},
+      {"char": "-"},
+      {"char": "."},
+      {"char": ":"},
+      {"char": ";"},
+      {"char": "<"},
+      {"char": "="},
+      {"char": ">"},
+      {"char": "@"},
+      {"char": " "}
+    ],
+    "verified": true,
+    "note": "Measured by stepping F4 (character up). Wraps from the space back to A."
+  },
+  "charsetWraps": {"value": true, "verified": true},
+  "lowerCase": {
+    "value": "abcdefghijklmnopqrstuvwxyzäöü",
+    "verified": false,
+    "note": "F5 switches case (manual). Which characters have a lower case is not measured."
+  },
+  "newPositionChar": {
+    "value": "A",
+    "verified": false,
+    "note": "The character a new cursor position starts at."
+  },
+  "duplicate": {
+    "value": {"inserts": "copyOfCurrent", "cursorAfter": "onCopy"},
+    "verified": false,
+    "note": "Manual: F6 inserts a duplicate character. Where the cursor goes is not measured."
+  },
+  "topWidth": {
+    "value": {"withClock": 15, "withoutClock": 21},
+    "verified": false,
+    "note": "Guesses; measure the top line with and without the clock."
+  },
+  "bottomMax": {"value": 137, "verified": false, "note": "Manual."},
+  "toBottomLine": {
+    "value": "cursorPastEnd",
+    "verified": true,
+    "note": "Measured: the cursor moves to the bottom line by moving past the end of the top line."
+  },
+  "control": {
+    "value": {
+      "directionA": "forward",
+      "showKeys": {
+        "C": 1,
+        "D": 2,
+        "E": 3,
+        "F": 4,
+        "G": 5,
+        "H": 6,
+        "I": 7,
+        "J": 8
+      }
+    },
+    "verified": false,
+    "note": "Manual: direction selects A/B, F1–F8 show C–J. Which direction is A, and whether the same direction again shows it again, is not measured."
+  },
+  "clock": {
+    "value": {"bootDelayMs": 3000},
+    "verified": false,
+    "note": "Four digits HHMM, each as F0–F9 on the clock address. Never F5 four times afterwards. How long the screen needs after power comes on is a guess."
+  },
+  "pacing": {
+    "value": {"defaultMs": 400, "minMs": 200},
+    "verified": false,
+    "note": "The shortest reliable gap on the DR5000 is not measured."
+  }
+}
