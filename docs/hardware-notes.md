@@ -188,6 +188,40 @@ If a difference cannot be expressed with these, the place to change behaviour is
 - [x] Turnout numbering: `FAdr = number − 1` matches (all olten turnouts switched correctly from
       Lever, 2026-11-18). Signals 803/804: the Z21 app's state 0 is **Proceed** (import fixed).
 
+## Train-Tech Smart Screen (platform display)
+
+One screen (from an SD2 twin pack), powered from the track and driven only with DCC loco function
+commands. It has no CVs and cannot be read back: everything Lever does with it is open loop.
+Measurement checklist and raw results: `docs/smart-screen-measurements.md`. What Lever knows is
+in the screen profile, `src/model/smartScreen/profiles/train-tech-smart-screen.json` (values not
+measured yet are marked `"verified": false`).
+
+Findings:
+
+- [x] Switching a function on **and** switching it off both count as a key press (M1). Lever
+      sends one change per press. Not yet checked for every key (opening the menu).
+- [x] Character set and order (F4 from a new position), wrapping from the space back to A (M4).
+      `+` appears twice in the list; one may be another symbol (to check).
+- [x] Slot selection starts at A; F5 goes forward. Wrapping not known.
+- [x] The cursor reaches the bottom line by moving past the end of the top line.
+- [x] **The DR5000 drops some commands.** A key sequence worked out in advance cannot be trusted
+      (one lost press shifts every later character), so Lever never types messages by itself.
+      The operator enters them with the screen remote, watching the screen; Lever sends only
+      single, self-contained commands on its own (show a message, set the clock).
+- [ ] Lower case (F5), top-line widths, where a new position starts, what F6 does, which
+      direction shows A, what an address entry shows first, the shortest reliable pause:
+      see the checklist.
+- [ ] Whether the DR5000 sends `LAN_X_LOCO_INFO` for screen addresses changed by other clients
+      (the "another controller" notice depends on it).
+
+Recovery when a screen is left in its menu (an interrupted entry, a lost command, or a wizard
+step): the screen leaves its menu **without saving** after about 5 s without power. In Lever:
+**Screens → Screen remote → Track power off for 5 s, then on**, which asks first because it
+stops the whole layout; any STOP or power button meanwhile cancels the switch back on. Then
+enter the message again. If the screen's addresses are lost, shorting the **L and C pads**
+resets the programming and clock addresses to 55/56 (the address wizard has a button to tell
+Lever).
+
 ## Z21 app export (.z21 file)
 
 Not documented by Roco. Worked out on 2026-11-18 from the club's export (Z21 app, control station

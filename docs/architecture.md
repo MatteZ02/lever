@@ -418,6 +418,54 @@ gives its state through `TrafficDeps` and calls after every relevant change (`ev
   the same area would each drive and protect on their own. The user guide says to run a Level
   3/4 area from one control station. The check would go into `levels.ts` and `traffic.ts`.
 
+### 5.2 Platform displays (branch `feat/smart-screen`)
+
+Train-Tech Smart Screens, driven only with DCC loco function commands and never read back (open
+loop). Schema v3 adds `displays[]`, `settings.displays` (reserved address range, default
+9900–9999) and the `screen` diagram element (a marker beside a track); migration `2 → 3` only
+adds the empty list.
+
+- **Screen queue** (`src/connection/ScreenQueue.ts`): one function or direction command at a
+  time with the screen's gap (default 400 ms), pause, resume, abort and halt. Its own timer,
+  straight to `connection.sendDatasets`; never the accessory queue, never ahead of STOP or track
+  power (those go straight to the connection).
+- **`src/engine/ScreenControl.ts`** owns the queue and decides when screen work may run:
+  - STOP, emergency stop, track power off, short circuit and a lost connection halt everything
+    at once; nothing resumes by itself. An interrupted connection pauses until the operator
+    resumes.
+  - Commands: `screenKeypad` (raw, developer tools), `screenAction` (one named menu key on the
+    programming address, or a wizard's trial address), `showMessage {displayId, slot}` (the
+    typed command later rules and schedules will call), `setScreenClock`, `screenSession`,
+    `screenPowerCycle`.
+  - It tracks the function states it sent per address, and plans each press as one change
+    (`everyChange`) or on-then-off (`onOnly`) from the profile. A session (the remote or wizard
+    open) asks the programming address once with `LAN_X_GET_LOCO_INFO` (busy? which functions
+    are on?) and keeps the clock, messages and rules away from that screen.
+  - Clock: set when track power comes on (after the profile's start delay) and every
+    `clockResyncMin`; timed so all four digits land in the minute they show; never F5×4; one
+    command per clock address (shared by several screens); waits while a screen on that
+    address is in a session.
+  - Release rule: `Interlocking` reports every route that ends, how, and the tracks it ran over
+    (`onRouteRemoved`). Released (operator or Level 4), undone or moved → J on every screen with
+    the rule on whose marker stands beside one of those tracks (or in one of its blocks). Not for
+    cancelled routes, never during a session.
+  - `LAN_X_LOCO_INFO` with a change Lever did not make (older than the echo window) on a screen
+    address → `screenOtherClient` notice and `otherChangeAt` (only where the central unit
+    reports such changes).
+  - Recovery power cycle: track power off, back on after N s, only on the operator's confirmed
+    command; any STOP or power command, or a lost connection, cancels the switch back on.
+- **Profile** (`src/model/smartScreen/profiles/*.json`, `profile.ts`): versioned JSON per screen
+  model: menu keys by menu, trigger, character set in order, wrapping, lower case, widths, slot
+  selection, show keys, clock start delay, pacing. Every measured value has `verified`.
+- **No encoder.** The first plan computed whole key sequences; the DR5000 drops commands, and a
+  lost press shifts every later character, so the operator enters messages with the screen in
+  view (the screen remote). The model gives named actions (`actions.ts`), character hints and
+  text checks with substitutes (`characters.ts`), slot status (`status.ts`: entered, changed
+  since, unknown) and address checks and wizard proposals (`addresses.ts`).
+- **Renderer** (`src/renderer/src/smartScreen/`): Screens drawer (message panel, screen editor,
+  preview), screen remote, address wizard, message panel window (window target `screen:<id>`),
+  raw keypad.
+
 ## 6. Our layout
 
 **Since 2026-11-18 the sample is imported** from the user's Z21 app export

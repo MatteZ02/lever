@@ -1,14 +1,42 @@
-# Smart Screen measurements (Phase 1)
+# Smart Screen measurements
 
-A checklist for measuring the Train-Tech Smart Screen at the layout with Lever's **Screen keypad**.
-Lever cannot read the screen back, so everything the encoder will do depends on these results.
-Write each result on the **Result:** line (or next to it) and send the file back. Where a step
-says "film", a phone video of the screen while the keys go out is the easiest way to count
-characters afterwards.
+A checklist for measuring the Train-Tech Smart Screen at the layout. Lever cannot read the screen
+back, so the screen profile (`src/model/smartScreen/profiles/train-tech-smart-screen.json`) only
+knows what is measured here. Write each result on the **Result:** line (or next to it) and send
+the file back. Where a step says "film", a phone video of the screen while the keys go out is
+the easiest way to count characters afterwards.
 
 Nothing here changes the screen's programming or clock address. The only address set is the
 **control address** (M13), which the screen does not have yet. Slot **A** (the test message) is
 overwritten; that is fine.
+
+## Results so far
+
+- **M1:** switching a function **on and switching it off both** step the menu (one change = one
+  key press). Not yet checked for every key, for example opening the menu (F8 on 55).
+- **M2:** the slot selection **starts at A**; **F5 goes forward**. Wrapping from J to A: not
+  known.
+- **M4:** the full character set, stepping with F4 from a new position; it **wraps** from the
+  space back to A:
+
+  `A–Z Ä Ö Ü ß 0–9 _ ╲ + ← ! | \ ^ ↓ & • ( ) # + , - . : ; < = > @ (space)`
+
+  (`╲` is like a backslash, but more diagonal.) **+ is listed twice:** is one of them another
+  symbol? **Result:**
+
+- **M7:** the cursor reaches the bottom line by moving past the end of the top line.
+- **DR5000:** it drops some commands, so a pre-computed key sequence cannot be trusted. Lever
+  therefore never types by itself: the operator enters messages with the **screen remote**
+  (named keys, one press each, screen in view).
+
+**Still useful** for the screen remote and the address wizard, in order: M5 (lower case, ä ö ü),
+M3 (where a new position starts), M7 (top-line widths with and without the clock), M14 (which
+direction is A, and whether the same direction again shows it again), M13 (what an address entry
+shows first, and where F6 leaves you), M12 (shortest power-off that leaves a menu), M2.6 (slot
+wrapping), M6 (where F6 leaves the cursor), M16, M17. The rest is nice to know.
+
+These can now be done with the **Screens** drawer (the screen remote) instead of the keypad,
+once a screen is added to the project; the keypad still works for anything else.
 
 ## Before you start
 

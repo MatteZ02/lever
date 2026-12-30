@@ -38,9 +38,13 @@ merge into `release` without the user): **schema v3** adds `displays[]`, `settin
 (reserved loco address range, default 9900–9999) and the `screen` diagram element, with migration
 `2 → 3` (additive, `src/model/migrations.ts`; tested on a frozen v2 copy of the sample,
 `src/main/project/__tests__/alppirata-v2.lever`). `feat/driver-link` also changes the schema:
-whichever branch merges second renumbers its migration. Phase 1 of the brief is built (screen
-queue, raw keypad, address checks, `docs/smart-screen-measurements.md`); the profile, encoder and
-simulator wait for the user's measurements.
+whichever branch merges second renumbers its migration. Built: screen queue, raw keypad, profile
+from the first measurements, guided screen remote, address wizard, clock, message panel (also in
+its own window), J-on-route-release rule, screen marker tool; scenario tests and UI automation
+against the fake Z21, **not tried on the real screen**. User decision: **no encoder or
+simulator** (the DR5000 drops commands; the operator enters texts with the screen in view, one
+named key per press). Details: `docs/architecture.md` §5.2, open measurements:
+`docs/smart-screen-measurements.md`.
 
 Local-only reference material (gitignored, never commit): the spec PDF, the Z21 control-station
 screenshots (`Z21_control_station_*.PNG`: olten, inselburg-dettingen, Sissach), the JuliaData
@@ -109,7 +113,8 @@ src/preload/            contextBridge API `window.lever` (types in api.ts). Hold
 src/engine/             utilityProcess entry (index.ts) + Engine (no Electron imports; tested),
                         LocoControl.ts (drives locos along their ramps, Levels 3/4),
                         ScreenControl.ts (platform displays: owns the screen queue, halts
-                        it on STOP/power off/short/connection loss, pauses when interrupted).
+                        it on STOP/power off/short/connection loss, pauses when interrupted;
+                        named keys, show message, clock, release rule, power cycle).
 src/connection/         ConnectionManager (from Throttle, see COPIED_FROM.md; runtime broadcast
                         flags), Node dgram transport (ephemeral port), AccessoryQueue (LOAD-2),
                         ScreenQueue (Smart Screen function/direction commands, own gap, never
@@ -128,8 +133,9 @@ src/model/              PURE: project.ts (schema v3, .lever), migrations.ts, ele
                         blockGraph.ts (blocks as a graph), locos.ts (locos, schedules,
                         ramps), validation.ts, addressTable.ts,
                         editing.ts (pure edit ops), placement.ts,
-                        smartScreen/ (platform displays: display.ts schema, addresses.ts
-                        address safety).
+                        smartScreen/ (platform displays: display.ts schema, profile.ts +
+                        profiles/*.json, actions.ts named keys, characters.ts text checks
+                        and hints, status.ts, addresses.ts address safety).
 src/interlocking/       PURE: traffic.ts (trains + Levels 3/4, owned by the Interlocking),
                         trains.ts (trains follow occupancy), protection.ts (Level 3
                         automatic stop), automatic.ts (Level 4 state machine);
@@ -152,8 +158,10 @@ src/renderer/src/       React app; Zustand stores (engineStore mirrors engine ev
                         editor/ (canvas, toolbox, properties, problems, address table, test
                         mode, keys); operate/ (OperateCanvas, useOperateActions,
                         FeedbackMonitor, AreasPanel); full/ (layout views: ViewCanvas,
-                        ViewToolbox, ViewPanel, viewEdits); components/ColorPicker.tsx;
-                        Workspace.tsx (layout); safety/shortcuts.ts.
+                        ViewToolbox, ViewPanel, viewEdits); smartScreen/ (Screens drawer,
+                        message panel, screen remote, address wizard, keypad);
+                        components/ColorPicker.tsx; Workspace.tsx (layout);
+                        safety/shortcuts.ts.
 samples/alppirata.lever  olten, inselburg-dettingen, Sissach, imported from the club's Z21 app
                         export (real addresses); edited in Lever now; a test keeps it clean.
 scripts/make-stress-project.mjs  Large layout for performance checks (docs/performance.md).

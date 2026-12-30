@@ -255,6 +255,63 @@ themselves when power returns.
 and knows only its own routes. Two Levers running the same Level 3 or 4 area would work against
 each other.
 
+## Platform screens
+
+Lever can drive **Train-Tech Smart Screens** (platform displays) from the **Screens** drawer. A
+screen is driven only with loco function commands and **cannot be read back**: Lever never knows
+what a screen shows, only what it last sent ("Last sent: message C at 14:02"). Add a screen with
+**Screens → Add screen**.
+
+**Addresses.** A screen answers to three loco addresses: a programming address (factory 55), a
+clock address (factory 56) and a control address (none until you set one). All of them belong in
+the project's reserved range (default 9900–9999, so they never meet a loco). Lever refuses a
+screen address that a loco in the loco list uses, and warns about locos inside the range.
+
+**Address wizard** (**Screens → Address wizard…**) moves a screen into the range, one address at a
+time: control address, clock address, then programming address. For each step:
+
+1. Lever proposes a free address. Press the listed keys (for example _Open menu, Edit controls,
+   Loco_), then enter the four digits with **Change digit / Next digit / Save address**, watching
+   the screen.
+2. **Try it**: Lever shows message A, sets the clock, or opens the menu on the new address.
+3. If the screen reacted, confirm. Only then does the project change.
+
+If a screen's addresses are lost, short the **L and C pads** on the screen (programming and clock
+address back to 55 and 56), press **The screen was reset** in the wizard, and run it again.
+
+**Entering messages.** A screen holds ten messages, A–J. Write them under **Screen settings →
+Messages**: a top line (optionally with the clock at its right) and a bottom line, which scrolls
+when it is wider than the screen. Lever checks every character against the screen and offers a
+replacement where it can (for example Å → A); nothing is dropped silently. **J is the empty
+message**: always blank, without the clock.
+
+Then open **Screen remote…** and enter each message on the screen itself, with the screen in
+view. Each button sends **one key** of the screen's menu (_Open menu, Next slot, Character up,
+Cursor right, Save and finish_…). If the screen does not react, press again: a command can get
+lost on the way, which is why Lever never types a whole message by itself. The remote shows the
+text with your position in it and how many presses reach each character. When the screen shows
+the message, press **Saved – mark as entered**; if you are not sure, **Not sure – mark as
+unknown**. The panel then says "Entered <date>", "Changed in Lever since it was entered" or
+"Unknown".
+
+**If a screen is stuck in its menu**, it leaves the menu without saving after about 5 seconds
+without power. **Track power off for 5 s, then on…** in the remote does that after asking (it
+stops the whole layout). STOP or a power button meanwhile cancels the switch back on.
+
+**Showing messages.** In the message panel, **Show A … Show I** shows a message, and **J – empty**
+clears the screen. Clicking a screen's marker in a station opens its panel; **Open in new
+window** gives the panel its own window. While the remote or the wizard is open, Lever sends that
+screen no messages, no clock and no rule.
+
+**Clock.** With **Set the clock from this PC automatically** on, Lever sets the screen's clock when
+track power comes on and again every hour (adjustable). Screens sharing a clock address are set
+together. **Set clock now** sets it at once.
+
+**Route release rule.** With **Show J (empty) when a route past this screen ends** on, Lever shows J
+when a route that ran over the track beside the screen's marker is released (by hand or by
+automatic driving), undone, or released because a turnout moved. Place the marker with the
+**Platform screen** tool beside the platform track.
+
 ## Views, linked stations and windows
 
 A **view** is a page you put together yourself: frames with stations in them, and lines drawn
@@ -301,6 +358,7 @@ starts again, it reopens its windows where they were.
 | **Signal**                                                         | Click a point on a track. It faces along the track; R before placing, or **Reverse direction** later, turns it round.                                               |
 | **Buffer stop**, **Station exit**                                  | Click the end of a track. A station exit marks where the drawn layout ends (a line to another station or not drawn).                                                |
 | **Route point**, **Uncoupler / accessory**, **Text**, **Platform** | Click to place.                                                                                                                                                     |
+| **Platform screen**                                                | Click beside a track (at most two grid steps away). It stands for a screen of the **Screens** drawer: see [Platform screens](#platform-screens).                    |
 | **Select** (V)                                                     | Click to select, Shift+click to add, drag to move, drag on empty space to select an area. A selected track shows its corners; drag a corner to move it.             |
 
 A **scissors crossover** is drawn as four turnouts whose diverging legs meet in the middle (an
